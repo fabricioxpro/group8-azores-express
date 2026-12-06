@@ -71,7 +71,10 @@ Rev 6 numbers.
 
 | Tag | Date | What |
 |---|---|---|
-| `rev6` | 6 Dec 2026 | D3 converged: B 28.8 m, course Stage 4 stability; Δ 22,380 t, 1,434 TEU, MCR 12.19 MW |
+| `rev6` (commit `4659c0a`) | 6 Dec 2026 | D3 converged: B 28.8 m, course Stage 4 stability; Δ 22,380 t, 1,434 TEU, MCR 12.19 MW |
+
+Tags are created on GitHub (Releases → Draft a new release → new tag on the listed commit). If a tag is missing,
+`git checkout <commit>` with the hash in the table does the same.
 
 ## AI use
 

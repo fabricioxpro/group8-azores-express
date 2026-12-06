@@ -42,3 +42,9 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 Moved: gensets at sea 2 -> 0; per round voyage LNG 97 -> 115 t, gas oil 42 -> 18 t; tank 310 -> 369 m3
                 (still 1 bay, 55 TEU); price 43.01 -> 43.77 M EUR; RFR 507 unchanged; ETS 22,589 -> 21,688 t CO2e;
                 CII 2029 15.65 -> 14.85 (C to 2033); EEDI +4.9 %
+ 6  2026-12-06  STU-D3.3    electric.py,     With PITCH "fixed" the PTO feeds nothing when manoeuvring  Consequence of change 4:
+                            inputs.py        (direct-drive FPP slows, stops, reverses); the gensets     the course's PTO-fed
+                                             carry the bow thruster. N_DG 3 -> 4 (900 kW units), so     thruster needs a CPP at
+                                             3 x 900 = 2,700 kW carry the 2,494 kW with one out         constant rpm
+                Moved: manoeuvring gensets 1,842 -> 2,494 kW (4 running), one out: NOT ENOUGH -> enough; price
+                43.77 -> 44.60 M EUR (electrical group +0.6 M); RFR 507 -> 508 EUR/TEU; CII 2029 14.87 (C)

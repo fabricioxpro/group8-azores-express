@@ -57,6 +57,8 @@ def electric(MCR, L, T):
     pto = min(load["sea"], pto_max)
     thruster = [n for n, kw, *_ in I.CONSUMERS if kw == "thruster"]          # the PTO feeds the
     pto_man = min(sum(kw * lf["manoeuvring"] for n, kw, lf in rows if n in thruster), pto_max)   # bow thruster
+    if I.PITCH == "fixed":            # G8 (STU-D3.3, 6 Dec 2026): a fixed-pitch propeller on direct drive slows, stops
+        pto_man = 0.0                 # and reverses with the engine when manoeuvring: no PTO; the gensets carry all
     gen = {"sea": load["sea"] - pto, "manoeuvring": load["manoeuvring"] - pto_man, "port": load["port"]}
     running = {c: ceil(kw / (I.DG_MAX_LOAD * I.DG_KW) - 1e-9) for c, kw in gen.items()}
     one_out = (I.N_DG - 1) * I.DG_KW >= max(gen.values())

@@ -321,7 +321,10 @@ BILGE_PUMP_FLOW, FIRE_PUMP_FLOW, BALLAST_PUMP_FLOW = 100.0, 120.0, 600.0   # [EQ
 PROTECTED_VOLUME = 3000.0         # [DESIGN] volume of the fixed firefighting system, m3 (ASSUMED)
 N_BOW_THRUSTERS, LATERAL_AREA = 1, 1800.0                 # [DESIGN] bow thrusters; lateral wind area, m2 (ASSUMED)
 SCRUBBER = "none"                 # [EQUIPMENT] none: LNG, and gas oil in the ECA
-N_DG, DG_CYL, DG_BORE, DG_KW, DG_RPM = 3, 6, 270.0, 900.0, 900.0   # [EQUIPMENT] diesel generators
+N_DG, DG_CYL, DG_BORE, DG_KW, DG_RPM = 4, 6, 270.0, 900.0, 900.0   # [EQUIPMENT] diesel generators
+                                  # G8 (STU-D3.3, 6 Dec 2026): 4, was 3. With the fixed-pitch propeller the gensets
+                                  # carry the whole manoeuvring load incl. the bow thruster (~2,500 kW with 300
+                                  # reefers); with one out, 3 x 900 = 2,700 kW must carry it (ASSUMED, same unit)
 N_TG, TG_KW, N_CLUTCH_G, CLUTCH_G_KW = 0, 500.0, 0, 500.0          # [EQUIPMENT] turbo- and clutch generators: none
 N_SHAFT_G, SHAFT_G_KW = 1, 2000.0  # [EQUIPMENT] the PTO/PTI on the shaft, kW (ASSUMED)
                                   # G8 (STU-D3.3/SP02.7, 6 Dec 2026): 2,000 kW, was 800: carries the whole load at

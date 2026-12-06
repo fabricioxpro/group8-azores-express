@@ -11,12 +11,30 @@ This repository holds the **code and data** that reproduce the numbers in it.
 
 | Folder | Deliverable | Contents |
 |---|---|---|
-| `d3/` | D3 Ship Model (inputs for D4–D7, SP02, SP07) | `d3_model.py` and the two course files it needs |
+| `program/` | **Backbone** (D3, D4, D6, D7, D10 report) | Course program Stages 1–4 v5.1, imported unmodified, then our changes as commits |
+| `d3/` | D3 Rev 6; from now on the independent D5 cross-check | `d3_model.py` and the two course files it needs |
 | `outputs/` | all | printouts of the runs quoted in the project doc |
 
 Later deliverables get their own folder (`d1/`, `d2/`, `d4/`, `d6/`, …).
 
-## Run the D3 model
+## Run the backbone (`program/`)
+
+Needs Python 3.8+, `pip install numpy matplotlib python-docx`.
+
+```
+cd program
+python checks/check_baseline.py   # about 40 s; PASS = course Baseline A reproduced
+python main.py                    # about 35 s; the design run
+python report.py                  # 10-16 min; results/ CSVs, figures, draft report .docx
+```
+
+`program/` started as the course files, copied unchanged from github.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026,
+commit f57b107, `groups/common/stages1to4_v5.1/` (check PASS recorded in `outputs/check_course_v5.1.txt`;
+tag `course-v5.1`). Every change we make is a separate commit naming its scope-sheet ID, so
+`git diff course-v5.1 -- program/` shows exactly what Group 8 changed. `baseline_A.json` is the lecturer's
+frozen Baseline A and is never edited.
+
+## Run the D3 model (Rev 6, cross-check)
 
 Needs Python 3.8+ and numpy.
 
@@ -72,6 +90,7 @@ Rev 6 numbers.
 | Tag | Date | What |
 |---|---|---|
 | `rev6` (commit `4659c0a`) | 6 Dec 2026 | D3 converged: B 28.8 m, course Stage 4 stability; Δ 22,380 t, 1,434 TEU, MCR 12.19 MW |
+| `course-v5.1` (commit `0e7cfbe`) | 6 Dec 2026 | Course program v5.1 imported unmodified into `program/`; check PASS |
 
 Tags are created on GitHub (Releases → Draft a new release → new tag on the listed commit). If a tag is missing,
 `git checkout <commit>` with the hash in the table does the same.

@@ -1,0 +1,187 @@
+ROUND 1: Rev 0 inputs -> Rev 1
+---------------------------------------------------------------------------------------------------- 
+STU-D3.1 FORM COEFFICIENTS (hull from the KCS parent at T_d = 9.20 m)
+  Fn 0.249 (Lpp)  C_B 0.6579  C_M 0.9851  C_P 0.6679  C_WP 0.8390  C_VP 0.7842  LCB -0.99 %  LWL 151.2 m
+  V 23,719 m3, Delta 24,482 t, KB 5.02, BM 7.10, KM 12.12 m; bulb A_BT 20.7 m2 at h_B 4.46 m; transom 0.0 m2
+  checks: C_B Ayre 0.662, Jensen 0.636;  C_M Kerlen 0.981, HSVA 0.977;  C_WP (1+2C_B)/3 0.772;  hull warnings none
+  ITC 69: V 49,984 m3, Vc 28,002 m3 -> GT 14,694, NT 6,211
+---------------------------------------------------------------------------------------------------- 
+STU-D3.3 POWER AND PROPULSION
+   V    Fn     RT kN   PE kW    w      t    eta_R  eta_H  PB kW   PB(1+SM) kW
+  10.0 0.134    173.4     892  0.310  0.205  1.005  1.151    1297      1492
+  11.0 0.147    208.8    1182  0.309  0.205  1.005  1.150    1720      1978
+  12.0 0.160    248.5    1534  0.308  0.205  1.005  1.149    2235      2571
+  13.0 0.174    293.7    1964  0.308  0.205  1.005  1.148    2865      3294
+  14.0 0.187    347.3    2501  0.307  0.205  1.005  1.147    3650      4198
+  15.0 0.200    406.6    3138  0.306  0.205  1.005  1.146    4583      5270
+  16.0 0.214    483.3    3978  0.306  0.205  1.005  1.146    5814      6686
+  17.0 0.227    579.5    5068  0.306  0.205  1.005  1.145    7412      8524
+  18.0 0.240    665.2    6160  0.305  0.205  1.005  1.144    9014     10366
+  18.5 0.247    713.5    6791  0.305  0.205  1.005  1.144    9940     11431
+  19.0 0.254    775.2    7577  0.305  0.205  1.005  1.144   11094     12758
+  20.0 0.267    959.0    9867  0.304  0.205  1.005  1.143   14454     16622
+  21.0 0.281   1218.1   13160  0.304  0.205  1.005  1.142   19286     22179
+  service 18.5 kn: RT 713.5 kN = RF(1+k1) 440.9 + RW 158.9 + RA 102.6 + Rapp 6.1 + RB 4.9 + RTR 0.0; 1+k1 1.231, S 5162 m2
+  w 0.305, t 0.205, eta_R 1.005, eta_H 1.144, eta_D 0.690;  PE 6791, PB 9940, service 11431, MCR 12701 kW
+  top speed (design draught, calm, 100 % MCR) 19.48 kn;  Admiralty C of the result 420;  power exponent 19-21 kn 5.5
+  propeller: Keller A_E/A_0 >= 0.625 -> 0.63; free optimum P/D 0.90, eta0 0.590 at 113.3 rpm
+  engine 7X62DF-S2.0: SMCR 12701 kW at 107.3 rpm = 86.5% of the field top (14680 kW), dry 370 t, length 8.26 m
+  propeller B4-63, D 6.2 m, P/D 1.10, J 0.649, eta0 0.581, 98.7 rpm, tip 32.0 m/s
+  electric load (kW): Sea 1997, Manoeuvring 2669, Port, cargo 1830, Port, idle 1719  (reefers 1350); gensets 3 x 1498 kWe, running [2, 3, 2, 2]; PTI at 8.0 kn 840 kW
+  round voyage: sea 93.9 h, port 68.1 h; E_ME 1085 MWh, E_DG 344 MWh -> LNG 217.8 t (484 m3), pilot MGO 1.74 t, gas share 99.31%; HFO back-up reserve 272 t; CO2 604 t, CO2e 730 t
+---------------------------------------------------------------------------------------------------- 
+STU-D3.4 SUBDIVISION, LNG, TEU
+  aft peak 0-5.0 | ER 5.0-23.3 (18.3 m) | LNG hold 23.3-38.3 | cargo 38.3-136.6 (15 bays) | collision bhd 140.1 | deckhouse 121.5-134.6;  7 WT bulkheads
+  LNG: 479 t net -> 1065 m3 net -> / (0.95 - 0.03) -> tank 1157 m3: D 11.50 m x L 13.1 m (side clear 5.26 m) -> hold 15.1 m long, gross 4283 m3, vol. eff. 0.27
+  grid: 9 rows x 5 tiers in the hold, 10 rows x 5 tiers on deck
+  TEU: hold 468 (k_U 0.69) + deck 800 = 1268 (target 1300);  without LNG 1380 -> TEU lost to LNG 112 (hold 62, deck 50)
+  capacities m3: holds 24,405 + hatchways 3,597; double bottom 2,574, wings 4,209, fore peak 474, aft peak 1,029, ER 3,597
+  side thruster: A_L 2593 m2, wind 236 kN -> 909 kW
+---------------------------------------------------------------------------------------------------- 
+STU-D3.2 WEIGHTS AND BALANCE
+  group                                                          W t   LCG m   KG m
+  Hull steel (Watson, incl. forecastle)                         4823    69.9   8.99
+  Superstructure: forward deckhouse + casing (Watson share)      193   128.1  20.30
+  Outfit (K_OT L B)                                             1411    74.5  14.55
+  Machinery: 7X62DF-S2.0 + remainder (Watson)                    903    14.1   6.24
+  LNG system: Type C tank + FGSS, TCS                            465    30.8   7.50
+  Reserve                                                        156    63.4  11.84
+  LIGHT SHIP                                                    7951    63.4   9.91  (KG/DS 0.65)
+  yardsticks: A.36 6871, Szelangiewicz eq.42 6437, eq.26 6445, eq.27 6824 t; KG eq.44 10.21 m, x_G eq.43 60.7 m;  steel Watson 5016 (EN 6097) vs Chapman 3823 t; machinery Watson 1176 t
+  Cargo, 1,300 TEU x 10 t (homogeneous)                        13000    72.0  17.37
+  LNG, 2 round voyages + 10%                                     479    30.8   7.50
+  MGO pilot fuel                                                   4    17.9   3.00
+  HFO back-up, one round voyage in diesel mode                   272    44.7   0.70
+  Lubricating oil                                                 20    14.1   1.40
+  Fresh water                                                     74     7.5   6.00
+  Provisions and stores                                            4   128.1  20.30
+  Crew and effects                                                 3   128.1  20.30
+  Spares                                                          27    14.1   6.24
+  Ballast, double bottom (GM0 >= 0.50 m)                           0    87.4   0.70
+  DEADWEIGHT, design departure                                 13882
+  Delta = LS + DWT = 21,832 t -> T_d = Delta / (rho K L B C_B) = 8.20 m;  summer T_s 9.2 m: Delta_s 24,482 t, DWT_s 16,531 t (12.7 t/TEU)
+  design departure: LCG 67.3 m (LCB at T_d 73.9 m), KG 14.16 m, KM 12.04 m -> GM0 -2.12 m (no free surface; SP07)
+---------------------------------------------------------------------------------------------------- 
+REV 1: T_d 8.20, Delta 21,832.28, MCR 12,700.99, LNG 217.79, V_LNG_gross 4,283.10, V_tank 1,157.31, TEU 1268, LS 7,950.58, DWT 13,881.69, DWT_s 16,531.29, GT 14,694.19
+  OK   T_d <= T_max
+  OK   T_s <= T_max
+  FAIL TEU >= N_TEU
+  OK   EEDI band 15,000-40,000 t (summer DWT)
+  OK   light ship without LNG system within +-10 % of A.36
+  FAIL GM0 >= GM_target in the design departure (before free surface)
+  OK   ballast within the tank capacity
+  OK   L/B within the hull-generator and H&M cargo-ship ranges (5.5 / 5.3)
+
+REVISIONS
+  Rev 1: B 26.3 m, T_d 8.20 m, Delta 21,832 t, MCR 12,701 kW (7X62DF-S2.0), LNG 217.8 t, tank 1,157 m3, gross 4,283 m3, TEU 1268, LS 7,951 t, ballast 0 t, GM0 -2.12 m
+  Rev 2: B 28.8 m, T_d 7.94 m, Delta 23,144 t, MCR 12,710 kW (7X62DF-S2.0), LNG 217.9 t, tank 1,158 m3, gross 4,816 m3, TEU 1420, LS 8,574 t, ballast 687 t, GM0 0.56 m
+  Rev 3: B 28.8 m, T_d 7.78 m, Delta 22,675 t, MCR 12,451 kW (6X62DF-S2.0), LNG 214.6 t, tank 1,141 m3, gross 4,737 m3, TEU 1426, LS 8,522 t, ballast 284 t, GM0 0.50 m
+  Rev 4: B 28.8 m, T_d 7.76 m, Delta 22,627 t, MCR 12,291 kW (6X62DF-S2.0), LNG 212.6 t, tank 1,130 m3, gross 4,723 m3, TEU 1426, LS 8,516 t, ballast 249 t, GM0 0.56 m
+  Rev 5: B 28.8 m, T_d 7.68 m, Delta 22,373 t, MCR 12,271 kW (6X62DF-S2.0), LNG 212.4 t, tank 1,128 m3, gross 4,721 m3, TEU 1426, LS 8,512 t, ballast 0 t, GM0 0.97 m
+  Rev 6: B 28.8 m, T_d 7.68 m, Delta 22,380 t, MCR 12,191 kW (6X62DF-S2.0), LNG 211.3 t, tank 1,123 m3, gross 4,713 m3, TEU 1434, LS 8,522 t, ballast 0 t, GM0 1.16 m
+
+ROUND 6: Rev 5 inputs -> Rev 6
+---------------------------------------------------------------------------------------------------- 
+STU-D3.1 FORM COEFFICIENTS (hull from the KCS parent at T_d = 7.68 m)
+  Fn 0.249 (Lpp)  C_B 0.6579  C_M 0.9851  C_P 0.6679  C_WP 0.8390  C_VP 0.7842  LCB -0.99 %  LWL 151.2 m
+  V 21,682 m3, Delta 22,380 t, KB 4.19, BM 10.20, KM 14.39 m; bulb A_BT 18.9 m2 at h_B 3.72 m; transom 0.0 m2
+  checks: C_B Ayre 0.662, Jensen 0.636;  C_M Kerlen 0.981, HSVA 0.977;  C_WP (1+2C_B)/3 0.772;  hull warnings ['L/B = 5.174 is outside 5.5-7.5', 'B/T = 3.750 is outside 2.5-3.5']
+  ITC 69: V 56,400 m3, Vc 31,809 m3 -> GT 16,639, NT 7,083
+---------------------------------------------------------------------------------------------------- 
+STU-D3.3 POWER AND PROPULSION
+   V    Fn     RT kN   PE kW    w      t    eta_R  eta_H  PB kW   PB(1+SM) kW
+  10.0 0.134    173.9     894  0.343  0.217  1.003  1.192    1260      1449
+  11.0 0.147    209.1    1183  0.342  0.217  1.003  1.190    1670      1920
+  12.0 0.160    248.6    1535  0.342  0.217  1.003  1.188    2169      2494
+  13.0 0.174    293.4    1962  0.341  0.217  1.003  1.187    2776      3193
+  14.0 0.187    345.8    2491  0.340  0.217  1.003  1.186    3528      4057
+  15.0 0.200    404.7    3123  0.339  0.217  1.003  1.184    4428      5093
+  16.0 0.214    477.3    3929  0.339  0.217  1.003  1.183    5576      6413
+  17.0 0.227    573.5    5015  0.338  0.217  1.003  1.182    7125      8193
+  18.0 0.240    659.8    6110  0.337  0.217  1.003  1.181    8687      9990
+  18.5 0.247    704.8    6708  0.337  0.217  1.003  1.181    9541     10972
+  19.0 0.254    760.7    7436  0.337  0.217  1.003  1.180   10581     12168
+  20.0 0.267    929.0    9558  0.336  0.217  1.003  1.179   13611     15652
+  21.0 0.281   1179.1   12738  0.336  0.217  1.003  1.178   18151     20874
+  service 18.5 kn: RT 704.8 kN = RF(1+k1) 437.7 + RW 150.7 + RA 100.9 + Rapp 5.6 + RB 9.9 + RTR 0.0; 1+k1 1.243, S 5073 m2
+  w 0.337, t 0.217, eta_R 1.003, eta_H 1.181, eta_D 0.710;  PE 6708, PB 9541, service 10972, MCR 12191 kW
+  top speed (design draught, calm, 100 % MCR) 19.53 kn;  Admiralty C of the result 412;  power exponent 19-21 kn 5.4
+  propeller: Keller A_E/A_0 >= 0.672 -> 0.68; free optimum P/D 0.90, eta0 0.574 at 111.4 rpm
+  engine 6X62DF-S2.0: SMCR 12191 kW at 107.5 rpm = 96.8% of the field top (12596 kW), dry 325 t, length 7.26 m
+  propeller B4-68, D 6.2 m, P/D 1.07, J 0.618, eta0 0.567, 98.8 rpm, tip 32.1 m/s
+  electric load (kW): Sea 1997, Manoeuvring 2709, Port, cargo 1830, Port, idle 1719  (reefers 1350); gensets 3 x 1498 kWe, running [2, 3, 2, 2]; PTI at 8.0 kn 812 kW
+  round voyage: sea 93.9 h, port 68.1 h; E_ME 1041 MWh, E_DG 344 MWh -> LNG 211.3 t (470 m3), pilot MGO 1.69 t, gas share 99.31%; HFO back-up reserve 264 t; CO2 587 t, CO2e 709 t
+---------------------------------------------------------------------------------------------------- 
+STU-D3.4 SUBDIVISION, LNG, TEU
+  aft peak 0-5.0 | ER 5.0-22.3 (17.3 m) | LNG hold 22.3-37.0 | cargo 37.0-135.3 (15 bays) | collision bhd 140.1 | deckhouse 120.5-133.6;  7 WT bulkheads
+  LNG: 465 t net -> 1033 m3 net -> / (0.95 - 0.03) -> tank 1123 m3: D 11.48 m x L 12.8 m (side clear 5.76 m) -> hold 14.8 m long, gross 4713 m3, vol. eff. 0.24
+  grid: 10 rows x 5 tiers in the hold, 11 rows x 5 tiers on deck
+  TEU: hold 554 (k_U 0.74) + deck 880 = 1434 (target 1300);  without LNG 1555 -> TEU lost to LNG 121 (hold 66, deck 55)
+  capacities m3: holds 27,817 + hatchways 3,993; double bottom 3,013, wings 4,192, fore peak 525, aft peak 1,464, ER 4,174
+  side thruster: A_L 2820 m2, wind 257 kN -> 989 kW
+---------------------------------------------------------------------------------------------------- 
+STU-D3.2 WEIGHTS AND BALANCE
+  group                                                          W t   LCG m   KG m
+  Hull steel (Watson, incl. forecastle)                         5316    69.1   8.99
+  Superstructure: forward deckhouse + casing (Watson share)      200   127.1  20.30
+  Outfit (K_OT L B)                                             1545    74.5  14.55
+  Machinery: 6X62DF-S2.0 + remainder (Watson)                    841    13.6   6.24
+  LNG system: Type C tank + FGSS, TCS                            453    29.6   7.66
+  Reserve                                                        167    63.7  11.92
+  LIGHT SHIP                                                    8522    63.7   9.98  (KG/DS 0.66)
+  yardsticks: A.36 8007, Szelangiewicz eq.42 7065, eq.26 6445, eq.27 7357 t; KG eq.44 10.33 m, x_G eq.43 61.8 m;  steel Watson 5516 (EN 6470) vs Chapman 4079 t; machinery Watson 1139 t
+  Cargo, 1,300 TEU x 10 t, bottom-up                           13000    70.6  16.03
+  LNG, 2 round voyages + 10%                                     465    29.6   7.66
+  MGO pilot fuel                                                   4    17.9   3.00
+  HFO back-up, one round voyage in diesel mode                   264    44.7   0.70
+  Lubricating oil                                                 20    13.6   1.45
+  Fresh water                                                     74     7.5   6.00
+  Provisions and stores                                            4   127.1  20.30
+  Crew and effects                                                 3   127.1  20.30
+  Spares                                                          25    13.6   6.24
+  Ballast, tank pairs (GM >= 0.30 m dep. and arr.)                 0    86.1   0.73
+  DEADWEIGHT, design departure                                 13857
+  Delta = LS + DWT = 22,380 t -> T_d = Delta / (rho K L B C_B) = 7.68 m;  summer T_s 9.2 m: Delta_s 28,072 t, DWT_s 19,550 t (15.0 t/TEU)
+  design departure: LCG 66.5 m (LCB at T_d 73.1 m), KG 13.31 m, KM 14.47 m -> GM0 1.16 m (no free surface; SP07)
+---------------------------------------------------------------------------------------------------- 
+STAGE 4 STABILITY AND FREEBOARD (course skeleton conventions)
+  cargo bottom-up: KG 16.03 m (spread over all slots 17.13 m)
+  departure, no ballast    Delta   22,380 t  T  7.68  KM 14.47  KG 13.31  FS 0.00  GM  1.16 m  LCG  66.5 m
+  arrival, no ballast      Delta   21,888 t  T  7.55  KM 14.43  KG 13.44  FS 0.13  GM  0.85 m  LCG  67.4 m
+  departure, design        Delta   22,380 t  T  7.68  KM 14.47  KG 13.31  FS 0.00  GM  1.16 m  LCG  66.5 m
+  arrival, design          Delta   21,888 t  T  7.55  KM 14.43  KG 13.44  FS 0.13  GM  0.85 m  LCG  67.4 m
+  tank pairs used 0 of 24 (capacity 6,761 t): 
+  GM_MIN 0.3 m: OK; note: departure GM 1.16 m > GM_HIGH 0.6 m (stiff ship)
+  freeboard (summer T_s): F_S 3908 mm -> T_max 10.11 m; bow 7415 mm vs F_b 6206 mm -> OK
+  freeboard (design T_d): F_S 3922 mm -> T_max 10.09 m; bow 8936 mm vs F_b 6232 mm -> OK
+  homogeneous capacity at 10 t/TEU (GM >= GM_MIN dep./arr., T <= T_s 9.2 m): 1434 TEU, T 8.27 m, ballast 869 t, GM 0.50/0.38 m
+  homogeneous capacity at 14 t/TEU (GM >= GM_MIN dep./arr., T <= T_s 9.2 m): 1274 TEU, T 9.11 m, ballast 476 t, GM 0.49/0.31 m
+---------------------------------------------------------------------------------------------------- 
+REV 6: T_d 7.68, Delta 22,379.62, MCR 12,190.81, LNG 211.34, V_LNG_gross 4,712.58, V_tank 1,123.05, TEU 1434, LS 8,522.15, DWT 13,857.46, DWT_s 19,549.62, GT 16,639.39
+  OK   T_d <= T_max
+  OK   T_s <= T_max
+  OK   TEU >= N_TEU
+  OK   EEDI band 15,000-40,000 t (summer DWT)
+  OK   light ship without LNG system within +-10 % of A.36
+  OK   GM >= GM_MIN at departure and arrival (Stage 4)
+  OK   ballast within the tank capacity
+  FAIL L/B within the hull-generator and H&M cargo-ship ranges (5.5 / 5.3)
+  OK   summer draught within the ICLL freeboard (T_s <= T_max_FB) and bow height
+  OK   TEU at 10 t >= N_TEU with GM and T_s (Stage 4)
+
+RESPONSE TO INPUT CHANGES (one round each from the inputs of the last revision)
+  change                             TEU   T_d  GM dep/arr  ball.      MCR MW     LS  LNG lost  @14t
+  None                              1434  7.68  1.16/ 0.85      0  12.19 (6 cyl)   8522  211  121  1274
+  4 tiers on deck                   1258  7.68  1.39/ 1.09      0  12.19 (6 cyl)   8522  211  110  1258
+  B 26.3 m (9 rows in the hold)     1292 10.56  0.27/ 0.12   6396  11.31 (6 cyl)   7902  200  114  1042
+  D 16.0 m (6 tiers in the hold)    1564  7.80  0.77/ 0.46      0  12.19 (6 cyl)   8862  211  147  1244
+  N = 1                             1456  7.53  1.19/ 1.00      0  12.19 (6 cyl)   8322  211   99  1296
+  N = 3                             1400  7.83  0.88/ 0.70      0  12.19 (6 cyl)   8723  211  155  1240
+  V = 18.0 kn                       1434  7.65  1.13/ 0.91      0  11.08 (6 cyl)   8470  201  121  1274
+  V = 19.0 kn                       1428  7.73  1.10/ 0.93      0  13.55 (7 cyl)   8634  224  129  1278
+  12 t per TEU                      1434  8.57  0.53/ 0.41      0  12.19 (6 cyl)   8522  211  121  1274
+  eta0 = 0.567 (B-series)           1424  7.72  1.05/ 0.88      0  12.90 (7 cyl)   8608  220  133  1264
+
+BEAM OR BALLAST (Stage 4 method)
+B 26.3 m: slots 1245 (hold 445, deck 800), T_d 10.59 m, MCR 13,947 kW, LS 7,962 t; GM no ballast -2.59 / -2.83 m; tanks 6,284 t, fits False, ballast 6,284 t -> GM -0.28 / -0.46 m; TEU at 10 t 1065, at 14 t 885
+B 28.8 m: slots 1434 (hold 554, deck 880), T_d 7.68 m, MCR 12,191 kW, LS 8,522 t; GM no ballast 1.16 / 0.85 m; tanks 6,761 t, fits True, ballast 0 t -> GM 1.16 / 0.85 m; TEU at 10 t 1434, at 14 t 1274

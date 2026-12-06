@@ -1,0 +1,79 @@
+# Group 8 · Azores Express · PNSO 2026 (IST)
+
+Ship design project for *Ship and Ocean Systems Design* 2026/27, Instituto Superior Técnico.
+Group 8 (students 121529, 121534, 97439). Baseline A: gearless dual-fuel LNG/HFO container ship,
+1,300 TEU at 10 t/TEU, 18–19 kn, weekly round voyage Lisbon – Ponta Delgada – Praia da Vitória – Lisbon.
+
+The written work (tagged values, sources, decisions, AI use log) is in the group's project doc.
+This repository holds the **code and data** that reproduce the numbers in it.
+
+## Folders
+
+| Folder | Deliverable | Contents |
+|---|---|---|
+| `d3/` | D3 Ship Model (inputs for D4–D7, SP02, SP07) | `d3_model.py` and the two course files it needs |
+| `outputs/` | all | printouts of the runs quoted in the project doc |
+
+Later deliverables get their own folder (`d1/`, `d2/`, `d4/`, `d6/`, …).
+
+## Run the D3 model
+
+Needs Python 3.8+ and numpy.
+
+```
+cd d3
+python d3_model.py
+```
+
+It takes about 20 s and prints Round 1 (Rev 0 → Rev 1), the revisions table, the Rev 6 report, the
+response-to-inputs table and the beam-or-ballast comparison. The output must match
+`outputs/design_output_rev6.txt` exactly:
+
+```
+cd d3
+python d3_model.py > ../outputs/check.txt
+diff ../outputs/check.txt ../outputs/design_output_rev6.txt && echo "Rev 6 reproduced"
+```
+
+**In Colab** (private repo): create a GitHub personal access token with read access to this repo, store it in
+Colab's Secrets panel as `GH_TOKEN`, then
+
+```
+from google.colab import userdata
+token = userdata.get("GH_TOKEN")
+!git clone https://{token}@github.com/fabricioxpro/group8-azores-express.git
+%cd group8-azores-express/d3
+!python d3_model.py
+```
+
+Never paste the token into a notebook cell or commit it.
+
+## Pinned course files
+
+`d3_model.py` imports `make_hull.py` from its own folder, and `make_hull.py` reads `KCS_offsets.csv` from the same
+folder (if the CSV is missing it downloads it, so keep it here to run offline). Both are copied unchanged from the
+course repository github.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026, commit f57b107 (5 Dec 2026),
+`groups/common/stages1to4_v5.1/`.
+
+| File | md5 | Note |
+|---|---|---|
+| `d3/make_hull.py` | 4bf4905858bc9bece78f9b3cd0f4e1f8 | v5.1; the v5.0 file (`stages1to4/`, `week3/`) gives identical output |
+| `d3/KCS_offsets.csv` | c9b940f4d9600aa0af4783269b43f39f | same in every course folder |
+| `d3/d3_model.py` | cbc3628b2444cd8d884428a51d7aaf45 | Rev 6 (tag `rev6`) |
+
+Do not update the course files silently: if a new course release changes them, rerun, compare with the stored
+output, and record any change in the project doc.
+
+## Revisions
+
+Each design revision that the report quotes is a git tag. `git checkout rev6` gives exactly the code behind the
+Rev 6 numbers.
+
+| Tag | Date | What |
+|---|---|---|
+| `rev6` | 6 Dec 2026 | D3 converged: B 28.8 m, course Stage 4 stability; Δ 22,380 t, 1,434 TEU, MCR 12.19 MW |
+
+## AI use
+
+Code in this repository was written with the help of Claude (Anthropic); this is declared in the AI use log of
+the project doc, as the course requires.

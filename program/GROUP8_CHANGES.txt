@@ -36,3 +36,9 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 ETS CO2e 24,588 -> 22,589 t a year; RFR 513 -> 507 EUR/TEU; EEDI margin +3.2 -> +4.8 %;
                 CII 2029 15.82 -> 15.65 (C). SFOC_LNG 147 g/kWh kept (WinGD R1 ISO gas BSEC 6,982 kJ/kWh = 142 g/kWh
                 at full load, no tolerance: SP02 checks the part-load value at V_OP). rpm To be checked in SP02
+ 5  2026-12-06  STU-D3.3,   inputs.py        SHAFT_G_KW 800 -> 2,000: the PTO carries the whole sea      Group 8 decision 6 Dec
+                SP02.7                       load with 300 reefers (1,765 <= 0.9 x 2,000 kW)            (fuel blend: PTO sized
+                                                                                                        to the sea load)
+                Moved: gensets at sea 2 -> 0; per round voyage LNG 97 -> 115 t, gas oil 42 -> 18 t; tank 310 -> 369 m3
+                (still 1 bay, 55 TEU); price 43.01 -> 43.77 M EUR; RFR 507 unchanged; ETS 22,589 -> 21,688 t CO2e;
+                CII 2029 15.65 -> 14.85 (C to 2033); EEDI +4.9 %

@@ -323,7 +323,11 @@ N_BOW_THRUSTERS, LATERAL_AREA = 1, 1800.0                 # [DESIGN] bow thruste
 SCRUBBER = "none"                 # [EQUIPMENT] none: LNG, and gas oil in the ECA
 N_DG, DG_CYL, DG_BORE, DG_KW, DG_RPM = 3, 6, 270.0, 900.0, 900.0   # [EQUIPMENT] diesel generators
 N_TG, TG_KW, N_CLUTCH_G, CLUTCH_G_KW = 0, 500.0, 0, 500.0          # [EQUIPMENT] turbo- and clutch generators: none
-N_SHAFT_G, SHAFT_G_KW = 1, 800.0  # [EQUIPMENT] the PTO/PTI on the shaft, kW (ASSUMED)
+N_SHAFT_G, SHAFT_G_KW = 1, 2000.0  # [EQUIPMENT] the PTO/PTI on the shaft, kW (ASSUMED)
+                                  # G8 (STU-D3.3/SP02.7, 6 Dec 2026): 2,000 kW, was 800: carries the whole load at
+                                  # sea with 300 reefers (1,765 kW <= PTO_MAX x 2,000 = 1,800 kW), so the gensets stop
+                                  # at sea; as PTI it drives the ship home on the gensets (brief: 7-8 kn). ASSUMED;
+                                  # SP02.7 checks the PTO/PTI modes and the frequency converter
 P_INSTALLED_KW = 3000.0           # [DESIGN] electrical power installed, kW (ASSUMED)
 COLD_STORE_M3 = 60.0              # [DESIGN] refrigerated provision stores, m3
 N_FW_GEN, FW_GEN_T_DAY = 1, 25.0  # [EQUIPMENT] fresh water generators, t/day

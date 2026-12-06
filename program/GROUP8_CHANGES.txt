@@ -18,3 +18,10 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 Moved (main.py, least-power ship 10/0.322): electric sea/man/port 1105/1831/920 -> 1765/2492/1580 kW;
                 gensets' gas oil 19.0 -> 41.1 t per round voyage; RFR 493 -> 513 EUR/TEU; CII 2029 C -> D,
                 E from 2032 (the course CII has no reefer deduction: change 3); EEDI +3.2 % unchanged; MCR +9 kW
+ 3  2026-12-06  STU-D7.1    inputs.py,       G5 reefer correction of the attained CII (MEPC.355(78)     Group 8 decision 6 Dec
+                            compliance.py    4.3.1, App. 1 Part A): reefers' fuel x (0.75 - 0.03 y),    (fuel blend); the course
+                                             C_x 2.75 kW per reefer (no monitoring), fuel of the        CII omits the correction
+                                             supplying plant (PTO share LNG, rest gas oil). New:
+                                             CII_G5_REEFER, CII_REEFER_KW, CII_G5_YEAR0; reefer_co2()
+                Moved: reefers' fuel 4,087 t CO2 a year; 2029 factor 0.57: attained CII 17.86 -> 15.82; rating
+                D -> C 2029-2031, D 2032-2033, E from 2034. Checked: CII_G5_REEFER = False gives main_01 exactly

@@ -363,6 +363,13 @@ CII_BANDS = (0.83, 0.94, 1.07, 1.19)   # [RULE] exp(d1..d4), container ships (ME
 CII_Z = {2023: 5.0, 2024: 7.0, 2025: 9.0, 2026: 11.0,             # [RULE] % below the 2019 line: MEPC.338(76)
          2027: 13.625, 2028: 16.25, 2029: 18.875, 2030: 21.5}    # [RULE] MEPC.400(83)
 CII_Z_STEP = 2.625                # % a year after 2030: the 2027-2030 trend (ASSUMED: not yet set by IMO)
+# G8 (STU-D7.1, 6 Dec 2026): the reefer correction of the CII, MEPC.355(78) (CII Guidelines G5) 4.3.1 and
+# Appendix 1 Part A: the fuel for the reefers' electricity, times (0.75 - 0.03 y), y = year - 2023, is taken off the
+# CO2 of the attained CII. Ship without reefer monitoring: C_x = 2.75 kW per reefer, 24 h a day, at sea and in port.
+CII_G5_REEFER = True              # G8 [RULE] apply the G5 reefer correction (False: the course CII, no correction)
+CII_REEFER_KW = 2.75              # G8 [RULE] C_x, kW per reefer, G5 App. 1 Part A (default without monitoring;
+                                  # a metered ship deducts its measured kWh: our load table uses KW_REEFER)
+CII_G5_YEAR0 = 2023               # G8 [RULE] y = 0 in 2023, the factor reaches 0 in 2048 (ASSUMED: not below 0)
 
 # ---- C5. THE NORTH-EAST ATLANTIC ECA (STU-D7.5, MEPC.407(84)): Lisbon inside, the Azores EEZ outside --------------
 ECA_TIER3_CONTRACT = 2027         # [RULE] NOx Tier III for ships contracted from 1 Jan 2027 (in force 1 Sep 2027)

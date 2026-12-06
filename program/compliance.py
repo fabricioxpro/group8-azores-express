@@ -112,14 +112,35 @@ def cii(sm, econ):
     attained = co2 / (sm["DWT"] * nm)
     a, c = I.CII_REF
     ref = a * sm["DWT"] ** -c
+    g5, g5_ops = reefer_co2(voy)                            # G8 (STU-D7.1): g CO2 a year of the reefers' fuel
     years = []
     for year in range(I.DELIVERY_YEAR, I.DELIVERY_YEAR + I.LIFE):
         z, adopted = cii_z(year)
         req = (1 - z / 100) * ref
-        att = co2_ops / (sm["DWT"] * nm) if year >= I.OPS_FROM else attained
+        ops = year >= I.OPS_FROM
+        f_g5 = max(0.0, 0.75 - 0.03 * (year - I.CII_G5_YEAR0)) if I.CII_G5_REEFER else 0.0   # G8: G5 factor
+        att = ((co2_ops if ops else co2) - f_g5 * (g5_ops if ops else g5)) / (sm["DWT"] * nm)
         years.append(dict(year=year, Z=z, adopted=adopted, required=req, ratio=att / req,
-                          rating=rating(att / req), attained=att))
-    return dict(co2_t=co2 / 1e6, nm=nm, attained=attained, ref=ref, years=years)
+                          rating=rating(att / req), attained=att, f_g5=f_g5))
+    return dict(co2_t=co2 / 1e6, nm=nm, attained=attained, ref=ref, years=years, g5_co2_t=g5 / 1e6)
+
+
+def reefer_co2(voy):
+    """G8 (STU-D7.1, 6 Dec 2026). CO2 of the fuel for the reefers' electricity in one year, g, before the G5 factor:
+    MEPC.355(78) Appendix 1 Part A without monitoring, CII_REEFER_KW x 24 h x reefer-days at sea and in port. The
+    fuel is that of the plant supplying the electricity (G5: the SFOC of the engines that supply it): at sea the
+    shaft generator's share PTO / load at sea is main-engine LNG at SFOC_LNG / ETA_PTO, the rest gas oil in the
+    gensets at SFC_AE; in port the gensets. Returns (without, with shore power at the OPS_PORTS)."""
+    el, Z = voy["el"], voy["Z"]
+    kw = I.CII_REEFER_KW * I.N_REEFERS
+    f_pto = el["pto"] / el["load"]["sea"] if el["load"]["sea"] else 0.0
+    e_sea = kw * el["hours"]["sea"]                                                   # kWh a round voyage
+    sea = e_sea * (f_pto * I.SFOC_LNG / I.ETA_PTO * I.FUELS["LNG"][0]
+                   + (1 - f_pto) * I.SFC_AE * I.FUELS["MGO"][0])                      # g CO2
+    port = [kw * (h + I.T_MAN) * I.SFC_AE * I.FUELS["MGO"][0] for h in el["hours"]["berth"]]
+    shore = [p * (1.0 - I.T_MAN / (h + I.T_MAN)) if s else 0.0                        # at berth from the shore
+             for p, h, s in zip(port, el["hours"]["berth"], I.OPS_PORTS)]
+    return (sea + sum(port)) * Z, (sea + sum(port) - sum(shore)) * Z
 
 
 # ==== 4. THE NORTH-EAST ATLANTIC ECA (MEPC.407(84)) ==================================================================
@@ -192,6 +213,11 @@ def report(c):
     print(f"CII   D7.1  attained {ci['attained']:.2f} g CO2/t nm ({ci['co2_t']:,.0f} t CO2, "
           f"{ci['nm']:,.0f} nm a year); line {ci['ref']:.2f}; rating {cii_span(ci['years'])}  "
           f"(* after 2030: Z by the trend, not yet set by IMO)")
+    if I.CII_G5_REEFER:                                    # G8 (STU-D7.1): the reefer correction, G5
+        y0 = ci["years"][0]
+        print(f"            G8: G5 reefer correction (MEPC.355(78) 4.3.1): reefers' fuel {ci['g5_co2_t']:,.0f} t CO2 a "
+              f"year x (0.75 - 0.03 y) taken off; {y0['year']}: factor {y0['f_g5']:.2f}, attained {y0['attained']:.2f}"
+              f" against {ci['attained']:.2f} uncorrected; the factor reaches 0 in {I.CII_G5_YEAR0 + 25}")
     print(f"ECA   D7.5  North-East Atlantic ECA, {ec['nm']:.0f} nm a round voyage (LNG {ec['lng']:.0f} t, gas oil "
           f"{ec['gas_oil']:.1f} t inside): NOx Tier III " + ("required (contract " + str(I.CONTRACT_YEAR) + "), "
           + ("met in gas mode" if ec["nox_ok"] else "NOT met") if ec["tier3"] else "not required")

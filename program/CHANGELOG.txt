@@ -1,0 +1,542 @@
+HOLD-CAPACITY PROJECT, STAGES 1 TO 4: CHANGELOG
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · project skeleton, Baseline A
+
+One entry per release, the newest first. A release is named v<stage>.<update>: v4.3 = Stages 1 to 4, update 3.
+Up to v5.0, every line a release changed carried a comment with its update number (ADDED, ADAPTED or MOVED
+(update n)); the entries below still name them. From v5.1 the code is clean of these marks, and this file is the
+record of what changed.
+Each entry says:
+    WHY        the reason for the change
+    FILES      the files changed, and what changed in each
+    RESULTS    "unchanged" (checked with checks/check_baseline.py), or which numbers moved and by how much
+    STUDENTS   what you need to do
+
+
+v5.1 · 5 December 2026 · STUDENT EDITION: the same program, easier to read (replaces v5.0)
+  WHY        v5.0 carried the history of its updates in its comments: ADDED, ADAPTED and MOVED marks, update and
+             decision numbers. v5.1 is the same code without them, with a reading guide.
+  FILES      every .py     the marks and numbers removed from comments and docstrings; the comments rewritten where a
+                           mark had left a fragment; lines of at most 120 characters (long print lines split, with
+                           no change to what they print).
+             main.py       the project tree at the top lists every file of the folder.
+             review.py     one printed label: "reported only, Q51" -> "reported only".
+             report.py     VERSION 5.1.
+             README.txt    HOW TO READ IT: the reading order, the function to read in each file and its main
+                           equations; WAY 2 points to the folder stages1to4_v5.1 of the course site.
+             CHANGELOG.txt this entry; the header; decision numbers removed from the entries below.
+  RESULTS    unchanged. The code is the same, statement for statement (the parsed code of every file compared with
+             v5.0, comments and docstrings aside); checks/check_baseline.py PASS; report.py gives the same numbers.
+             In baseline_A.json only the version and the comment text of D1 (the inputs' comments, re-wrapped)
+             changed, so its SHA-256 is new.
+  STUDENTS   Download Stages1to4_v5.1.zip. If you already started from v5.0, you need not change anything: the
+             numbers are the same.
+
+
+v5.0 · 5 December 2026 · RELEASE TO THE STUDENTS: the whole Baseline A program (v4.4 to v4.17 together)
+  WHY        The first release since v4.3. Everything below, from v4.4 on, goes out at once, with a review:
+  FILES      inputs.py     F_THRUSTER stays 0.10 kN/m2, now ASSUMED with its sources instead of a PLACEHOLDER:
+                           Bertram (0.08-0.12 kN/m2 of underwater lateral area), Carlton Table 14.1 (cargo ships
+                           0.06-0.10) and four container ships of 130-200 m (0.074-0.110 at C0 0.150).
+             baseline.py   load() says "run python report.py first" when baseline_A.json is missing;
+             report_doc.py the same when results/ is missing.
+             economics.py, electric.py, main.py, optimize.py, report.py, report_doc.py: unused names and
+                           f-strings without fields removed (pyflakes clean). No output changes.
+             report.py     VERSION 5.0.   README.txt  v5.0; the zip holds baseline_A.json; the packages to install.
+  RESULTS    unchanged (checks/check_baseline.py, reference_v4.15.txt; every module runs on its own).
+  STUDENTS   Download Stages1to4_v5.0.zip; pip install numpy matplotlib python-docx; python main.py for one ship,
+             python report.py for Baseline A, its results and the draft report (about 16 min). baseline_A.json
+             in the zip is Baseline A as the lecturer froze it: read it with baseline.py, never edit it.
+
+
+v4.17 · 5 December 2026 · the speed-power curve in the results and the draft report
+  WHY        The lecturer asked for a speed-power curve in the report: brake power in calm water
+             and with the sea margin, 10 to 20 kn every 0.5 kn, the blade area by Keller at each speed as for the
+             trial and top speeds, so those speeds lie on the curve and no number of the datasheet moves.
+  FILES      inputs.py     SPEED_CURVE = (10.0, 20.0, 0.5), kn: from, to, step (ADDED).
+             power.py      curve(ship, hull): for each speed V, Fn, P_E, P_B calm water and P with the sea margin, by
+                           service(), the function of the trial and top speeds (ADDED).
+             report.py     results/D3_speed_power.csv; results/fig_D3_speed_power.png (both curves, the MCR and the
+                           service rating as lines, the operating, contract, trial and top speeds marked); the curve
+                           in baseline_A.json (speed_power); _pyplot() holds the style of every figure and the new
+                           figure is speed_power_figure(r, sp); VERSION 4.17.
+             report_doc.py STU-D3.3: the figure, the table of the curve, the sentences and a gap for the discussion,
+                           after the power table.
+             README.txt    v4.17; D3_speed_power and six figures in RESULTS.
+  RESULTS    unchanged (checks/check_baseline.py, reference_v4.15.txt). New: D3_speed_power.csv, its figure, and the
+             speed_power entry of baseline_A.json; D1_design_basis.csv has the new input SPEED_CURVE.
+
+
+v4.16 · 5 December 2026 · the draft report in Word (report_doc.py)
+  WHY        The program now also drafts the group's report: a Word file, in the order of the
+             scope sheet, D1 to D10, with the numbers, tables and figures of the run and marked gaps for what the
+             group writes. It is in the student code. A fix found on the way: the design basis read only the first
+             line of a comment in inputs.py, so a PLACEHOLDER on the next line was missed (F_THRUSTER was tagged
+             Given or chosen).
+  FILES      report_doc.py new. python report_doc.py (seconds): results/Baseline_A_draft_report.docx from
+                           baseline_A.json (checked by baseline.load) and the files of results/. Title page,
+                           contents (Word fills it on opening), summary; D1 to D10 with one heading per STU item:
+                           the method in one line with its references, equations in Word's math, the tables of the
+                           CSV files with their source, the figures, short sentences with the results, and gaps
+                           [in brackets, on a tinted band]; the references; Appendix A, every input with its tag.
+                           It computes nothing of the ship. Needs python-docx (pip install python-docx).
+             report.py     calls report_doc.write() at its end (a message if python-docx is missing); VERSION
+                           4.16; design_basis() joins the indented comment lines under an input (ADAPTED, update 16):
+                           D1_design_basis.csv now tags F_THRUSTER, PORT_T_MAX and HM_RANGE "To be checked" and
+                           C_SLIP "Assumed".
+             README.txt    twenty-one files; report_doc.py in the lists, the build order and RESULTS.
+  RESULTS    unchanged (checks/check_baseline.py, reference_v4.15.txt): no number of the ship moved. In results/,
+             D1_design_basis.csv has the full comments and the four new tags; baseline_A.json carries version 4.16.
+  STUDENTS   pip install python-docx, then python report.py (or python report_doc.py after a report.py run). Open
+             results/Baseline_A_draft_report.docx in Word, let it update the fields, and replace each gap.
+
+
+v4.15 · 5 December 2026 · report.py, results/ and the frozen baseline_A.json; baseline.py; the thruster on the PTO
+  WHY        The last of the four releases: Baseline A written once, every number of D1-D10 in one file per
+             deliverable, and the read-only door for the specializations.
+             the shaft generator feeds the bow thruster when manoeuvring; the epsilon table uses the tie rule and
+             ENGINE_LOAD moves +/-5 % in the tornado; matplotlib figures; everything computed in the JSON.
+  FILES      report.py     new. python report.py: D6 (640 candidates), Baseline A closed again, review.run, then
+                           results/: D1_design_basis (every input, its tag Given or chosen / Assumed / Rule / To be
+                           checked, its comment), D3_ship_model, D3_weights, D3_power, D4_voyage, D4_finance,
+                           D5_validation, D6_candidates, D6_pareto, D6_tornado, D7_compliance, D8_hydrostatics,
+                           D8_capacity, D8_offsets, D10_datasheet, and fig_D6_pareto, fig_D6_tornado, fig_D7_gz,
+                           fig_D3_electric, fig_D3_trim (PNG); then baseline_A.json: version, date, x, the inputs,
+                           ship, Stage 4, freeboard, economics, compliance, the six reviews, D6 summary, datasheet,
+                           with the SHA-256 of its content. About 16 min.
+             baseline.py   new. load(): baseline_A.json, its SHA-256 checked, read only (a change raises TypeError);
+                           variant(overrides, label): Baseline A closed again with design variables or inputs
+                           changed, the datasheet in three columns (Baseline A, variant, difference),
+                           variant_<label>.json.
+             electric.py   manoeuvring: the PTO feeds the bow thruster (up to PTO_MAX of its rating), the gensets
+                           the rest; its LNG and pilot gas oil by port. ADDED (update 15).
+             deadweight.py the LNG and pilot gas oil of the PTO when manoeuvring. ADAPTED (update 15).
+             economics.py  fuel_by_place(): the manoeuvring LNG and pilot gas oil in the ports.
+             optimize.py   least_mcr() (MOVED out of choose()): the tie rule for choose() and epsilon(); tornado():
+                           TORNADO_STEP (ENGINE_LOAD +/-5 %).
+             power.py      speeds() (MOVED out of report()): trial and top speed, for the datasheet.
+             review.py     Baseline A from baseline_A.json when it exists.
+             inputs.py     TORNADO_STEP. ADDED.
+             checks/       reference_v4.15.txt replaces reference_v4.14.txt.
+  RESULTS    main.py: the least-power ship hardly moves (8,587 kW, RFR 493); with the thruster on the PTO the gensets
+             carry 1,201 kW when manoeuvring: one out is now enough; 19 of 25 accepted ships meet the EEDI (20 in
+             v4.14). D6: 111 of 640 feasible. BASELINE A unchanged in x = {s_H 0.322, add_row 1, add_tier 0,
+             n_bunker 2, LCB -4 %}: 1,670 TEU, MCR 9,465 kW, LNG tank 551 m3, price 46.25 M EUR, RFR 492, RFR_ship
+             220 EUR/TEU, EEDI +4.4 %, CII B 2029-2030, D from 2035; trim 0.98 m by the stern. The epsilon table now
+             names 0.322 (the tie rule). baseline_A.json SHA-256 705156f566db2489...
+  STUDENTS   Not released (as v4.8).
+
+
+v4.14 · 5 December 2026 · Electric load, fuel blend, shore power; LCB a design variable of D6; a new Baseline A
+  WHY        STU-D3.3 (electric power per condition, side thruster, fuel blend) and the trim of v4.13:
+             a load table by consumer group; the shaft generator at sea, the gensets (gas oil) when
+             manoeuvring and in port; 150 reefer plugs; the bow thruster of Papanikolaou 5.4 (F a placeholder);
+             LCB -1 to -4 % L in the D6 grid; shore power at Lisbon from 2030 (FuelEU Art. 6); ties in D6 within
+             0.5 % of the least MCR go to the most TEU. RESULTS MOVE.
+  FILES      electric.py   new. Load = installed kW x load factor at sea, manoeuvring, in port (Klein Woud and
+                           Stapersma 2002, 3.5; Papanikolaou 2.15); main-engine auxiliaries 0.025 MCR; bow thruster
+                           F L T / 0.150 kN/kW (Papanikolaou 5.4, Brix 1993); ballast pumps rho g H Q / eta; reefers
+                           150 x 4.4 kW (Yeh et al. 2022). Supply: the PTO up to 90 % of 800 kW at sea, the gensets the
+                           rest; gensets running and the one-out check. The gensets' gas oil at sea, manoeuvring
+                           (1.5 h a call) and at berth. Checks against the EEDI's P_AE and the course voyage model.
+             inputs.py     block ELECTRIC LOAD (CONSUMERS, ME_AUX, N_REEFERS, KW_REEFER, F_THRUSTER placeholder,
+                           C0_THRUSTER, pumps, PTO_MAX, ETA_PTO, DG_MAX_LOAD, T_MAN, OPS_PORTS, OPS_FROM,
+                           PRICE_SHORE); RATE_SHORE 0 -> 600,000 EUR (ASSUMED); LCB_RANGE, TIE_MCR; AUX_T_DAY removed.
+             deadweight.py deadweight(P, dims=(MCR, L, T)): LNG at (P + the PTO's shaft power); gas oil = pilot +
+                           the gensets of electric.py (was 2.5 t a day); returns el.
+             main.py       dims to the deadweight in every round; the ship holds el and LCB; design(x) takes LCB;
+                           the least-power detail prints the electric load; Table 3's carbon includes shore power.
+             economics.py  fuel_by_place(): the gensets' gas oil by port (manoeuvring + berth), ops=True drops the
+                           berth gas oil of the OPS ports; carbon(): from OPS_FROM the ETS and FuelEU without it, and a
+                           row "ops" (shore electricity less the gas oil saved) in the yearly extra costs.
+             compliance.py cii(): from OPS_FROM the attained CII without the gas oil at berth in the OPS ports.
+             optimize.py   the grid x LCB_RANGE (640 candidates, about 15 min); the trim at departure of each
+                           candidate; choose(): ties within TIE_MCR to the most TEU, then the least RFR.
+             review.py     X_A = the new Baseline A; review 6, the electric load; the hull's LCB is the ship's own.
+             checks/       reference_v4.14.txt replaces reference_v4.11.txt.
+  RESULTS    main.py (LCB -1 %, bunkering every voyage): Tables 1-2 move slightly (DWT about +20 t, power about +10 kW);
+             least-power accepted ship (1,0), s_H 0.322: electric load 1,105 / 1,831 / 920 kW at sea / manoeuvring /
+             port (the course model: 450 / 1,100 / 600; the reefers 660 kW); own load at sea 445 kW against the EEDI's
+             P_AE 477 kW; the gensets burn 19.5 t of gas oil a round voyage (was 17.5), the PTO adds about 13 t of
+             LNG; RFR 477 -> 493, RFR_ship 205 -> 221 EUR/TEU; CII C in 2029 (was A); shore power saves 0.07 M EUR a
+             year from 2030; with one genset out, the manoeuvring load (1,831 kW) is NOT covered by 2 x 900 kW.
+             D6: 112 of 640 feasible (failed: stability 283, HM range 245, EEDI 69, capacity 6). BASELINE A =
+             {s_H 0.322, add_row 1, add_tier 0, n_bunker 2, LCB -4 %}: L 180.8 m (22 bays), B 27.08, T 6.92, D 11.33
+             m; 1,670 TEU; MCR 9,465 kW; LNG tank 549 m3, 55 TEU lost; price 46.24 M EUR; RFR 492, RFR_ship 220
+             EUR/TEU; EEDI +4.4 %; CII B in 2029; trim 0.97 m by the stern at departure (was 2.49 m). LCB -4 % is the
+             edge of the grid (kept). The epsilon-constraint table still takes the strict least MCR.
+  STUDENTS   Not released (as v4.8).
+
+
+v4.13 · 5 December 2026 · The LCG of every weight item, and the trim of each loading condition (reported only)
+  WHY        STU-D3.2 asks for the weight items with their centres: each item at its place on
+             the arrangement; the hull steel at the centroid of the hull's volume to the deck and of the coamings (the
+             volumes Stage 3 weighs the steel by); the trim is reported, the port draughts stay even keel.
+  FILES      stage4.py     positions() (new): x of the steel, outfit (at the steel's LCG, ASSUMED), machinery, gas oil
+                           and lubricating oil (middle of the engine room, ASSUMED), deckhouse (forward: FP aft over
+                           dh_l), crew, provisions and fresh water (with the deckhouse, ASSUMED), LNG tank (middle of
+                           its deck bays), reserve (the light ship's LCG, Papanikolaou 2.15.1). light_ship_kg(ship, xs)
+                           and the rows of condition() carry x; tiers() and fill() carry the mean x of the containers
+                           (the middle of each hold and deck bay); make_tanks() gives each tank pair its x;
+                           condition() returns LCG; trim() (new): LCB, LCF, KB, BM_L of the hull at the condition's
+                           draught, MCT 1 cm = 1.030 V GM_L / (100 L), trim = Delta (LCB - LCG) / (100 MCT), the
+                           draughts aft and forward about the LCF. ADDED or ADAPTED (update 13).
+             review.py     review 5, weights(): the items with KG and LCG, and the trim of the four Stage 4 conditions.
+  RESULTS    Unchanged: main.py gives reference_v4.11.txt character for character (KG, GM and every printed number
+             as before). Baseline A (review.py): LCG 77.86 m from the AP at departure, LCB 82.28 m (input -1.0 % L):
+             LCG 4.4 m aft of LCB, MCT 371 t m/cm, trim 2.49 m by the stern (aft 8.39 m, forward 5.89 m); arrival
+             2.25 m; ballast conditions 2.46 and 2.01 m. The machinery and LNG aft (1,047 t at about 12 m) and the
+             containers' LCG (hold 78.7, deck 80.8 m: the forward bays are narrow) put G aft; to float level, LCB would
+             be about -3.6 % L, or about 1,200 t of ballast would go in the fore peak.
+  STUDENTS   Not released (as v4.8).
+
+
+v4.12 · 5 December 2026 · Reviews of the closed Baseline A: hull, reference fits, GZ to 10 degrees, tank volumes
+  WHY        The D-items that check the closed ship without changing it: STU-D3.1
+             (C_VP), D8.1 (hydrostatics against targets), D2.2 and D5.1 (the regressions of Appendix A.3), D7.2 (GZ to
+             10 deg) and D3.4 (tank volumes). The first of four releases for the missing D-items (v4.12 to v4.15).
+  FILES      review.py     new. python review.py closes Baseline A (X_A = the D6 choice of v4.11) and prints the four
+                           reviews: the hull of make_hull against the values the design used (displacement, C_B, LCB,
+                           KB and BM of the approximate formulas, KM needed at departure), C_M, C_WP, C_P, C_VP, LCF,
+                           BM_L, MCT 1 cm and TPC; the reference fits; GZ; the tank volumes.
+             references.py new. The container-ship fits of Papanikolaou (2026) Appendix A.3, as printed (A.29-A.39,
+                           A.43-A.46: Kalokairinos et al. 2000-2005; A.49: Kristensen 2000 in Friis et al. 2002), at
+                           the summer DWT; A.40-A.42 (x = LOA), A.47, A.48 and A.50 (no equation) are not used.
+             make_hull.py  hydrostatics() also returns AWP, CVP = V / (AWP T), LCF and BM_L = I_L / V. ADDED.
+             stage4.py     gz_wall(): GZ = sin(phi) (GM + BM tan(phi)^2 / 2) to 10 deg, with the angle at which the deck
+                           edge immerses (the limit of the formula). ADDED.
+             deadweight.py volumes(): t / density x (1 + TANK_ALLOW) for gas oil, fresh water, lubricating oil. ADDED.
+             inputs.py     RHO_FW 1.000, RHO_LO 0.90 t/m3 (ASSUMED); TANK_ALLOW 0.04 (ASSUMED). ADDED.
+  RESULTS    Unchanged: main.py gives reference_v4.11.txt character for character; optimize.py is not touched.
+             Baseline A (review.py): the hull reaches the design's displacement and C_B within 0.02 %, LCB -0.996 %
+             against -1.0 %; the hull's KB and BM are 2.1 % and 3.1 % above the formulas of Stage 4; C_VP 0.750, LCF
+             -6.08 % L, BM_L 307 m, MCT 1 cm 371 t m, TPC 38.2 t/cm. Against the fits at 13,289 t summer DWT:
+             L +18.5 %, B +17.2 %, T -16.2 %, C_B -8.6 %, light ship +35.1 %, displacement +11.4 %, GT +18.3 %,
+             V +9.7 %, cargo / DWT 0.98 against 0.75. GZ at 10 deg 0.137 m (departure) and 0.125 m (arrival); the deck
+             edge immerses at 16.6 and 16.9 deg. Tanks: gas oil 51, fresh water 41, lubricating oil 11 m3 (LNG 484).
+  STUDENTS   Not released (as v4.8). The reviews add files; no number of the published run changes.
+
+
+v4.11 · 5 December 2026 · D6, the choice of Baseline A: optimize.py, and bunkering as a design variable
+  WHY        STU-D6 asks for the optimization that picks Baseline A: the least installed power (MCR at
+             the contract speed) among the feasible ships, RFR beside it; the constraints EEDI <= required, TEU >=
+             1,300 after the tank, the Holtrop-Mennen range, CII C or better in 2029, plus stability, ports and the
+             week; bunkering every 1 to 4 round voyages, with a fee per call; a -/+10 % sensitivity of four groups.
+  FILES      optimize.py   new. grid() = the shares and versions of main.py times N_BUNKER_RANGE (160 candidates);
+                           judge(): one margin per constraint (stability: the least GM over GM_MIN, departure and
+                           arrival); choose(): the least MCR, then for that hull the bunkering with the least RFR;
+                           pareto() (MCR-RFR, TEU lost-bunkering calls, EEDI-price); epsilon() on the EEDI margin;
+                           tornado(): each input -/+10 %, the ship closed again. About 3.5 minutes.
+             inputs.py     BUNKER_CALL_EUR = 15,000 EUR a bunkering (ASSUMED); the boxes, port hours and V_OP inside
+                           operating_speed() (run once, as before; optimize.py runs it again when a port input moves);
+                           new block OPTIMIZATION: N_BUNKER_RANGE, CII_WORST_2029, HM_RANGE, EPS_EEDI, TORNADO,
+                           TORNADO_INPUTS. Marked ADDED or ADAPTED (update 11).
+             main.py       design(x) takes n_bunker (default N_BUNKER) and sets VOYAGES_ON_BOARD, then puts both back;
+                           the ship holds n_bunker and vob; shares() MOVED out of the loop, unchanged.
+             economics.py  the fuel of one round voyage = fuel on board / the ship's vob; the bunkering fee
+                           BUNKER_CALL_EUR / n_bunker in the voyage cost and in RFR_ship; the report prints it.
+             lng_tank.py   the report prints the ship's own vob.
+             checks/       reference_v4.11.txt replaces reference_v4.10.txt.
+  RESULTS    Tables 1 and 2 unchanged. Table 3 moves by the bunkering fee (main.py bunkers every round voyage,
+             N_BUNKER = 1): yearly costs 34.01 -> 34.77 M EUR, RFR 468 -> 477, RFR_ship 196 -> 205 EUR/TEU.
+             D6: 34 of 160 candidates feasible (failed: stability 65, HM range 61, EEDI 29; none for capacity, CII,
+             ports or the week). The least MCR is version (1,0), s_H 0.322, 9,528 kW; for that hull, bunkering
+             every 1, 2, 3, 4 voyages: tank 272, 484, 699, 922 m3; TEU lost 55, 55, 110, 110; RFR 477, 474, 474,
+             476. BASELINE A = {s_H 0.322, add_row 1, add_tier 0, n_bunker 2}: MCR 9,599 kW, 1,530 TEU, price
+             42.23 M EUR, RFR 474, RFR_ship 202 EUR/TEU, EEDI margin +2.8 %, CII B in 2029; binding margins:
+             EEDI +2.8 %, HM range +5.5 %, week +14.2 %. Epsilon: an EEDI margin of 4 % costs 1,340 kW more
+             (10,868 kW, version (1,1), s_H 0.367, RFR 490); 8 % has no feasible ship. Sensitivity, largest first:
+             ETA0 (RFR 487/463, MCR 10,698/8,704), SFOC_LNG, CRANE_RATE, PRICE_LNG_USD, t_per_TEU.
+  STUDENTS   Not released (as v4.8).
+
+
+v4.10 · 5 December 2026 · Meeting the EEDI: 18.0 kn, 10 % margins, the shaft generator counted
+  WHY        With the ship sized for 18.5 kn (v4.9) every accepted ship was 10-15 % above the required EEDI. The answer:
+             the brief's lower speed, the low ends of the margin ranges, and the shaft generator the ship has.
+  FILES      inputs.py     V 18.5 -> 18.0 kn (the brief: 18-19 kn); SEA_POWER 0.15 -> 0.10 (10-25 %); ENGINE_LOAD
+                           0.85 -> 0.90; EEDI_PTO = True (new). Marked ADAPTED or ADDED (update 10).
+             compliance.py eedi(): option 1 of MEPC.364(79) 2.2.5.2: P_PTO = 75 % of the shaft generator's rated
+                           output (800 kW), at most P_AE / 0.75; P_ME = 0.75 (MCR - P_PTO); V_ref at that power.
+             checks/       reference_v4.10.txt replaces reference_v4.9.txt.
+  RESULTS    25 accepted (15 rejected, all for tanks); 20 of the 25 meet the EEDI, margins -2.2 % to +6.6 %.
+             Least-power accepted ship: version (1,0), s_H 0.322: 8,575 kW at 18.0 kn (v4.9: 9,841 at 18.5),
+             MCR 9,528 kW (10 cylinders), trial 18.51 kn, top 19.05 kn; 5,049 kW at 15.44 kn (53 % of the MCR);
+             price 41.20 M EUR (42.84); RFR 468 (475), RFR_ship 196 (203) EUR/TEU; EEDI 18.90 against 19.55,
+             +3.3 % (v4.9: -14.7 %); CII A 2029, B 2030-2032, E from 2039.
+  STUDENTS   Not released (as v4.8).
+
+
+v4.9 · 5 December 2026 · Two speeds: the contract speed sizes the ship, the operating speed runs it
+  WHY        v4.8 put the speed that keeps the week (15.44 kn) in place of the contract speed of the brief (18.5 kn)
+             everywhere. A ship is sized for its contract speed; the week only decides how fast it sails in service.
+  FILES      inputs.py     V = 18.5 kn again an input: the contract speed (C_B of Katsoulis, Holtrop-Mennen power with
+                           the sea margin, MCR, machinery, propeller, EEDI). The week's speed is V_OP (was V in v4.8).
+             stage3.py     power_at(..., V): also the power at V_OP; close() returns P_op.
+             deadweight.py the fuel is burnt at V_OP: hours at sea and the power P_op (main.py passes P_op).
+             main.py       the rounds and the final deadweight use P_op.
+             economics.py  the voyage year at V_OP; the speed line prints both speeds and checks V_OP <= V.
+             power.py      the report adds the operating point (P_op, its share of the MCR).
+             checks/       reference_v4.9.txt replaces reference_v4.8.txt.
+  RESULTS    The engine is again sized for 18.5 kn; the fuel, costs, carbon and CII stay at the weekly service.
+             Least-power accepted ship: version (1,0), s_H 0.322: 9,841 kW at 18.5 kn (v4.8: 5,254 at 15.44 kn),
+             5,299 kW at 15.44 kn (46 % of the MCR of 11,578 kW, 12 cylinders); price 42.84 M EUR (v4.8: 38.56);
+             RFR 475 (469), RFR_ship 203 (197) EUR/TEU; EEDI 22.42 against 19.55 required, -14.7 % (v4.8: +25.7 %):
+             all 24 accepted ships are above the EEDI line; CII B to 2031, as in v4.8. 24 accepted, 16 rejected.
+  STUDENTS   Not released (as v4.8).
+
+
+v4.8 · 5 December 2026 · The Baseline corrections: power, speed, LNG tank, stores, bridge, two constants
+  WHY        The scope sheets (STU-D3.3) ask for Holtrop-Mennen power; the brief has a forward superstructure and
+             LNG fuel; the speed is the least that keeps the week; the machinery and C_BD constants follow their
+             sources. RESULTS MOVE: one release, five steps, each run and checked; the moved numbers of each step
+             are below.
+  FILES      power.py      new. Holtrop & Mennen (1982) with Holtrop (1984), the lecturer's holtrop_mennen_full.py
+                           (self-test: the paper's ship, RT 1,792 kN, PE 23,047 kW); the form (C_M, C_WP, LCB, bulb,
+                           transom) measured on the hull of make_hull; the chain of Lecture 2.4: w, t, eta_R of the
+                           method, eta_0 = 0.60, Keller's blade area, shaft and gearbox 0.97, sea margin 15 % on the
+                           power. speed_at(): the calm-water speed at a power (trial, top speed, EEDI V_ref).
+             lng_tank.py   new. One IMO type C tank on deck over the engine room, athwartships: LNG on board / 0.45 t/m3
+                           / (loading limit 0.95 - heel 0.05); 0.5 t per m3 empty (ASSUMED); the deck bays it stands on.
+             stage3.py     close(..., form, tank): the power of every pass is Holtrop-Mennen on the round's hull (the
+                           Admiralty power printed beside it); the empty LNG tank is light ship; the machinery is
+                           Watson's 12 (MCR/rpm)^0.84 + 0.69 MCR^0.70 with MCR = P / 0.85. ADAPTED (update 8).
+             stage2.py     deck_bay(): one deck bay (MOVED out of count(), unchanged); count(..., tank_bays): the bays
+                           under the LNG tank carry nothing; tiers_visible(): the eye forward (BRIDGE = "forward",
+                           x_eye_fwd aft of the FP) or aft; a bay aft of the eye is not capped by the sight line.
+             stage4.py     the LNG tank in the light ship's KG and the LNG at the tank's centre; no deck slots under
+                           the tank. ADAPTED (update 8).
+             deadweight.py the stores are items at the rates of Lecture 3.1 (crew 135 kg, provisions 10 kg and fresh
+                           water 135 kg per person per day over the days of fuel on board, lubricants 4 % of the fuel)
+                           instead of 300 t.
+             inputs.py     C_1 = 0.40 (was 0.25) and FB_C4 = C_1: one constant; mach_exp = 0.84 (was 1.0); new blocks
+                           STAGE 3. C (the power), LNG FUEL TANK, THE SERVICE SPEED (V from the week; V_BRIEF = 18.5
+                           kept for the record); N_BUNKER and FUEL_RESERVE make VOYAGES_ON_BOARD; the stores rates;
+                           BRIDGE and x_eye_fwd. Each marked ADDED, ADAPTED or MOVED (update 8).
+             main.py       the round: deadweight and LNG tank first, then hull, Stage 2, Stage 3 with the hull's form
+                           and the tank; the ship holds its tank, stores items and propulsion; the least-power ship
+                           prints POWER, LNG TANK and STORES.
+             economics.py  reads V and the port hours from inputs.py; the LNG fuel system is priced on the tank volume.
+             compliance.py V_ref of the EEDI from Holtrop-Mennen at the capacity draught; the stores items.
+             checks/       reference_v4.8.txt replaces reference_v4.7.txt. README.txt: fourteen files.
+  RESULTS    ALL TABLES MOVE. The least-power accepted ship, step by step:
+               v4.7                       version (1,0), s_H 0.322, 11,958 kW at 18.5 kn; 26 accepted
+               1 constants                11,985 kW (light ship 7,457 -> 7,526 t); 26 accepted
+               2 Holtrop-Mennen           9,897 kW (the Admiralty formula gives about 12,000); 27 accepted
+               3 speed 15.44 kn           version (0,1), s_H 0.456, 5,272 kW; 25 accepted
+               4 LNG tank, stores         5,249 kW; deadweight 265 t less (13,169 t); 25 accepted
+               5 forward bridge           version (1,0), s_H 0.322, 5,254 kW, STABLE; 23 accepted (17 rejected:
+                                          16 tanks, 1 freeboard): with no sight line aft of the bridge the deck boxes
+                                          stand higher, and the tank bay takes deck slots
+             That ship: MCR 6,181 kW (6 cylinders), trial 16.10 kn, top 16.81 kn; LNG tank 283 m3, 55 TEU lost;
+             GT 14,034, price 38.56 M EUR, RFR 469 and RFR_ship 197 EUR/TEU; EEDI 14.53 against 19.54 (+25.7 %);
+             CII B to 2031, C 2032-2035, D 2036-2037, E from 2038 (after 2030 by the trend).
+  STUDENTS   Not released: these numbers replace the published Baseline A only on the lecturer's "send". Then:
+             take the whole folder (two new files, power.py and lng_tank.py).
+
+
+v4.7 · 5 December 2026 · Compliance (EEDI, CII, ECA, port draughts) and carbon costs (ETS, FuelEU)
+  WHY        Baseline A asks for the compliance sheet (STU-D7.1 EEDI and CII, D7.3 draught at every port, D7.5 ECA)
+             and for the ETS and FuelEU applicability with a future scenario (STU-D4.2). Each check follows the rule
+             it comes from; none rejects a candidate (EEDI and CII are margins).
+  FILES      compliance.py new. 1 summer_draught(), summer(): the summer draught is the deepest draught the ship
+                           reaches (its final draught, with the ballast of Stage 4), never deeper than the load line
+                           allows (T_max of freeboard.py), which alone would credit deep hulls with deadweight they
+                           never carry; the displacement and DWT there are the DWT of the EEDI and the CII.
+                           2 eedi(): attained (MEPC.364(79): Capacity 70 % DWT, P_ME 75 % MCR, P_AE 0.025 MCR + 250,
+                           gas primary when f_DFgas >= 0.5) and required (Reg. 24, phase 3, the functions of
+                           notebook H4). 3 cii(): attained (CO2 only) and the rating A-E each year of
+                           the life (MEPC.353/354(78), Z of MEPC.338(76) and MEPC.400(83), the 2027-2030 trend after
+                           2030, marked). 4 eca(): the North-East Atlantic ECA (MEPC.407(84)): NOx Tier III for
+                           contracts from 2027, 0.10 % sulphur from 2028; Lisbon inside, the Azores EEZ outside.
+                           5 port_draughts(): arriving at and leaving every port, even keel, with the cargo on board
+                           (12 t per loaded TEU), the fuel left and the ballast (stage4.at_draught).
+             economics.py  part 6, carbon(): ETS (CO2, CH4 slip, N2O; nothing to surrender on mainland-Azores voyages
+                           to 2030, Art. 12(3-b); then 100 % at EUA 90.5 EUR/t) and FuelEU (well-to-wake intensity of
+                           the energy in scope: 50 % of the legs to and from the Azores, Art. 2(1)(c), the stays in
+                           port; the limits of Art. 4(2); the penalty of Annex IV B without the Art. 23(2) multiplier),
+                           year by year from DELIVERY_YEAR. fuel_by_place(): the voyage's fuel by leg and by port.
+                           finance() takes these yearly costs (ADAPTED): the RFR is the level freight with NPV = 0;
+                           the payback is counted year by year.
+             inputs.py     the block COMPLIANCE AND CARBON added at the end (C1 calendar to C7 carbon prices), each
+                           value with its rule or marked ASSUMED. The lines above it: not touched.
+             main.py       evaluate(r) also runs compliance.run, and gives economics the same summer draught for the
+                           net tonnage (v4.6 used T_max: NT moves back to the design-draught values of
+                           Tonnage_Basic.py, 5,845 for the least-power ship); design(x) also returns its final hull;
+                           Table 3 has a carbon column; Table 4 (compliance) and the compliance sheet of the least-power
+                           ship are new. Marked ADDED or ADAPTED (update 7).
+             checks/       reference_v4.7.txt replaces reference_v4.6.txt.
+             README.txt    twelve files, compliance.py in the lists, the new reference.
+             Stages 1 to 4, deadweight.py, make_hull.py, freeboard.py: not touched.
+  RESULTS    Tables 1 and 2 unchanged (identical to v4.4-v4.6). Table 3 moves with the carbon costs: the least-power
+             accepted ship (version 1 0, s_H 0.322) pays 5.35 M EUR a year of carbon (level over the life; 0 in 2029,
+             3.6 M in 2031, 13.9 M from 2050), RFR 510 -> 571 and RFR_ship 238 -> 299 EUR/TEU; NT 6,842 -> 5,845.
+             Table 4 is new: that ship has EEDI 26.56 against 19.15 required (-38.7 %) and CII rating E; all 26
+             accepted ships are above the EEDI line at 18.5 kn; no port draught is too deep (7.14 m at Ponta Delgada,
+             limit 10 m). The same ship at 15.4 kn, the speed that keeps the week (update 8): 6,906 kW, EEDI 3 % below
+             the line, CII C in 2029, D in 2030, E from 2035; RFR 504.
+  STUDENTS   Add compliance.py and take the new inputs.py, economics.py, main.py and checks/. Tables 1 and 2 do not
+             move.
+
+
+v4.6 · 5 December 2026 · The economics of a closed ship: economics.py, evaluate(r), Table 3
+  WHY        Baseline A asks for gross and net tonnage (STU-D3.1), the voyage model (STU-D4.1) and the building cost and
+             financial evaluation (STU-D4.2). The course programs for them exist (weeks 3 and 4); this release makes
+             them functions of the closed ship, so every accepted candidate gets its own numbers.
+  FILES      economics.py  new. Five parts, each the equations of a course program with the ship's values put in:
+                           1 speed_for_week()  the cargo, port times and the least speed that keeps the week
+                                               (Voyage_Model_A_Basic.py); printed only, used from update 8
+                           2 tonnage()         GT and NT from the main dimensions, ITC 69 (Tonnage_Basic.py); the
+                                               hatchways are the hold openings of Stage 3; the erections are boxes;
+                                               NT at the summer draught (T_max of freeboard.py), as ITC 69 Reg. 2
+                                               defines d (Tonnage_Basic.py puts the design draught T)
+                           3 voyage_year()     fuel, costs and TEU of one round voyage and one year
+                                               (Voyage_Model_A_Basic.py); the fuel of a voyage is the deadweight's fuel
+                                               for one voyage (deadweight.py), not a second formula
+                           4 building_cost()   the nine groups, the external items (LNG fuel system, dual-fuel extra,
+                                               cell guides) and the price (Newbuilding_Cost_Basic.py); the deck labour
+                                               of group 2 counts 0.2 x equipment in EUR, not in hours (DECK_LABOUR_FIX)
+                           5 finance()         capital recovery, the required freight rate (RFR, EUR per TEU carried,
+                                               NPV = 0) and the NPV, IRR and payback at 0.8 to 1.2 x RFR (notebook H3);
+                                               a second rate, RFR_ship, of the ship's own costs only (capital,
+                                               operating cost, fuel): port dues, pilots, tugs and cargo handling are
+                                               charged per call and per box, the same for every ship
+                           python economics.py closes the share s_H of inputs.py and prints its economics.
+             inputs.py     the block ECONOMICS added at the end (E1 voyage, E2 prices, E3 tonnage, E4 building cost,
+                           E5 finance), each value with its source or marked ASSUMED. The lines above it: not touched.
+             main.py       evaluate(r): judges a closed candidate r = design(x) (economics now, compliance in update
+                           7); it never changes the ship. Table 3 after the old final lines: GT, NT, price, capital,
+                           yearly costs, LNG, RFR of every accepted ship, the least RFR (information only: the objective
+                           is still the least power), then the least-power accepted ship in detail. Marked ADDED.
+             checks/       reference_v4.6.txt replaces reference_v4.4.txt; check_baseline.py reads it.
+             README.txt    eleven files, economics.py in the lists, the new reference.
+             Stages 1 to 4, deadweight.py, make_hull.py, freeboard.py: not touched.
+  NOT YET    Placeholders until later releases: the LNG tank volume is the deadweight's LNG / density / filling
+             (the sizing chain: update 8); the engine MCR is the Stage 3 power / ENGINE_LOAD (Holtrop-Mennen:
+             update 8); the ship sails at V = 18.5 kn although 15.4 kn keeps the week (update 8); EU ETS and FuelEU
+             are 0 (update 7).
+  RESULTS    Tables 1 and 2 and the lines after them unchanged (identical, character for character, to v4.4/v4.5).
+             Table 3 is new. The least-power accepted ship (version 1 0, s_H 0.322): GT 12,951, NT 6,842, price
+             45.37 M EUR, yearly costs 40.26 M EUR, RFR 510 and RFR_ship 238 EUR per TEU carried. Over the 26
+             accepted ships: price 45 to 60 M EUR, RFR 510 to 543, RFR_ship 238 to 271 EUR/TEU.
+             The price is above the market: a 2025 order of 1,800 TEU LNG dual-fuel feeders at a Chinese yard was
+             about $37.5 M each. The course model (a European yard) is kept; the gap goes into the validation note.
+  STUDENTS   Add economics.py to your folder and take the new inputs.py, main.py and checks/. Your numbers of
+             Tables 1 and 2 do not move.
+
+
+v4.5 · 5 December 2026 · One candidate = one x: design(x)
+  WHY        The next releases add design variables (round voyages between LNG bunkerings, ...) and studies that
+             run many candidates (optimization, Pareto front, sensitivity). Each candidate is now one dictionary x of
+             design variables, and one function closes it, so a new variable is one more key, not one more loop.
+  FILES      main.py     design(s_H, verbose) becomes design(x, verbose), x = {"s_H": 0.389, "add_row": 1,
+                         "add_tier": 0}. It sets add_row and add_tier of x on the inputs module while the stages run and
+                         puts the old values back after (s_H is set by close_share, as before). The body of the old
+                         design() is unchanged, renamed _design(s_H). The result also holds x. The loop over the 40
+                         candidates builds x for each and calls design(x); it no longer sets I.add_row, I.add_tier.
+                         Marked ADAPTED or ADDED (update 5).
+             stage4.py   one line of its self-test (python stage4.py): design({"s_H": I.s_H}) instead of
+                         design(I.s_H). ADAPTED (update 5).
+             Stages 1 to 3, deadweight.py, make_hull.py, freeboard.py, inputs.py: not touched.
+  RESULTS    unchanged: check_baseline against reference_v4.4.txt identical; python stage4.py alone and the
+             round-by-round printout (SHOW_ROUNDS = True, 2,592 lines) identical to v4.4.
+  STUDENTS   Nothing to do. If your own code calls design(s_H), write design({"s_H": s_H}).
+
+
+v4.4 · 5 December 2026 · Changelog and baseline check (housekeeping)
+  WHY        To keep track of the code from now on: every later release is recorded here, and checked against a
+             stored run of main.py before it is published.
+  FILES      CHANGELOG.txt               new: this file. The update notes of v4.1 to v4.3 moved here from the README.
+             checks/check_baseline.py    new: runs main.py and compares what it prints with the stored reference run,
+                                         first character for character, then number by number
+             checks/reference_v4.4.txt   new: what main.py prints for Baseline A with inputs.py as published
+             README.txt                  the update notes moved out; a section CHECK YOUR COPY added; the folder
+                                         list shows the new files
+  RESULTS    unchanged: no Python file of the project is touched (check_baseline: identical).
+  STUDENTS   Nothing to do. To confirm that your copy is complete and unchanged:  python checks/check_baseline.py
+
+
+v4.3 · 4 December 2026 · The hold length, built from its parts
+  WHY        Until now the bay was a fixed input, bay = 6.55 m, and a hold (two 20 ft bays) was 13.10 m. The cell guides
+             were in it only implicitly: two boxes of 6.058 m, a clearance g_LB = 0.115 m at each end and g_LF = 0.180 m
+             between them make 12.53 m, and the 0.57 m left over was the room for the transverse bulkhead, without a
+             name. Now the hold is built from its parts, and the bulkhead has its own input:
+                 hold_len = 2 l_c + 2 g_LB + g_LF + t_BH        bay = hold_len / 2
+  FILES      inputs.py    Stage 1. D: g_LB, g_LF, l_c moved here from Stage 3. B; t_BH and hold_len added; bay
+                          computed. Marked ADDED, ADAPTED or MOVED (update 3).
+             The stage files are not touched: they read I.bay as before. Stage 3 still uses g_LB, g_LF and l_c for the
+             hatch-coaming steel, eq. (6).
+  RESULTS    unchanged: t_BH = 0.574 m gives back exactly the 6.55 m bay (the output of main.py is the same,
+             character for character). A real box or corrugated bulkhead takes 0.8 to 1.2 m: with t_BH = 1.0 a hold
+             is 13.53 m, and the ship about 0.4 m longer per hold.
+  STUDENTS   Nothing to do. Lashing bridges on deck are not modelled (a 1 300 TEU feeder usually has none).
+
+
+v4.2 · 4 December 2026 · The ballast conditions (a correction for completeness)
+  WHY        Stage 4 checked GM in two loading conditions only, both at FULL LOAD: departure and arrival. A stability
+             booklet also has the BALLAST conditions, so they are added, for completeness:
+                 BALLAST DEPARTURE   no containers, all the ballast tank pairs full, all the fuel and stores
+                 BALLAST ARRIVAL     the same, with the ARRIVAL share of fuel and stores (one slack gas-oil tank each side)
+             They are INFORMATION ONLY: they never reject a ship. Only the two full-load conditions decide STABLE,
+             BALLASTED or REJECTED. The ship in ballast is much lighter than loaded, so its draught and KM come from the
+             hull itself (make_hull.hydrostatics), not from the small-change formula of the loaded conditions. GM is
+             checked against GM0_IS = 0.15 m, the IS Code minimum.
+  FILES      inputs.py    one line: GM0_IS = 0.15
+             stage4.py    section 3b, at_draught() and in_ballast(); check() stores s4["bal_dep"], s4["bal_arr"];
+                          report() prints the two ballast conditions
+             main.py      Table 2 has two more columns: GMb (the lower GM of the two ballast conditions) and Tb (the
+                          draught in ballast, departure)
+             Each marked ADDED (update 2). Stages 1 to 3 not touched.
+  RESULTS    unchanged for every ship: two columns added. For Baseline A, GM in ballast is 3.4 to 7.8 m (a light,
+             stiff ship) and the draught 5.6 to 6.6 m.
+  STUDENTS   Nothing to do; the email of 4 December explains it.
+
+
+v4.1 · 4 December 2026 · Stage 4: stability and water ballast (update 1, the Stage 4 release)
+  WHY        Stages 1 to 3 close the ship by draught, but say nothing about its stability. Stage 4 checks GM at
+             departure and arrival, fills ballast tanks when GM is too small, closes the ship again with the ballast
+             as deadweight, and checks the freeboard at the final draught.
+  FILES      UNCHANGED, byte for byte: stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv.
+             NEW stage4.py     The stability check of one closed ship (the stability presentation, Part 3), in seven
+                               numbered sections: 1 KM from the hull (the approximate formulas only as a check);
+                               2 KG, weight by weight; 3 GM of one loading condition, at departure (all fuel and
+                               stores) and at arrival (10 % left, one slack tank); 4 the ballast tanks; 5 the check:
+                               fill the tanks until GM >= GM_MIN; 6 the ways out when ballast is not enough; 7 the
+                               printed report.
+             NEW freeboard.py  The freeboard estimate of the Week 4 program Freeboard_Basic.py, made into a function,
+                               so that main.py can check the draught of every ship against the load line.
+             ADAPTED inputs.py The 75 lines of the previous release are unchanged. Three blocks are added at the end:
+                               STAGE 4. STABILITY (the minimum GM, the heights of the weight groups, the centre of
+                               gravity of a container, the arrival condition, the slack tank, the ballast tanks, the
+                               ballast mode); MAIN. THE CANDIDATES (COMBOS, the four (add_row, add_tier) versions that
+                               main.py tries); STAGE 4. FREEBOARD. The line "add_row, add_tier = 1, 1" of Stage 1
+                               stays: python stage1.py alone still uses it, but main.py replaces it by each version
+                               of COMBOS in turn.
+             ADAPTED main.py   1. The loop of Stages 1 to 3 (hull, count, deadweight, close by draught, until NOT
+                                  MOVED) is the same code, moved into a function, close_share(s_H, ballast). The only
+                                  change inside it: the ballast found by Stage 4 is added to the deadweight (0 the
+                                  first time).
+                               2. After Stages 1 to 3, Stage 4 checks the ship. If it needs ballast, the ballast is
+                                  deadweight: DWT = cargo + fuel + stores + ballast, and the ship is closed AGAIN with
+                                  Stages 2 and 3. It comes out deeper and heavier, with a new C_B, power, light ship,
+                                  hull and tanks; Stage 4 checks it again, until the ballast changes by less than
+                                  TOL_BALLAST (20 t). This is the loop that corrects the displacement for the ballast.
+                               3. The freeboard is checked at the draught the ship ends with.
+                               4. Every ship ends as STABLE (no ballast needed), BALLASTED (the ballast settled and
+                                  the freeboard is enough) or REJECTED: "tanks" (all the tanks full are not enough),
+                                  "freeboard" (too deep with the ballast) or "hull" (Stages 2 and 3 cannot close it).
+                                  A rejected ship is reported without ballast, with two ways out: leave containers
+                                  ashore and keep the draught, or add rows (Stage 1).
+                               5. Four versions of every ship: each of the 10 shares in the hold is tried with no
+                                  extra row or tier, an extra tier, an extra row, and both: 4 x 10 = 40 candidates.
+                                  Candidates that give the same ship are marked.
+                               6. The tables: Stages 1-3 as before (now 40 lines; version 1 1 gives exactly the old
+                                  table), then Stage 4, then the count of candidates rejected and accepted and the
+                                  least power among the accepted ships.
+             In inputs.py and main.py every adaptation is marked with a comment that starts with ADDED or ADAPTED.
+  RESULTS    Stages 1 to 3 unchanged (version 1 1 gives exactly the table of v3.0); Stage 4 results are new.
+  STUDENTS   Download Stages1to4.zip, or build the folder by hand (README.txt).
+
+
+v3.0 · 28 November 2026 · Stages 1 to 3, with main.py and make_hull.py (first release of the project skeleton)
+  FILES      inputs.py, stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv, main.py
+             (folder hold_capacity, hold_capacity.zip).
+  RESULTS    the first reference: 10 shares in the hold, one more row and one more tier.

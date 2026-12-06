@@ -13,3 +13,8 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 SP02.2,                      DISCH, CRANES, CRANE_RATE, TEU_PER_BOX, T_FIXED, BUFFER)   6 Dec: contract speed,
                 D4.1                         kept at the course values; G8 comments added. Port         sea margin, operating
                                              inputs To be checked (they set V_OP)                       speed V_OP
+ 2  2026-12-06  STU-D3.3    inputs.py        N_REEFERS 150 -> 300 (ASSUMED, D2 reference ships median   Group 8 decision 27 Nov
+                                             22 % of TEU)                                               and 6 Dec (fuel blend)
+                Moved (main.py, least-power ship 10/0.322): electric sea/man/port 1105/1831/920 -> 1765/2492/1580 kW;
+                gensets' gas oil 19.0 -> 41.1 t per round voyage; RFR 493 -> 513 EUR/TEU; CII 2029 C -> D,
+                E from 2032 (the course CII has no reefer deduction: change 3); EEDI +3.2 % unchanged; MCR +9 kW

@@ -104,7 +104,10 @@ CONSUMERS = [("main-engine auxiliaries (pumps, fans)", "ME",       0.85, 0.6, 0.
              ("bilge, fire, compressors, workshop",    60.0,       0.3,  0.5, 0.3),   # (ASSUMED)
              ("reefer containers",                     "reefers",  1.0,  1.0, 1.0)]   # the average draw (below)
 ME_AUX = 0.025         # kW of main-engine auxiliaries per kW of MCR (ASSUMED; the EEDI's P_AE uses 0.025 MCR too)
-N_REEFERS = 150        # reefer plugs: about 10 % of the slots (ASSUMED: the brief is silent)
+N_REEFERS = 300        # reefer plugs: about 10 % of the slots (ASSUMED: the brief is silent)
+                       # G8 (STU-D3.3, 6 Dec 2026): 300, was 150. Our D2 reference ships: median 22 % of TEU, range
+                       # 15-28 %; Azores incumbent Acor B 22 %; chilled and frozen food both ways (group decision
+                       # 27 Nov, D2 gf14). ASSUMED. Load factor 1.0 (every plug drawing) kept: conservative
 KW_REEFER = 4.4        # kW per reefer, average: 4.38 kW (Yeh et al. 2022, as reported by Sustainable Ships 2026)
 F_THRUSTER = 0.10      # kN per m2 of L x T, bow thruster (ASSUMED; Papanikolaou 2026, 5.4, after Brix 1993,
                        # Fig. 5.46). Checked: Bertram, Practical Ship Hydrodynamics: 0.08-0.12 kN/m2 of underwater

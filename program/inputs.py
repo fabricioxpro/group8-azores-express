@@ -58,6 +58,8 @@ deck_pitch = 2.464     # m, container pitch across the deck
 V = 18.0               # knots, the CONTRACT speed of the brief (18-19 kn): it sizes the ship (C_B, power, MCR,
                        # machinery, propeller). The brief's lower end, so that the EEDI is met. The speed the ship
                        # sails at in the weekly service is V_OP, computed at the end of this file
+                       # G8 (STU-D1.3, 6 Dec 2026): kept, Group 8 decision (Key decisions, contract speed). On the
+                       # course hull 18.5 kn fails the EEDI (-1.5 %) and 19.0 kn (-8.8 %); V_OP sets the fuel
 
 # ==== DEADWEIGHT (deadweight.py): not given by the owner, built up from the brief =====================================
 t_per_TEU = 10.0       # t per TEU, design (homogeneous) weight: 1 300 x 10 = 13 000 t of cargo,
@@ -154,6 +156,9 @@ ETA0 = 0.60            # open-water efficiency of the propeller (STU-D3.3)
 ETA_SG = 0.97          # shaft line and reduction gear (ASSUMED)
 SEA_POWER = 0.10       # sea margin on the power: weather and fouling (MAN; Papanikolaou: 10-25 %, typically 15 %)
                        # 0.10, the low end of the range
+                       # G8 (STU-SP02.2, 6 Dec 2026): kept at 0.10, Group 8 decision (Key decisions, margins; was 0.15
+                       # in our D1). The ship needs only V_OP of the 18.0 kn it is sized for: the speed reserve
+                       # carries the weather. 0.15 and 0.20 are D6 sensitivity cases (0.20 fails the EEDI)
 K2_APP = 1.5           # 1 + k2 of the rudder (Holtrop 1984: rudder behind skeg 1.5-2.0) (ASSUMED); its wetted area is
                        # 2 x RUDDER_H x RUDDER_L of the building cost block
 C_STERN = 0.0          # afterbody shape: -25 pram, -10 V, 0 normal, +10 U sections (ASSUMED: normal)
@@ -224,6 +229,9 @@ CRANE_RATE = 25.0                 # moves per hour per crane (ASSUMED)
 TEU_PER_BOX = 1.6                 # mix of 20 ft and 40 ft boxes (ASSUMED)
 T_FIXED = 4.0                     # h per call: pilot, mooring, services, papers (ASSUMED)
 BUFFER = 6.0                      # h kept spare in the week for delays (ASSUMED)
+# G8 (STU-D4.1, 6 Dec 2026): LOAD, DISCH, CRANES, CRANE_RATE, TEU_PER_BOX, T_FIXED, BUFFER kept as the course values,
+# To be checked: to be replaced by sourced values for Lisbon, Ponta Delgada and Praia da Vitoria. They set V_OP
+# (Group 8 decision: fuel, costs, carbon and CII at V_OP). 20 moves/h -> 16.8 kn; buffer 12 h -> 16.3 kn
 DAYS_OFF = 10                     # days a year out of service
 
 # ---- E2. PRICES AND TARIFFS, NOVEMBER 2026 (Voyage_Model_A_Basic.py, section D; date yours) --------------------------

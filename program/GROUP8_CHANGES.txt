@@ -1,0 +1,15 @@
+GROUP 8 CHANGES TO THE COURSE PROGRAM (Azores Express, PNSO 2026)
+=================================================================
+Base: course program Stages 1-4 v5.1, imported unmodified at tag course-v5.1 (repo commit 0e7cfbe).
+  git diff course-v5.1 -- program/      shows every change below.
+Every changed line in the code carries a comment starting "G8" with the scope-sheet ID, the date and the
+reason. Tags: [RULE] a regulation, [EQUIPMENT] a maker's figure, ASSUMED our assumption with its reason,
+To be checked a value still to be sourced. The decisions are in the Key decisions tab of the project doc.
+The printout of main.py after each change is in outputs/program/ (main_NN_*.txt): diff two to see what moved.
+
+ #  Date        ID          File(s)          Change                                                     Why
+--  ----------  ----------  ---------------  ---------------------------------------------------------  ----------------------
+ 1  2026-12-06  STU-D1.3,   inputs.py        V 18.0 kn, SEA_POWER 0.10 and the port inputs (LOAD,       Group 8 decisions of
+                SP02.2,                      DISCH, CRANES, CRANE_RATE, TEU_PER_BOX, T_FIXED, BUFFER)   6 Dec: contract speed,
+                D4.1                         kept at the course values; G8 comments added. Port         sea margin, operating
+                                             inputs To be checked (they set V_OP)                       speed V_OP

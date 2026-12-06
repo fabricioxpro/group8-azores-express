@@ -138,7 +138,13 @@ C_ST, C_1 = 0.093, 0.40           # Schneekluth steel constant; C_BD constant (M
 K_OT, R_frac = 0.36, 0.02         # outfit, t per m2; reserve margin (Manual 6.5)
 C_DH = [57, 55, 52, 53, 40]       # deckhouse weights, kp per m3, layers I-IV and wheelhouse (Manual 6.3)
 dh_l, dh_layers = 12.0, 5         # deckhouse length (m) and number of layers
-rpm, mach_exp = 500.0, 0.84       # engine speed; exponent of the main-engine weight 12 (MCR/rpm)^0.84, eq. (28)
+rpm, mach_exp = 100.0, 0.84       # engine speed; exponent of the main-engine weight 12 (MCR/rpm)^0.84, eq. (28)
+                                  # G8 (STU-D3.3, 6 Dec 2026): 100 rpm, was 500. 2-stroke WinGD X62DF-S2.0, direct
+                                  # drive: speed range 82-108 rpm (wingd.com). ASSUMED inside it; SP02 sets the
+                                  # propeller rpm (B-series optimum) and the engine's point in its layout field
+ME_MASS = (55.0, 45.0)            # G8 [EQUIPMENT] main-engine mass, t = a + b x cylinders: WinGD X62DF-S2.0, 6 cyl
+                                  # 325 t, 7 cyl 370 t (wingd.com); 5 cyl 280 t by the same line (ASSUMED). Watson's
+                                  # 12 (MCR/rpm)^0.84 gives about twice the maker's mass for this engine; None: Watson
                                   # 0.84 from Watson (1998); Papanikolaou 2.15.6 D prints no
                                   # exponent; the formula takes the MCR = P / ENGINE_LOAD
 
@@ -156,7 +162,9 @@ TANK_SADDLE = 1.0      # m from the deck to the bottom of the tank: the saddles 
 # Holtrop & Mennen (1982), Holtrop (1984); the chain of Lecture 2.4. The form (C_M, C_WP, LCB, bulb, transom) comes
 # from the hull of make_hull; these are the appendages, the propeller and the margins.
 ETA0 = 0.60            # open-water efficiency of the propeller (STU-D3.3)
-ETA_SG = 0.97          # shaft line and reduction gear (ASSUMED)
+ETA_SG = 0.99          # shaft line and reduction gear (ASSUMED)
+                       # G8 (STU-D3.3, 6 Dec 2026): 0.99, was 0.97. Direct drive, no reduction gear: shaft line
+                       # bearings only (ASSUMED, as our D3 Rev 6; Klein Woud and Stapersma 2002: 0.98-0.99)
 SEA_POWER = 0.10       # sea margin on the power: weather and fouling (MAN; Papanikolaou: 10-25 %, typically 15 %)
                        # 0.10, the low end of the range
                        # G8 (STU-SP02.2, 6 Dec 2026): kept at 0.10, Group 8 decision (Key decisions, margins; was 0.15
@@ -270,14 +278,19 @@ N1_PAX, N2_PAX = 0, 0             # passengers (cargo ship: 0)
 # The design values (L, B, D, T, C_B, speed, GT, hold volume, steel weight, power, TEU, hatches) come from the closed
 # ship. The engine: 4-stroke medium-speed dual-fuel engine at rpm (Stage 3), reduction gear, controllable-pitch
 # propeller and a PTO/PTI on the shaft (the brief's 7-8 kn on the generators through a PTI) (ASSUMED).
+# G8 (STU-D3.3, 6 Dec 2026): Group 8 decision: 2-stroke low-speed dual-fuel engine (Otto, low pressure: WinGD
+# X62DF-S2.0 type), direct drive, fixed-pitch propeller (Wageningen B-series, SP02), shaft generator/motor on the
+# shaft line with a frequency converter for the PTO and the PTI get-home. Changed below: KW_PER_CYL, BORE, STROKES,
+# GEAR_T, PITCH; with rpm, ETA_SG, ME_MASS (Stage 3) and C_SLIP (carbon).
 ENGINE_LOAD = 0.90                # service power / MCR (ASSUMED): a 10 % engine margin (the voyage model,
                                   # Voyage_Model_A_Basic.py, runs at 85 %: 9,605 kW of 11,300 kW)
-KW_PER_CYL = 1050.0               # [EQUIPMENT] kW per cylinder of a 51 cm bore medium-speed DF engine
+KW_PER_CYL = 2110.0               # [EQUIPMENT] kW per cylinder of a 51 cm bore medium-speed DF engine
                                   # (ASSUMED, check maker)
-BORE = 510.0                      # [EQUIPMENT] cylinder bore, mm (ASSUMED)
-STROKES = 4                       # [EQUIPMENT] 2- or 4-stroke main engine
-GEAR_T = 35.0                     # [EQUIPMENT] reduction gear mass, t (ASSUMED)
-PITCH = "controllable"            # [EQUIPMENT] "fixed" or "controllable" propeller
+                                  # G8: 2,110 kW, was 1,050: WinGD X62DF-S2.0 R1 rating, 108 rpm (wingd.com)
+BORE = 620.0                      # [EQUIPMENT] cylinder bore, mm (ASSUMED)  G8: 620, was 510 (X62DF)
+STROKES = 2                       # [EQUIPMENT] 2- or 4-stroke main engine  G8: 2, was 4
+GEAR_T = 0.0                      # [EQUIPMENT] reduction gear mass, t (ASSUMED)  G8: 0, was 35: direct drive
+PITCH = "fixed"                   # [EQUIPMENT] "fixed" or "controllable" propeller  G8: fixed, was controllable
 N_ENGINES, N_PROPELLERS, SHAFT_LEN = 1, 1, 20.0          # [DESIGN] single shaft; shaft line length, m
 N_ER_FANS, ER_FAN_FLOW = 4, 40000.0                       # [EQUIPMENT] engine room fans, m3/h each
 LABOUR_COST = 30.0                # [YARD] EUR per hour per worker
@@ -345,8 +358,10 @@ DELIVERY_YEAR = 2029              # first year in service (ASSUMED); the life is
 #              CO2      CH4      N2O      LCV MJ/g  WtT gCO2e/MJ    [RULE] FuelEU Annex II (CO2 as MEPC.364(79))
 FUELS = {"LNG": (2.750, 0.0,     0.00011, 0.0491,   18.5),
          "MGO": (3.206, 0.00005, 0.00018, 0.0427,   14.4)}
-C_SLIP = 3.1                      # [RULE] % of the LNG slipped unburnt: LNG Otto, dual fuel, medium speed (FuelEU
+C_SLIP = 1.7                      # [RULE] % of the LNG slipped unburnt: LNG Otto, dual fuel, medium speed (FuelEU
                                   # Annex II default); taken for the ETS too (ASSUMED: the same default)
+                                  # G8 (STU-D4.2, 6 Dec 2026): 1.7, was 3.1: FuelEU Annex II default for LNG Otto
+                                  # (dual fuel slow speed), the 2-stroke X-DF. The gensets burn gas oil: no slip
 GWP_FUELEU = (25.0, 298.0)        # [RULE] CH4, N2O, 100 years: Directive (EU) 2018/2001, Annex V C.4 (FuelEU)
 GWP_ETS = (28.0, 265.0)           # [RULE] CH4, N2O, 100 years: Delegated Regulation (EU) 2020/1044 (MRV, ETS)
 

@@ -6,7 +6,7 @@
 The hull carries 1.030 x C_B x L x B x T tonnes; the ship weighs light ship + deadweight, and the light ship depends
 on T and C_B. Guess, compute, correct and repeat until T moves less than 1 cm.
 """
-from math import sqrt
+from math import sqrt, ceil
 import inputs as I
 from power import service, admiralty
 
@@ -29,6 +29,9 @@ def light_ship(L, B, D, T, C_B, P, n_B, tank=0.0):
     outfit = I.K_OT * L * B
     MCR = P / I.ENGINE_LOAD                            # Watson's formula is written in MCR
     machinery = 12 * (MCR / I.rpm) ** I.mach_exp + 0.69 * MCR ** 0.70                                 # eq. (28)
+    if getattr(I, "ME_MASS", None):                    # G8 (STU-D3.2, 6 Dec 2026): the main engine from the maker,
+        a, b = I.ME_MASS                               # a + b x cylinders, in place of Watson's first term
+        machinery = a + b * ceil(MCR / I.KW_PER_CYL - 1e-9) + 0.69 * MCR ** 0.70
     groups = steel + deckhouse + outfit + machinery + tank                # + the LNG tank
     return dict(steel=steel, deckhouse=deckhouse, outfit=outfit, machinery=machinery, tank=tank,
                 reserve=groups * I.R_frac, LWT=groups * (1 + I.R_frac))

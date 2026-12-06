@@ -25,3 +25,14 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              CII_G5_REEFER, CII_REEFER_KW, CII_G5_YEAR0; reefer_co2()
                 Moved: reefers' fuel 4,087 t CO2 a year; 2029 factor 0.57: attained CII 17.86 -> 15.82; rating
                 D -> C 2029-2031, D 2032-2033, E from 2034. Checked: CII_G5_REEFER = False gives main_01 exactly
+ 4  2026-12-06  STU-D3.3,   inputs.py,       2-stroke DF engine, direct drive, FPP: rpm 500 -> 100,     Group 8 decision 6 Dec
+                D3.2,       stage3.py        KW_PER_CYL 1,050 -> 2,110 (X62DF-S2.0 R1), BORE 510 ->    (main engine): SP02
+                D4.2                         620, STROKES 4 -> 2, GEAR_T 35 -> 0, PITCH controllable    (B-series, layout
+                                             -> fixed, ETA_SG 0.97 -> 0.99, C_SLIP 3.1 -> 1.7 (FuelEU   diagram, light-running
+                                             LNG Otto slow speed); new ME_MASS = 55 + 45 x cylinders t  margin), lower slip
+                                             (WinGD 6 cyl 325 t, 7 cyl 370 t) in place of Watson's
+                                             12 (MCR/rpm)^0.84, which gives 545 t at 100 rpm (maker 280 t, 5 cyl)
+                Moved: MCR 9,550 -> 9,395 kW (5 cyl, 100 rpm); price 42.22 -> 43.01 M EUR (propulsion group +0.6 M);
+                ETS CO2e 24,588 -> 22,589 t a year; RFR 513 -> 507 EUR/TEU; EEDI margin +3.2 -> +4.8 %;
+                CII 2029 15.82 -> 15.65 (C). SFOC_LNG 147 g/kWh kept (WinGD R1 ISO gas BSEC 6,982 kJ/kWh = 142 g/kWh
+                at full load, no tolerance: SP02 checks the part-load value at V_OP). rpm To be checked in SP02

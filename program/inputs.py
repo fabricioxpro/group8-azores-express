@@ -82,6 +82,15 @@ CREW_T = 0.135         # t per person, crew and luggage
 PROV_T_DAY = 0.010     # t per person per day, provisions
 FW_T_DAY = 0.135       # t per person per day, fresh water
 LUB_SHARE = 0.04       # lubricants, share of the fuel (Papanikolaou 2.15.7: 3-5 %)
+# G8 (STU-D3.2/D3.4/SP07.1, 7 Dec 2026): the HFO back-up of the brief (dual-fuel LNG/HFO) and of Key decisions
+# (reserves: one round voyage in diesel mode if an LNG delivery fails). It is carried full and not burnt in normal
+# service: deadweight, double-bottom tanks, stability and port draughts, but no fuel cost and no CO2. Grade: a
+# residual fuel oil (ISO 8217 RM grade) of at most 0.10 % sulphur (ULSFO), so the diesel mode meets the 0.10 % limit
+# of the North-East Atlantic ECA (MEPC.407(84), 0.10 % S from 1 Sep 2028, mainland Portugal's EEZ) and of EU ports
+# at berth with no scrubber; outside the ECA the global 0.50 % cap is met too.
+HFO_BACKUP_VOYAGES = 1.0  # G8 round voyages of main engine in diesel mode at V_OP (Key decisions) (ASSUMED)
+SFOC_HFO = 178.3          # G8 [EQUIPMENT] g/kWh, WinGD X62DF-S2.0 diesel mode, R1, ISO (wingd.com, checked 3 Dec)
+RHO_HFO = 0.95            # G8 t/m3, residual fuel oil (ISO 8217 RMG 380 max. 0.991; ULSFO blends lighter) (ASSUMED)
 RHO_FW, RHO_LO = 1.000, 0.90  # t/m3, fresh water and lubricating oil (gas oil: RHO_GO, Stage 4) (ASSUMED)
 TANK_ALLOW = 0.04      # tank volume over the liquid's: 98 % filling and about 2 % structure (ASSUMED)
 P_START = 9605.0       # kW, the power used for the fuel of the FIRST round only (voyage model); then Stage 3 gives it

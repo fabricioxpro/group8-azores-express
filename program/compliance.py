@@ -161,6 +161,7 @@ def port_draughts(ship, hull, econ):
     wk = econ["wk"]
     legs, ports = fuel_by_place(econ["voy"], wk)
     n, fixed = len(I.PORTS), ship["LWT"] + ship["stores"] + ship["ballast"]      # the stores items
+    fixed += ship.get("hfo", 0.0)                          # G8: the HFO back-up, carried full on every leg
 
     def draught(teu, fuel):
         return at_draught(hull, fixed + teu * I.T_PER_TEU_VOY + fuel)[0]

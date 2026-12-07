@@ -188,7 +188,8 @@ def condition(ship, hull, hold_t, deck_t, ballast=(), share=1.0, boxes_off=0):
                    ("containers on deck", pD * I.t_per_TEU, zD, xD),
                    ("LNG", ship["lng"] * share, ship["tank_z"], xs["tank"]),     # in the tank on deck
                    ("gas oil (double bottom)", ship["gas_oil"] * share, I.h_DB / 2, xs["gas_oil"]),
-                   ("stores", ship["stores"] * share, I.KG_STORES * D, xs["stores"])]
+                   ("stores", ship["stores"] * share, I.KG_STORES * D, xs["stores"]),
+                   ("HFO back-up (double bottom)", ship.get("hfo", 0.0), I.h_DB / 2, xs["gas_oil"])]   # G8: kept full
     rows += [("ballast " + t["name"], t["mass"], t["z"], t["x"]) for t in ballast]   # full tanks: no free surface
     Delta = sum(w for _, w, _, _ in rows)
     KG = sum(w * z for _, w, z, _ in rows) / Delta

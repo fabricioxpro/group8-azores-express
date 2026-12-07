@@ -60,3 +60,14 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              CREW_SERVICE = 16, quoted in D4 (no equation uses it)      manning included
                 Moved: stores 33.1 -> 37.5 t; electric sea load 1,762 -> 1,777 kW; price 44.60 -> 44.74 M EUR;
                 RFR 508 unchanged; EEDI +4.9 %; CII 2029 C (C to 2032). Life-saving: lifeboat 25 persons >= 21 OK
+ 9  2026-12-07  STU-D3.2,   inputs.py,       HFO back-up of the brief (LNG/HFO) and Key decisions: one   Keeps the scope sheet's
+                D3.4,       deadweight.py,   round voyage of main engine in diesel mode at V_OP,         "HFO"; ULSFO (residual,
+                SP07.1,     main.py,         SFOC_HFO 178.3 g/kWh (WinGD X62DF-S2.0 diesel, R1),         <= 0.10 % S) meets the
+                D7.3        stage4.py,       carried full, not burnt: DWT, double-bottom tank (Stage 4,  NE Atlantic ECA (0.10 %
+                            compliance.py,   not scaled by share), port draughts, tank volume (review);  from 1 Sep 2028) and
+                            review.py        no fuel cost, no CO2. Grade ULSFO, RHO_HFO 0.95 (ASSUMED)  EU at-berth limits
+                                                                                                         without a scrubber
+                Moved: DWT +146 t. The least-power pick flips from version 10 (s_H 0.322, B 27.08 m, 8,499 kW,
+                44.77 M EUR, RFR 509) to version 00 (s_H 0.367, B 24.56 m, 8,498 kW, 51.04 M EUR, RFR 517): a
+                1 kW difference (it was 3 kW the other way). Least power is nearly flat over these hulls: D6 to
+                break ties by RFR. Version 10 itself: STABLE, GM 0.66 m, RFR 509 EUR/TEU

@@ -159,7 +159,7 @@ def close_share(s_H, ballast=0.0):
                 out=[k for k, (v, lo, hi) in s1["ratios"].items() if not lo <= v <= hi],
                 **{k: s3[k] for k in ("T", "C_B", "Delta", "LWT", "P", "steel", "deckhouse", "outfit", "machinery",
                                       "reserve", "P_adm", "prop", "P_op")},
-                **{k: dw[k] for k in ("cargo", "lng", "gas_oil", "stores")})
+                **{k: dw[k] for k in ("cargo", "lng", "gas_oil", "stores", "hfo")})      # G8: + hfo
     tk = tank(dw["lng"], B, D)                      # the LNG tank of the closed ship, and the TEU
     ship.update(n_bunker=I.N_BUNKER, vob=I.VOYAGES_ON_BOARD)        # the fuel endurance it is built for
     ship.update(el=dw["el"], LCB=I.LCB)                              # electric load; the hull's LCB

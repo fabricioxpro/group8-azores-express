@@ -80,7 +80,7 @@ def report_gz(g, r):
 def tanks(r):
     """The volumes of the liquids at departure (deadweight.volumes) and the LNG tank of lng_tank.py, m3."""
     s = r["ship"]
-    v = volumes(s["gas_oil"], s["stores_items"])
+    v = volumes(s["gas_oil"], s["stores_items"], s.get("hfo", 0.0))   # G8: + the HFO back-up
     v["LNG (tank, lng_tank.py)"] = s["tank_m3"]
     return v
 

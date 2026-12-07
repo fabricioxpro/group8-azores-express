@@ -33,26 +33,28 @@ def deadweight(P, verbose=False, dims=None):
     # + the shaft power for the bow thruster when manoeuvring (lng_man, pilot_man)
     lng = (I.SFOC_LNG * P_ME * sea_h / 1e6 + sum(el["lng_man"])) * I.VOYAGES_ON_BOARD
     gas_oil = (I.PILOT * P_ME * sea_h / 1e6 + sum(el["pilot_man"]) + el["go_gen"]) * I.VOYAGES_ON_BOARD
+    hfo = I.SFOC_HFO * P_ME * sea_h / 1e6 * I.HFO_BACKUP_VOYAGES   # G8: HFO back-up, main engine in diesel mode
     # the stores are items, at the rates of Lecture 3.1, over the days of fuel on board
     days = I.VOYAGES_ON_BOARD * I.ROUND_DAYS
     items = dict(crew=I.CREW * I.CREW_T, provisions=I.CREW * I.PROV_T_DAY * days,
                  fresh_water=I.CREW * I.FW_T_DAY * days, lubricants=I.LUB_SHARE * (lng + gas_oil))
     stores = sum(items.values())
-    DWT = cargo + lng + gas_oil + stores
+    DWT = cargo + lng + gas_oil + stores + hfo                    # G8: + the HFO back-up, carried full
     if verbose:
         print(f"DEADWEIGHT {DWT:.0f} t = cargo {cargo:.0f} ({I.N_TEU} TEU x {I.t_per_TEU:.0f} t) + LNG {lng:.0f}"
               f" + gas oil {gas_oil:.0f} + stores {stores:.0f} (" + ", ".join(f"{k.replace('_', ' ')} {v:.1f}"
-              for k, v in items.items()) + f")  (power {P:.0f} kW, {sea_h:.0f} h at sea per voyage,"
+              for k, v in items.items()) + f") + HFO back-up {hfo:.0f}  (power {P:.0f} kW, {sea_h:.0f} h at sea per voyage,"
               f" {I.VOYAGES_ON_BOARD} voyages on board)")
-    return dict(cargo=cargo, lng=lng, gas_oil=gas_oil, stores=stores, DWT=DWT, items=items, el=el)
+    return dict(cargo=cargo, lng=lng, gas_oil=gas_oil, stores=stores, DWT=DWT, items=items, el=el, hfo=hfo)
 
 
-def volumes(gas_oil, items):
+def volumes(gas_oil, items, hfo=0.0):
     """STU-D3.4: the tank volumes the liquids at departure need, m3 = t / density x (1 + allowance):
     98 % filling and about 2 % for structure (TANK_ALLOW, ASSUMED). The LNG tank is sized by lng_tank.py."""
     k = 1 + I.TANK_ALLOW
     return {"gas oil": gas_oil / I.RHO_GO * k, "fresh water": items["fresh_water"] / I.RHO_FW * k,
-            "lubricating oil": items["lubricants"] / I.RHO_LO * k}
+            "lubricating oil": items["lubricants"] / I.RHO_LO * k,
+            "HFO back-up": hfo / I.RHO_HFO * k}                                        # G8
 
 
 if __name__ == "__main__":          # python deadweight.py : the deadweight at the starting power

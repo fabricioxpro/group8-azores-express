@@ -77,6 +77,7 @@ PILOT = 1.0            # g/kWh of gas oil as pilot fuel (ASSUMED, voyage model)
 # The gensets burn the gas oil that electric.py gives.
 # Water, stores, crew and constants are items, at the rates of Lecture 3.1
 # (notebook H2), over the days of fuel on board (VOYAGES_ON_BOARD x ROUND_DAYS); CREW is in the building cost block
+# G8: CREW = 21 persons on board (berths) since 7 Dec 2026, see the building cost block
 CREW_T = 0.135         # t per person, crew and luggage
 PROV_T_DAY = 0.010     # t per person per day, provisions
 FW_T_DAY = 0.135       # t per person per day, fresh water
@@ -95,7 +96,8 @@ DWT = None             # set by main.py from deadweight.py in every round (Stage
 # electric.py: "ME" = ME_AUX x MCR, "thruster" = the bow thruster, "ballast" = the ballast pumps, "reefers" = the plugs.
 CONSUMERS = [("main-engine auxiliaries (pumps, fans)", "ME",       0.85, 0.6, 0.1),   # (ASSUMED)
              ("LNG fuel-gas system",                   60.0,       0.8,  0.8, 0.2),   # (ASSUMED)
-             ("accommodation, HVAC, galley",           150.0,      0.6,  0.6, 0.6),   # 18 crew (ASSUMED)
+             ("accommodation, HVAC, galley",           175.0,      0.6,  0.6, 0.6),   # 18 crew (ASSUMED)
+                                                          # G8: 175 kW, was 150: x 21/18 persons (ASSUMED)
              ("navigation, communication, lighting",   40.0,       1.0,  1.0, 0.5),   # (ASSUMED)
              ("steering gear",                         80.0,       0.4,  0.6, 0.0),   # (ASSUMED)
              ("windlass and mooring winches",          240.0,      0.0,  0.4, 0.1),   # (ASSUMED)
@@ -294,8 +296,16 @@ PITCH = "fixed"                   # [EQUIPMENT] "fixed" or "controllable" propel
 N_ENGINES, N_PROPELLERS, SHAFT_LEN = 1, 1, 20.0          # [DESIGN] single shaft; shaft line length, m
 N_ER_FANS, ER_FAN_FLOW = 4, 40000.0                       # [EQUIPMENT] engine room fans, m3/h each
 LABOUR_COST = 30.0                # [YARD] EUR per hour per worker
-CREW, PASSENGERS = 18, 0          # [DESIGN] crew members; passengers
-CABIN_AREA = 350.0                # [DESIGN] total area of the cabins, m2 (ASSUMED)
+CREW, PASSENGERS = 21, 0          # [DESIGN] crew members; passengers
+CABIN_AREA = 408.0                # [DESIGN] total area of the cabins, m2 (ASSUMED)
+# G8 (STU-D3.2/D4, 7 Dec 2026): the crew split of Key decisions. CREW = 21, was 18: the persons on board the ship is
+# designed for (berths: 16 crew + a gas-system engineer + 4 spare for riding crew, cadets, superintendents), so the
+# stores, the accommodation and the life-saving appliances are sized for the most people who can be on board.
+# CABIN_AREA 350 -> 408 m2, the course's 19.4 m2 per person x 21 (ASSUMED). The 16 who sail in normal service
+# (CREW_SERVICE) are paid through OC_DAY_USD, a lump sum per day of a listed feeder owner that already includes the
+# manning of a feeder of this size: the program has no per-person wage, so CREW_SERVICE enters no equation; it is
+# the number D4 quotes for the operating cost. Actual minimum: the flag's safe-manning document (DGRM).
+CREW_SERVICE = 16                 # G8 [DESIGN] crew in normal service (Key decisions; D2 gf15) (ASSUMED)
 MH_PER_T, F1, WASTE = 40.0, 0.15, 0.08                    # [YARD] man-hours per t of steel; consumables share;
                                                           # cutting loss
 STEEL_PRICE = 750.0               # [YARD] EUR per t of plates and profiles

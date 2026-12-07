@@ -53,3 +53,10 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              again the course's 0.8 m, below the SOLAS minimum (1.35 m at B 27.08 m).
                                              To flag in D7; asked at the clinic (Questions for the professor, Q1).
                                              With the rule, Baseline A's own hull was rejected in Stage 4
+ 8  2026-12-07  STU-D3.2,   inputs.py        Crew split (Key decisions: 16 in service, 21 berths): CREW  Design for the most
+                D4                           18 -> 21 persons on board (stores, accommodation and LSA   people on board; wages
+                                             in the cost model); CABIN_AREA 350 -> 408 m2 and hotel     are a lump sum per day
+                                             load 150 -> 175 kW, both x 21/18 (ASSUMED); new            (OC_DAY_USD) with the
+                                             CREW_SERVICE = 16, quoted in D4 (no equation uses it)      manning included
+                Moved: stores 33.1 -> 37.5 t; electric sea load 1,762 -> 1,777 kW; price 44.60 -> 44.74 M EUR;
+                RFR 508 unchanged; EEDI +4.9 %; CII 2029 C (C to 2032). Life-saving: lifeboat 25 persons >= 21 OK

@@ -17,6 +17,9 @@ IS CODE 2008 PART A 2.3 (severe wind and rolling, weather criterion)
     C = 0.373 + 0.023 B/d - 0.043 L_WL / 100;  X1 (B/d), X2 (C_B), k (bilge keels), s (T) from tables 2.3.4-1 to -4
     area b (lw2 crossing .. phi2 = min(50 deg, phi_f, phi_c)) >= area a (phi0 - phi1 .. lw2 crossing)
     k = 1.0: no credit for bilge keels (ASSUMED, conservative)
+DECISION (h) 7 Dec 2026: the D6 ship is kept and the IS Code failure of the loaded conditions is reported as the SP07
+finding, with the deck-cargo limit it implies (deck_limit: the most deck TEU at 10 t, hold full first, that pass 2.2 and
+2.3 at departure and arrival) and, as a sensitivity, the same with buoyant weathertight hatch coamings and forecastle.
 Deck containers in the windage: the full stack profile (5 tiers, the bays and tiers of the course capacity model) in
 every loaded condition (decision d: wind on 5 deck tiers); none in ballast.
 """
@@ -105,7 +108,7 @@ def criteria_22(cv, c):
 
 
 # ==== WEATHER CRITERION ===============================================================================================
-def windage(ship, hull, H, c, deck_cargo):
+def windage(ship, hull, H, c, deck_cargo, deck_share=1.0):
     """Lateral windage area above the waterline and its centre height. Returns (A m2, z_A m above the keel, parts)."""
     L, D = ship["L"], ship["D"]
     zw = H.waterline(c["T_A"], c["T_F"])
@@ -124,7 +127,7 @@ def windage(ship, hull, H, c, deck_cargo):
             if min(rows_on_deck(hull, xb + 0.3), rows_on_deck(hull, xb + I.bay - 0.3)) <= 0:
                 continue
             top = ship["n_TD"] if k < I.n_l else min(ship["n_TD"], tiers_visible(hull, xb + I.bay))
-            h = top * (I.h_c + I.gap)
+            h = top * (I.h_c + I.gap) * deck_share       # fewer tiers on deck: the stacks scaled down
             if h > 0:
                 parts.append((f"deck containers bay {k}", I.bay * h, z_hatch + h / 2))
     bridge = 0.22 * L + 0.28 * D ** 1.56 - 0.02 * L ** 0.806 * D ** 1.1       # as stage4.light_ship_kg
@@ -139,10 +142,10 @@ def windage(ship, hull, H, c, deck_cargo):
     return A, zA, parts
 
 
-def weather(ship, hull, H, c, cv, deck_cargo):
+def weather(ship, hull, H, c, cv, deck_cargo, deck_share=1.0):
     L, B = ship["L"], ship["B"]
     d = c["T_mid"]
-    A, zA, parts = windage(ship, hull, H, c, deck_cargo)
+    A, zA, parts = windage(ship, hull, H, c, deck_cargo, deck_share)
     Z = zA - d / 2
     lw1 = P_WIND * A * Z / (1000 * 9.81 * c["W"])
     lw2 = 1.5 * lw1
@@ -190,10 +193,10 @@ def weather(ship, hull, H, c, cv, deck_cargo):
 
 
 # ==== ALL CONDITIONS, AND THE BALLAST THE LOADED ONES NEED ============================================================
-def assess(ship, hull, H, c, deck_cargo):
+def assess(ship, hull, H, c, deck_cargo, deck_share=1.0):
     cv = curve(H, ship, c)
     cr, extra = criteria_22(cv, c)
-    w = weather(ship, hull, H, c, cv, deck_cargo)
+    w = weather(ship, hull, H, c, cv, deck_cargo, deck_share)
     ok = all(x[3] for x in cr) and w["ok"]
     return dict(cv=cv, crit=cr, extra=extra, w=w, ok=ok)
 
@@ -226,6 +229,110 @@ def ballast_for_is(ship, hull, H, tk, rows, cargo, start_names, T_max):
     return None, cs, asx, log
 
 
+def extended_hull(ship, hull):
+    """SENSITIVITY only (decision d keeps the hull to the deck): the hull plus weathertight hatch coamings and covers
+    (half-breadth B/2 - w_DH over the cargo hatches, up to D + h_CO + t_cover) and the forecastle (FB_E L at the bow,
+    up to D + FB_FC_H) counted as buoyant."""
+    from sp07_hull import Hull
+    L, B, D = ship["L"], ship["B"], ship["D"]
+    x, y0, z0 = hull["x"], hull["y"], hull["z"]
+    keep = z0 < D - 1e-9
+    zt = D + max(I.h_CO + I.t_cover, I.FB_FC_H)
+    zz = np.concatenate([z0[keep], [D], np.linspace(D + 0.02, zt, 60)])
+    yy = np.zeros((len(x), len(zz)))
+    for i in range(len(x)):
+        yy[i, :keep.sum()] = y0[i, keep]
+        yy[i, keep.sum()] = np.interp(D, z0, y0[i])
+    yD = yy[:, keep.sum()]
+    x0 = L_AP(L) + L_ER(L); x1 = x0 + I.bay * ship["n_B"]
+    up = zz > D
+    hc = np.where((x >= x0) & (x <= x1), np.minimum(B / 2 - I.w_DH, yD), 0.0)
+    yy[:, up] = np.maximum(yy[:, up], hc[:, None] * (zz[up] <= D + I.h_CO + I.t_cover)[None, :])
+    fc = np.where(x >= L - I.FB_E * L, yD, 0.0)
+    yy[:, up] = np.maximum(yy[:, up], fc[:, None] * (zz[up] <= D + I.FB_FC_H)[None, :])
+    return Hull(dict(hull, z=zz, y=yy, D=zt), D=zt)
+
+
+def deck_limit(ship, hull, Hx, tk, rows, ballast=()):
+    """The most deck TEU at t_per_TEU (hold full first, all its slots at t_per_TEU) for which departure AND arrival
+    pass IS Code Part A 2.2 and 2.3 on the hull Hx, with the given full ballast tanks. Bisection on the deck TEU.
+    Returns (n_deck, total TEU, departure, arrival, their assessments)."""
+    import stage4
+    L = ship["L"]
+    hold_t, deck_t = stage4.tiers(hull, ship["n_B"], ship["n_R"], ship["n_T"], ship["n_TD"], ship["tank_bays"])
+    nH = sum(t[0] for t in hold_t); cap_D = sum(t[0] for t in deck_t)
+    pH, zH, xH = stage4.fill(hold_t, nH)
+
+    def run(nD):
+        pD, zD, xD = stage4.fill(deck_t, nD)
+        cargo = [dict(name="containers in the hold", W=pH * I.t_per_TEU, x=xH, y=0.0, z=zH, FSM=0.0, kind="cargo")]
+        if pD:
+            cargo.append(dict(name="containers on deck", W=pD * I.t_per_TEU, x=xD, y=0.0, z=zD, FSM=0.0, kind="cargo"))
+        cs = [C.solve(tag, C.lightship(ship, hull) + cargo + C.consumable_items(ship, hull, tk, rows, sh)
+                      + C.ballast_items(tk, list(ballast)), Hx, L) for tag, sh in (("D", 1.0), ("A", I.ARRIVAL))]
+        share = sum(1 for t in deck_t if t[0]) and min(1.0, nD / max(cap_D, 1))
+        tiers_used = 0
+        left = nD
+        for t in deck_t:
+            if left <= 0:
+                break
+            tiers_used += min(1.0, left / t[0]) if t[0] else 0
+            left -= t[0]
+        share = tiers_used / ship["n_TD"]
+        return cs, [assess(ship, hull, Hx, c, True, share) for c in cs]
+
+    lo, hi = 0, cap_D
+    cs, asx = run(0)
+    if not all(a["ok"] for a in asx):
+        return 0, nH, cs, asx, False
+    best = (0, cs, asx)
+    while hi - lo > 5:
+        m = (lo + hi) // 2
+        cs, asx = run(m)
+        if all(a["ok"] for a in asx):
+            lo, best = m, (m, cs, asx)
+        else:
+            hi = m
+    return best[0], nH + best[0], best[1], best[2], True
+
+
+def plot(res, path, title):
+    """Two panels: the loaded and limit conditions (left), the ballast conditions (right, larger GZ)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(14, 5.6), constrained_layout=True,
+                                 gridspec_kw=dict(width_ratios=[1.45, 1]))
+    sty = {"HOM-D": ("#1f77b4", "-"), "HOM-A": ("#1f77b4", "--"), "LT-D": ("#d62728", "-"), "LT-A": ("#d62728", "--"),
+           "BAL-D": ("#2ca02c", "-"), "BAL-A": ("#2ca02c", "--"), "LIM-D": ("#000000", "-."), "LIM-A": ("#7f7f7f", ":")}
+    for c, a in res:
+        tag = c["name"].split()[0]
+        col, ls = sty.get(tag, ("k", ":"))
+        short = {"HOM": "homogeneous 1,300 TEU x 10 t", "LT": "light containers 1,611 TEU x 8.07 t",
+                 "BAL": "ballast", "LIM": "deck limit " + c["name"].split("limit ")[-1].split(",")[0]}[tag[:-2]]
+        lab = f"{tag} {short}: {'PASS' if a['ok'] else 'FAIL'}"
+        axx = bx if tag.startswith("BAL") else ax
+        axx.plot(a["cv"]["phi"], a["cv"]["gz"], color=col, ls=ls, lw=1.5, label=lab)
+        pf = a["cv"]["phi_f"]
+        if pf < 70:
+            axx.plot(pf, np.interp(pf, a["cv"]["phi"], a["cv"]["gz"]), "v", color=col, ms=6)
+    for axx, ylim in ((ax, (-0.6, 1.1)), (bx, (0, 3.6))):
+        axx.axhline(0, color="k", lw=0.6)
+        axx.plot([30, 70], [0.20, 0.20], "k:", lw=1)
+        axx.axvline(25, color="k", ls=":", lw=0.8)
+        axx.set_xlim(0, 70); axx.set_ylim(*ylim); axx.grid(alpha=0.3)
+        axx.set_xlabel("heel angle, deg")
+        axx.legend(fontsize=7.5, loc="upper right")
+    ax.text(69, 0.23, "GZ >= 0.20 m at >= 30 deg", ha="right", fontsize=7.5)
+    ax.text(25.4, -0.55, "max GZ at >= 25 deg", fontsize=7.5, rotation=90, va="bottom")
+    ax.set_ylabel("GZ corrected for free surface, m")
+    ax.set_title("loaded conditions and the deck-cargo limit", fontsize=9)
+    bx.set_title("seagoing ballast", fontsize=9)
+    fig.suptitle(title, fontsize=10)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def main():
     from freeboard import freeboard
     ship, hull, H = TK.setup()
@@ -242,6 +349,46 @@ def main():
         a = assess(ship, hull, H, c, deck_cargo=not c["name"].startswith("BAL"))
         res.append((c, a))
         print_one(c, a)
+    # decision (h) 7 Dec 2026: the D6 ship is kept; the deck-cargo limit it implies
+    L = ship["L"]
+    pairs = C.pair_names(tk)
+    db = [n for p in pairs if p.startswith("DB") for n in pairs[p]]
+    print(f"\n  DECK-CARGO LIMIT for IS Code Part A 2.2 + 2.3 (hold full first, {I.t_per_TEU:.0f} t/TEU, dep. and arr.):")
+    lim = []
+    for lab, Hx in (("hull to deck (decision d)", H), ("sensitivity: + weathertight coamings, forecastle", None)):
+        Hx = Hx or extended_hull(ship, hull)
+        for blab, bal in (("no ballast", ()), ("all DB pairs full", db)):
+            nD, tot, cs, asx, ok = deck_limit(ship, hull, Hx, tk, rows, bal)
+            Wb = sum(t["mass"] for t in tk if t["name"] in bal)
+            print(f"   {lab:<50} {blab:<18} ({Wb:4.0f} t): "
+                  + (f"{nD:4d} TEU on deck -> {tot:5d} TEU = {tot * I.t_per_TEU:,.0f} t cargo "
+                     f"({100 * tot / I.N_TEU:.0f} % of the {I.N_TEU} TEU x {I.t_per_TEU:.0f} t design); T_mid "
+                     f"{cs[0]['T_mid']:.2f} m, GM {cs[0]['GM']:.2f} m" if ok else "fails even with an empty deck"))
+            lim.append(dict(hull=lab, ballast=blab, ballast_t=Wb, deck_TEU=nD, total_TEU=tot, ok=ok))
+            if lab.startswith("hull to deck") and blab == "no ballast" and ok:
+                for tag, c, a in (("LIM-D", cs[0], asx[0]), ("LIM-A", cs[1], asx[1])):
+                    c["name"] = f"{tag} limit {tot} TEU x {I.t_per_TEU:.0f} t ({nD} on deck), " + \
+                                ("dep. 100 %" if tag.endswith("D") else "arr. 10 %")
+                    res.append((c, a))
+                    print_one(c, a)
+    with open(os.path.join(HERE, "sp07_gz.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["condition", "Delta", "KG", "GM", "phi_deck", "phi_f", "GZ_max", "phi_GZmax", "GZ30", "A30", "A40",
+                    "A30_40", "weather_b", "weather_a", "pass"])
+        for c, a in res:
+            cr = a["crit"]
+            w.writerow([c["name"], round(c["W"]), round(c["KG"], 3), round(c["GM"], 3), round(a["cv"]["phi_deck"], 1),
+                        round(a["cv"]["phi_f"], 1), round(a["extra"]["gz_max"], 3), a["extra"]["phi_max"],
+                        round(a["extra"]["gz30"], 3), round(cr[0][1], 4), round(cr[1][1], 4), round(cr[2][1], 4),
+                        round(a["w"]["area_b"], 4), round(a["w"]["area_a"], 4), a["ok"]])
+        w.writerow([])
+        w.writerow(["deck-cargo limit: hull", "ballast", "ballast t", "deck TEU", "total TEU", "found"])
+        for r in lim:
+            w.writerow([r["hull"], r["ballast"], round(r["ballast_t"]), r["deck_TEU"], r["total_TEU"], r["ok"]])
+    plot(res, os.path.join(HERE, "sp07_gz.png"),
+         "Group 8 Azores Express: GZ curves (STU-SP07.6), hull to the deck, free-surface corrected; "
+         "triangles = down-flooding angle")
+    print("\nwrote sp07_gz.csv, sp07_gz.png")
     return ship, hull, H, tk, rows, conds, res, T_max
 
 

@@ -1,0 +1,43 @@
+SP02 PROPULSION MATCHING, D6 ship 180.8 x 27.08 x 11.33 m, T 7.02 m (ballast 5.68 m); course MCR 9,378 kW (eta0 0.6 assumed); propeller D 4.91 m (DP_T 0.7 x T), Z 4, AE/A0 0.718 (Keller, course)
+
+SP02.1 RESISTANCE (course Holtrop-Mennen on our hull) and the course Baseline A (baseline_A.json)
+  V kn   Fn     RT kN  RF(1+k1)   RW    PE kW    w      t     etaR   PB kW (eta0 0.60) | Baseline A PE   PB
+    10  0.121   170.2    134.3     0.3      876  0.317  0.176  1.003    1,191        |       870   1,203
+    11  0.133   204.4    160.6     1.0    1,157  0.316  0.176  1.003    1,580        |     1,150   1,596
+    12  0.146   242.3    189.1     2.4    1,496  0.315  0.176  1.003    2,049        |     1,486   2,070
+    13  0.158   284.3    219.7     5.3    1,901  0.314  0.176  1.003    2,614        |     1,889   2,641
+    14  0.170   330.9    252.5    10.0    2,383  0.313  0.176  1.003    3,289        |     2,368   3,323
+    15  0.182   384.1    287.4    18.5    2,964  0.312  0.176  1.003    4,107        |     2,944   4,148
+    16  0.194   441.6    324.4    28.6    3,635  0.312  0.176  1.003    5,056        |     3,610   5,108
+    17  0.206   512.0    363.5    49.0    4,478  0.311  0.176  1.003    6,258        |     4,447   6,322
+    18  0.218   590.0    404.7    74.2    5,463  0.310  0.176  1.003    7,672        |     5,420   7,744
+    19  0.230   665.1    448.0    93.9    6,501  0.310  0.176  1.003    9,173        |     6,448   9,258
+    20  0.243   756.1    493.3   126.9    7,780  0.309  0.176  1.003   11,040        |     7,721  11,149
+    21  0.255   882.6    540.7   192.6    9,535  0.309  0.176  1.003   13,631        |         -       -
+
+SP02.3 OPTIMUM B-SERIES PROPELLER per condition (D fixed, rpm free)
+  trial (ballast T, calm, 100 % MCR)         V 19.55 kn, T 5.68 m, Th 817 kN, VA 6.82 m/s -> P/D 0.90, J 0.536, eta0 0.562, 155 rpm, P_B 10,006 kW
+  service (design T, sea margin, 18.0 kn)    V 18.00 kn, T 7.02 m, Th 787 kN, VA 6.39 m/s -> P/D 0.88, J 0.512, eta0 0.549, 152 rpm, P_B 9,218 kW
+  top (design T, calm, 100 % MCR)            V 19.12 kn, T 7.02 m, Th 819 kN, VA 6.79 m/s -> P/D 0.90, J 0.534, eta0 0.561, 155 rpm, P_B 9,989 kW
+
+SP02.4-6 DESIGN: 6X62DF-S2.0, SMCR 11,052 kW at 108.0 rpm (field at that rpm: 10,530-12,660 kW); course MCR (eta0 0.6) 9,378 kW
+  propeller: B4-72, D 4.91 m, P/D 1.563
+  service 18.0 kn with sea margin: 9,947 kW = 90% SMCR at 104.3 rpm, J 0.748, eta0 0.509
+  top (calm, clean, design T) at SMCR: 19.30 kn, 108.8 rpm, eta0 0.523; light-running margin 0.7% (MAN ES advice 4-7 %)
+  trial (ballast T 5.68 m, calm) at SMCR: 19.71 kn, 108.8 rpm (+0.7% on n_M)
+  ** P/D 1.56 is OUTSIDE the B-series range (<= 1.4): KT, KQ and eta0 are extrapolated **
+  sensitivity to the propeller diameter (service 18.0 kn, sea margin, at 108 rpm SMCR):
+    D/T    D m    P/D    eta0   SMCR kW  | B-series optimum: rpm  eta0 | tip immersion, ballast T
+    0.70   4.91  1.563* 0.509   11,052  |               152  0.549 |  0.52 m
+    0.75   5.26  1.308  0.546   10,378  |               133  0.571 |  0.16 m
+    0.80   5.62  1.119  0.584    9,769  |               118  0.591 | -0.21 m
+    0.85   5.97  0.978  0.609    9,405  |               105  0.609 | -0.58 m
+    * outside the B-series range; course eta0 0.6 assumed (STU-D3.3), MCR 9,378 kW
+  layout field at the service rpm: 10,169-12,221 kW; service point inside
+  gas and diesel mode: same rating field (WinGD: max. values of gas/diesel mode); gas mode from 10% power = 1,105 kW; start/stop in diesel mode. SFOC at R1: gas 142.2 g LNG/kWh (BSEC 6982 kJ/kWh) + 1.0 g/kWh pilot; diesel 178.3 g/kWh; course SFOC_LNG 147.0
+
+SP02.7 PTO at V_OP 15.44 kn: propulsion 5,789 kW at 87.5 rpm + PTO 1,800 kW electric (sea load 1,812 kW) / 0.95 = ME 7,684 kW (70% SMCR); field max at that rpm 10,244 kW
+     PTI get-home (target 7-8 kn, ASSUMED), sea margin on, from the gensets (4 x 900 kW at 85%), motor 2,000 kW:
+       4 gensets, all sea loads on                shaft  1,185 kW -> 9.1 kn at 51 rpm
+       3 gensets (one standby), all sea loads on  shaft    459 kW -> 6.5 kn at 37 rpm
+       3 gensets, reefers off                     shaft  1,713 kW -> 10.3 kn at 58 rpm

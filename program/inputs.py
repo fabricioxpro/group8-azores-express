@@ -27,6 +27,16 @@ r_AP, r_ER, r_FP = 0.035, 0.156, 0.134       # the same three as fractions of L
 
 # ==== STAGE 1. C. FROM A REFERENCE SHIP (Design Manual I.3, I.5, III.1), metres =======================================
 w_DH, h_DB, h_CO, c_HC = 2.1, 0.8, 1.6, 0.49   # double hull, double bottom, coaming, margin under the hatch cover
+# G8 (STU-D3.4/D7, 7 Dec 2026): the double bottom by its rule. SOLAS II-1/9.2 (passenger ships and cargo ships other
+# than tankers): h = B/20 from the keel line, not less than 0.76 m, need not exceed 2.0 m. The course's 0.8 m is below
+# it for B over 16 m (B 27.08 m: 1.35 m). h_DB above is kept only for H_DB_RULE = False (the course value).
+H_DB_RULE = True                               # G8 [RULE] h_DB = B/20 within 0.76-2.0 m; False: the fixed h_DB
+
+
+def h_db(B):
+    """G8: double bottom height, m, for the moulded breadth B (SOLAS II-1/9.2), or the fixed h_DB."""
+    return max(0.76, min(2.0, B / 20)) if H_DB_RULE else h_DB
+
 t_cover = 0.6                                  # hatch cover
 n_l = 2                                        # deck bays over the engine room
 BRIDGE = "forward"                             # "forward", the deckhouse on the forecastle over the

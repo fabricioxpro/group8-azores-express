@@ -63,7 +63,7 @@ def count(hull, n_B, n_R, n_T, n_TD, tank_bays=0):
         x_fwd = L_AP_ER + I.bay * (k + 2) - 0.3
         xs = [x_aft + (x_fwd - x_aft) * q / 4 for q in range(5)]   # five stations along the hold
         for t in range(n_T):
-            z0 = I.h_DB + t * (I.h_c + I.gap)
+            z0 = I.h_db(hull["B"]) + t * (I.h_c + I.gap)   # G8: h_db(B), was h_DB
             z1 = min(z0 + I.h_c, D)
             r = min(rows_in_hold(hull, xs, z0, z1), n_R)
             r = max(0, n_R - 2 * ceil((n_R - r) / 2))   # rows leave in symmetric pairs (7 -> 5 -> 3)

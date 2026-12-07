@@ -117,3 +117,12 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 Finding: with the course propeller D = 0.70 T = 4.91 m and 82-108 rpm, eta0 at 18 kn is 0.51, not the
                 course's 0.60 (P/D 1.56, above the B-series range 1.4); SMCR 11,050 kW (6X62DF-S2.0) vs MCR 9,378 kW.
                 eta0 0.60 needs D about 5.9 m (0.85 T), which the 5.68 m ballast draught cannot immerse. OPEN DECISION
+15  2026-12-07  STU-D3.3,   inputs.py        ETA0 0.60 -> 0.51 (fix 2): the SP02 B-series value for the     Group 8 decision 7 Dec
+                SP02.3                       course propeller D = 0.70 T = 4.91 m at 108 rpm               (fix 2, one design-spiral
+                                                                                                           loop)
+                Moved: D6 has NO feasible candidate (optimize_12_eta051.txt): EEDI fails 344, CII 268 of 640.
+                On the old D6 ship: MCR 9,378 -> 11,098 kW (SP02 alone: 11,052), EEDI 21.21 vs required 19.12
+                (margin +5.9 % -> -11.0 %), CII 2029 still C. Break-even eta0 about 0.57.
+                Probe, same hull, larger propeller (not adopted): D/T 0.75 -> eta0 0.551, EEDI -3.1 %;
+                D/T 0.80 (5.63 m) -> eta0 0.589, MCR 9,623 kW, EEDI +3.3 %, CII C, but the tips are 0.23 m out of
+                the water at the 5.69 m ballast draught (0.2 D immersion needs about 7.0 m aft). OPEN DECISION

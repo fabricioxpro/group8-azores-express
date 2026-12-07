@@ -176,7 +176,9 @@ TANK_SADDLE = 1.0      # m from the deck to the bottom of the tank: the saddles 
 # ==== STAGE 3. C. THE POWER (power.py): Holtrop-Mennen on the hull =======================================
 # Holtrop & Mennen (1982), Holtrop (1984); the chain of Lecture 2.4. The form (C_M, C_WP, LCB, bulb, transom) comes
 # from the hull of make_hull; these are the appendages, the propeller and the margins.
-ETA0 = 0.60            # open-water efficiency of the propeller (STU-D3.3)
+ETA0 = 0.51            # open-water efficiency of the propeller (STU-D3.3). G8 (STU-SP02.3, 7 Dec 2026): 0.60 -> 0.51,
+                       # the B-series value of SP02 for D = DP_T x T = 4.91 m at 108 rpm (P/D 1.56, slightly beyond the
+                       # series range 1.4); the same for every D6 candidate (limitation: deeper hulls could fit more D)
 ETA_SG = 0.99          # shaft line and reduction gear (ASSUMED)
                        # G8 (STU-D3.3, 6 Dec 2026): 0.99, was 0.97. Direct drive, no reduction gear: shaft line
                        # bearings only (ASSUMED, as our D3 Rev 6; Klein Woud and Stapersma 2002: 0.98-0.99)

@@ -1,0 +1,20 @@
+  80 of 640 candidates closed (95 s)
+  160 of 640 candidates closed (190 s)
+  240 of 640 candidates closed (290 s)
+  320 of 640 candidates closed (399 s)
+  400 of 640 candidates closed (511 s)
+  480 of 640 candidates closed (623 s)
+  560 of 640 candidates closed (739 s)
+  DROPPED: Singular matrix: do not use this share.
+  640 of 640 candidates closed (835 s)
+D6. THE CHOICE OF BASELINE A
+GRID 640 candidates: 10 shares x 4 versions x bunkering every 1, 2, 3, 4 round voyages x LCB -1, -2, -3, -4 % L; contract speed 18.0 kn, operating speed 15.44 kn
+FAILED, by constraint (a candidate can fail several): closing 1, stability 295, capacity 8, EEDI 344, CII 268, HM range 218, ports 0, week 0
+FEASIBLE 0 of 640
+  x (r t s_H n LCB)       MCR    P_op    TEU  lost  tank m3  calls/yr  price M   RFR  RFR_ship   EEDI margin  CII  trim m
+NO FEASIBLE CANDIDATE: relax a constraint or widen the grid.
+(835 s)
+
+real	13m55.097s
+user	13m44.619s
+sys	0m0.729s

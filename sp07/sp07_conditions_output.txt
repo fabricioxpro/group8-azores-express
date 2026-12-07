@@ -1,0 +1,97 @@
+STU-SP07.3 LOADING CONDITIONS, Group 8 D6 ship (L 180.8 m, design T 7.03 m); free trim, KM at the trimmed waterline, FSC per IS Code 2008 Part B 3.3
+  condition                                                  Delta   T_A   T_F T_mid   trim     KM     KG   FSC     GM
+  LS lightship                                                8745  4.28  2.06  3.17  +2.22  18.18   9.31  0.00   8.87
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %           22279  7.38  6.55  6.96  +0.83  13.59  12.78  0.06   0.75
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %            21954  7.18  6.64  6.91  +0.54  13.56  12.76  0.06   0.74
+  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %   23284  7.46  7.02  7.24  +0.44  13.46  13.08  0.05   0.32
+  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %   22959  7.26  7.10  7.18  +0.16  13.43  13.07  0.06   0.30
+  BAL-D ballast, dep. 100 %                                  16801  6.78  4.11  5.45  +2.66  14.67   7.43  0.08   7.16
+  BAL-A ballast, arr. 10 %                                   16476  6.54  4.22  5.38  +2.32  14.61   7.30  0.08   7.23
+  (trim + by the stern; GM corrected for free surface; T_A, T_F at the perpendiculars)
+
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %: weights
+     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
+     containers in the hold                         4190.0 t  LCG   80.18  VCG   6.86
+     containers on deck                             8810.0 t  LCG   89.18  VCG  19.10
+     consumable                                      533.2 t  LCG   30.56  VCG  11.86  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       9 t m
+     HFO: free surface (largest pair)                                                   FSM      28 t m
+     LO: free surface (largest pair)                                                    FSM      13 t m
+     FW: free surface (largest pair)                                                    FSM      69 t m
+
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %: weights
+     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
+     containers in the hold                         4190.0 t  LCG   80.18  VCG   6.86
+     containers on deck                             8810.0 t  LCG   89.18  VCG  19.10
+     consumable                                      208.3 t  LCG   21.08  VCG   8.47  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       9 t m
+     HFO: free surface (largest pair)                                                   FSM      28 t m
+     LO: free surface (largest pair)                                                    FSM      13 t m
+     FW: free surface (largest pair)                                                    FSM      69 t m
+     sludge: free surface (largest pair)                                                FSM       5 t m
+     sewage: free surface (largest pair)                                                FSM       2 t m
+     bilge: free surface (largest pair)                                                 FSM       3 t m
+
+  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %: weights
+     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
+     containers in the hold                         3921.8 t  LCG   80.39  VCG   7.41
+     containers on deck                             9078.2 t  LCG   89.18  VCG  20.65
+     consumable                                      533.2 t  LCG   30.56  VCG  11.86  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       9 t m
+     HFO: free surface (largest pair)                                                   FSM      28 t m
+     LO: free surface (largest pair)                                                    FSM      13 t m
+     FW: free surface (largest pair)                                                    FSM      69 t m
+     ballast                                        1005.1 t  LCG   89.26  VCG   0.42
+
+  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %: weights
+     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
+     containers in the hold                         3921.8 t  LCG   80.39  VCG   7.41
+     containers on deck                             9078.2 t  LCG   89.18  VCG  20.65
+     consumable                                      208.3 t  LCG   21.08  VCG   8.47  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       9 t m
+     HFO: free surface (largest pair)                                                   FSM      28 t m
+     LO: free surface (largest pair)                                                    FSM      13 t m
+     FW: free surface (largest pair)                                                    FSM      69 t m
+     sludge: free surface (largest pair)                                                FSM       5 t m
+     sewage: free surface (largest pair)                                                FSM       2 t m
+     bilge: free surface (largest pair)                                                 FSM       3 t m
+     ballast                                        1005.1 t  LCG   89.26  VCG   0.42
+
+  BAL-D ballast, dep. 100 %: weights
+     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
+     consumable                                      533.2 t  LCG   30.56  VCG  11.86  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       9 t m
+     HFO: free surface (largest pair)                                                   FSM      28 t m
+     LO: free surface (largest pair)                                                    FSM      13 t m
+     FW: free surface (largest pair)                                                    FSM      69 t m
+     ballast                                        7522.3 t  LCG   83.20  VCG   4.94
+
+  BAL-A ballast, arr. 10 %: weights
+     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
+     consumable                                      208.3 t  LCG   21.08  VCG   8.47  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       9 t m
+     HFO: free surface (largest pair)                                                   FSM      28 t m
+     LO: free surface (largest pair)                                                    FSM      13 t m
+     FW: free surface (largest pair)                                                    FSM      69 t m
+     sludge: free surface (largest pair)                                                FSM       5 t m
+     sewage: free surface (largest pair)                                                FSM       2 t m
+     bilge: free surface (largest pair)                                                 FSM       3 t m
+     ballast                                        7522.3 t  LCG   83.20  VCG   4.94
+
+STU-SP07.4 BALLAST PLAN: criteria T_A >= 6.5 m (propeller tip top 5.90 m above the keel), guidance (MARPOL I 18.2, tankers) T_mid >= 5.62 m and trim <= 2.71 m, GM >= 0.15 m
+  seagoing ballast (decision g): 63 tanks full, 7522 t of 8412 t capacity; empty: LOW 1, HIGH 1, FP
+   BAL-D ballast, dep. 100 %  T_A 6.78 (tips immersed +0.88 m = 0.16 D)  T_F 4.11 (T_F/L 0.023)  T_mid 5.45  trim +2.66  GM 7.16
+     T_A >= 6.5 m (decision a): OK;  trim <= 0.015 L = 2.71 m (guidance): OK;  T_mid >= 2.0 + 0.02 L = 5.62 m (guidance, tankers): NOT MET;  GM >= 0.15 m (IS Code A 2.2.4): OK
+   BAL-A ballast, arr. 10 %   T_A 6.54 (tips immersed +0.64 m = 0.11 D)  T_F 4.22 (T_F/L 0.023)  T_mid 5.38  trim +2.32  GM 7.23
+     T_A >= 6.5 m (decision a): OK;  trim <= 0.015 L = 2.71 m (guidance): OK;  T_mid >= 2.0 + 0.02 L = 5.62 m (guidance, tankers): NOT MET;  GM >= 0.15 m (IS Code A 2.2.4): OK
+  LT-D  GM >= 0.30 m needs 1005 t in DB 4, DB 5, DB 6, DB 7, DB 8 (double bottom, full)
+  LT-A  GM >= 0.30 m needs 1005 t in DB 4, DB 5, DB 6, DB 7, DB 8 (double bottom, full)
+  bridge visibility (SOLAS V/22.1.1): bridge forward, no deck cargo forward of it in any condition: met by the arrangement (D8 draws the sight line)
+
+  heel in port (heeling pair LOW 7 P/S, half its water moved across):
+   HOM-D homogeneous 1300 TEU x 1 corrects up to 6.1 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   HOM-A homogeneous 1300 TEU x 1 corrects up to 6.3 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   LT-D light containers, full st corrects up to 13.4 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   LT-A light containers, full st corrects up to 14.3 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   BAL-D ballast, dep. 100 %      corrects up to 0.8 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   BAL-A ballast, arr. 10 %       corrects up to 0.9 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM

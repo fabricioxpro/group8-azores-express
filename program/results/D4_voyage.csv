@@ -1,9 +1,9 @@
 kind,where,hours,LNG [t],gas oil [t],dues or cost [EUR],nm
-call,Lisbon,18.0,0.0,7.934168,15000,
-leg,Lisbon - Ponta Delgada,52.030427,52.210097,0.355171,0.0,780.0
-call,Ponta Delgada,17.875,0.0,5.98119,11500,
-leg,Ponta Delgada - Praia da Vitoria,6.136922,6.158114,0.041892,0.0,92.0
-call,Praia da Vitoria,12.125,0.0,4.147782,11500,
-leg,Praia da Vitoria - Lisbon,55.832651,56.025451,0.381126,0.0,837.0
-round voyage,total,162.0,114.393662,18.841327,723128.255847,1709.0
-year,50.7 round voyages,8215.714286,5801.392874,955.524455,36672932.975107,86670.714286
+call,Lisbon,18.0,0.0,7.938219,15000,
+leg,Lisbon - Ponta Delgada,52.030427,53.339492,0.362854,0.0,780.0
+call,Ponta Delgada,17.875,0.0,5.984489,11500,
+leg,Ponta Delgada - Praia da Vitoria,6.136922,6.291325,0.042798,0.0,92.0
+call,Praia da Vitoria,12.125,0.0,4.150376,11500,
+leg,Praia da Vitoria - Lisbon,55.832651,57.237378,0.38937,0.0,837.0
+round voyage,total,162.0,116.868195,18.868106,726827.756622,1709.0
+year,50.7 round voyages,8215.714286,5926.887016,956.882526,36860550.514396,86670.714286

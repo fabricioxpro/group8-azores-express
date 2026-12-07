@@ -95,12 +95,12 @@ TANK_SIDE,1.0,Assumed,"m clear of each side (ASSUMED): the tank lies athwartship
 TANK_SIDE_IGF,True,Rule,"G8 (STU-D7.6, 7 Dec 2026) [RULE] the tank ends at least B/5 or 11.5 m, whichever is less, from the ship side: IGF Code 5.3.3.1 (deterministic). The course's 1.0 m fails it and passes only by the alternative 5.3.4 (fCN 0.0020 < 0.04, d7_igf.py). Cost on the D6 ship: GM -0.02 m, no TEU, no price change (the tank is shorter and fatter: 16.2 m x 7.13 m for 650 m3). False: the course"
 TANK_CLEAR_X,0.5,Assumed,"m clear forward and aft of the tank, along the ship (ASSUMED)"
 TANK_SADDLE,1.0,Assumed,m from the deck to the bottom of the tank: the saddles (ASSUMED)
-ETA0,0.6,Given or chosen,open-water efficiency of the propeller (STU-D3.3)
+ETA0,0.589,Given or chosen,"open-water efficiency of the propeller (STU-D3.3). G8 (STU-SP02.3, 7 Dec 2026): the course's 0.60 checked by SP02 (Wageningen B4-72 at 108 rpm, 18.0 kn with the sea margin): 0.51 for D = 0.70 T (P/D 1.56, beyond the series), 0.589 for D = 0.80 T (P/D 1.12). Same value for every D6 candidate (limitation: the real value depends on each hull's draught)"
 ETA_SG,0.99,Assumed,"shaft line and reduction gear (ASSUMED) G8 (STU-D3.3, 6 Dec 2026): 0.99, was 0.97. Direct drive, no reduction gear: shaft line bearings only (ASSUMED, as our D3 Rev 6; Klein Woud and Stapersma 2002: 0.98-0.99)"
 SEA_POWER,0.1,Given or chosen,"sea margin on the power: weather and fouling (MAN; Papanikolaou: 10-25 %, typically 15 %) 0.10, the low end of the range G8 (STU-SP02.2, 6 Dec 2026): kept at 0.10, Group 8 decision (Key decisions, margins; was 0.15 in our D1). The ship needs only V_OP of the 18.0 kn it is sized for: the speed reserve carries the weather. 0.15 and 0.20 are D6 sensitivity cases (0.20 fails the EEDI)"
 K2_APP,1.5,Assumed,1 + k2 of the rudder (Holtrop 1984: rudder behind skeg 1.5-2.0) (ASSUMED); its wetted area is 2 x RUDDER_H x RUDDER_L of the building cost block
 C_STERN,0.0,Assumed,"afterbody shape: -25 pram, -10 V, 0 normal, +10 U sections (ASSUMED: normal)"
-DP_T,0.7,Assumed,"propeller diameter / draught (ASSUMED, single screw)"
+DP_T,0.8,Assumed,"propeller diameter / draught (ASSUMED, single screw). G8 (STU-SP02.4, 7 Dec 2026): 0.70 -> 0.80 for eta0 0.589 at 108 rpm (EEDI met); the propeller is immersed in ballast by the SP07 ballast plan (aft draught about 1.25 D)"
 Z_BLADES,4,Given or chosen,blades
 K_KELLER,0.2,Given or chosen,Keller's constant for a single screw; the least blade area ratio used
 AE_MIN,0.3,Given or chosen,Keller's constant for a single screw; the least blade area ratio used

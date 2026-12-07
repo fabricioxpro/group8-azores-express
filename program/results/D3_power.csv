@@ -1,45 +1,45 @@
 quantity,value,unit
 contract speed V,18.0,kn
 Froude number,0.218268,-
-RT,589.977662,kN
-friction x (1+k1),404.747884,kN
-wave,74.156999,kN
-PE,5463.188435,kW
-w,0.310235,-
-t,0.175742,-
-eta_H,1.194984,-
-eta_R,1.003109,-
-eta_0,0.6,-
-eta_D,0.719219,-
-propeller D,4.913269,m
-AE/A0,0.718255,-
-PB calm,7672.724128,kW
-service power (sea margin),8439.996541,kW
-MCR,9377.773934,kW
-"Admiralty power, check",11445.119045,kW
-trial speed,18.525215,kn
-top speed,19.124681,kn
+RT,590.265129,kN
+friction x (1+k1),404.938453,kN
+wave,74.243834,kN
+PE,5465.850372,kW
+w,0.296164,-
+t,0.170227,-
+eta_H,1.178929,-
+eta_R,1.009837,-
+eta_0,0.589,-
+eta_D,0.701219,-
+propeller D,5.620312,m
+AE/A0,0.604498,-
+PB calm,7873.513337,kW
+service power (sea margin),8660.864671,kW
+MCR,9623.182968,kW
+"Admiralty power, check",11453.315558,kW
+trial speed,18.528103,kn
+top speed,19.131142,kn
 operating speed V_OP,15.440965,kn
-power at V_OP,4956.062265,kW
-electric load: sea,1776.642339,kW
-electric load: manoeuvring,2533.210423,kW
-electric load: port,1594.267649,kW
-shaft generator at sea,1776.642339,kW
+power at V_OP,5098.235604,kW
+electric load: sea,1781.857281,kW
+electric load: manoeuvring,2537.512019,kW
+electric load: port,1594.881172,kW
+shaft generator at sea,1781.857281,kW
 shaft generator to the bow thruster,0.0,kW
 gensets at sea,0.0,kW
-gensets manoeuvring,2533.210423,kW
-gensets in port,1594.267649,kW
+gensets manoeuvring,2537.512019,kW
+gensets in port,1594.881172,kW
 gensets: one out is enough,True,-
-LNG a year,5801.392874,t
-gas oil a year,955.524455,t
-LNG share of the fuel energy,0.874709,-
-"consumer: main-engine auxiliaries (pumps, fans)",234.444348,kW installed
+LNG a year,5926.887016,t
+gas oil a year,956.882526,t
+LNG share of the fuel energy,0.876883,-
+"consumer: main-engine auxiliaries (pumps, fans)",240.579574,kW installed
 consumer: LNG fuel-gas system,60.0,kW installed
 "consumer: accommodation, HVAC, galley",175.0,kW installed
 "consumer: navigation, communication, lighting",40.0,kW installed
 consumer: steering gear,80.0,kW installed
 consumer: windlass and mooring winches,240.0,kW installed
-consumer: bow thruster,846.018161,kW installed
+consumer: bow thruster,846.793737,kW installed
 consumer: ballast pumps,143.646429,kW installed
 "consumer: bilge, fire, compressors, workshop",60.0,kW installed
 consumer: reefer containers,1320.0,kW installed

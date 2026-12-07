@@ -1,0 +1,115 @@
+STU-SP07.1 CONSUMABLES (t), Group 8 D6 ship; N = 2 round voyages between LNG bunkerings, fuel on board 2.3 voyages, 4.75 days at sea per voyage
+  item                                        /voyage   N voy.  reserve  depart.  arrival  m3 need
+  LNG (main engine gas mode + bow thruster)     116.9    233.7     35.1    268.8     26.9    621.2
+  MGO (pilot fuel + gensets)                     18.9     37.7      5.7     43.4      4.3     53.1
+  HFO back-up (ULSFO, diesel mode)              141.8    141.8      0.0    141.8    141.8    155.2
+  Lubricating oil                                 5.4     10.9      1.6     12.5      1.2     14.4
+  Fresh water                                    19.8     39.7      6.0     45.6      4.6     47.5
+  Provisions                                      1.5      2.9      0.4      3.4      0.3      0.0
+  Crew and effects                                2.8      2.8      0.0      2.8      2.8      0.0
+  Sludge (oil residue)                            2.0      2.0      0.0      0.0      2.0      2.1
+  Sewage (black water)                            4.4      4.4      0.0      0.0      4.4      5.5
+  Bilge water                                     5.0      5.0      0.0      0.0      5.0     10.0
+  sources: LNG (main engine gas mode + bow thruster): deadweight.py: SFOC_LNG 147.0 g/kWh x (P + PTO) x sea h; on board 2.3 voyages (N 2 + reserve 0.3); + heel 14.9 t kept in the tank (LNG_HEEL 0.05) [GIVEN program]
+           MGO (pilot fuel + gensets): deadweight.py: pilot 1.0 g/kWh + gensets in port and manoeuvring; 2.3 voyages [GIVEN program]
+           HFO back-up (ULSFO, diesel mode): one round voyage in diesel mode, carried full, not burnt (Key decisions, Reserves) [ASSUMED]
+           Lubricating oil: LUB_SHARE 0.04 of the fuel (Papanikolaou 2.15.7: 3-5 %) [ASSUMED program]
+           Fresh water: 0.135 t/person/day x 21 persons x 16.1 days (Lecture 3.1) [GIVEN program]
+           Provisions: 0.01 t/person/day x 21 x 16.1 days [GIVEN program]
+           Crew and effects: 0.135 t/person x 21 [GIVEN program]
+           Sludge (oil residue): MEPC.1/Circ.867: V1 = K1 C D = 0.01 x 29.8 t/d (diesel mode) x 7 d = 2.09 m3; tank 4.0 m3 [RULE + ASSUMED]
+           Sewage (black water): 21 x 70 L/day x 3 days held (port stays); treatment plant at sea (MARPOL IV Reg. 11) [ASSUMED]
+           Bilge water: holding tank (MEPC.1/Circ.642 IBTS), half full at arrival [ASSUMED]
+
+STU-SP07.2 TANKS (capacity at the net factor; x from the AP, y + starboard, z above the keel)
+  tank             group       V m3  mass t     LCG    TCG    VCG   i_T m4   FSM tm   extent x / z
+  DB 6 P           ballast    104.2   106.8   93.35  -5.29   0.42   1591.4   1631.2   87.1-100.2 / 0.0-0.8
+  DB 6 S           ballast    104.2   106.8   93.35   5.29   0.42   1591.4   1631.2   87.1-100.2 / 0.0-0.8
+  DB 5 P           ballast     81.6    83.6  106.50  -4.14   0.42    865.1    886.7   100.2-113.3 / 0.0-0.8
+  DB 5 S           ballast     81.6    83.6  106.50   4.14   0.42    865.1    886.7   100.2-113.3 / 0.0-0.8
+  DB 7 P           ballast    123.3   126.4   80.57  -6.10   0.41   2289.5   2346.7   74.0-87.1 / 0.0-0.8
+  DB 7 S           ballast    123.3   126.4   80.57   6.10   0.41   2289.5   2346.7   74.0-87.1 / 0.0-0.8
+  DB 4 P           ballast     61.2    62.8  119.44  -3.16   0.43    425.4    436.1   113.3-126.4 / 0.0-0.8
+  DB 4 S           ballast     61.2    62.8  119.44   3.16   0.43    425.4    436.1   113.3-126.4 / 0.0-0.8
+  DB 8 P           ballast    119.9   122.9   67.51  -6.01   0.41   2192.7   2247.5   60.9-74.0 / 0.0-0.8
+  DB 8 S           ballast    119.9   122.9   67.51   6.01   0.41   2192.7   2247.5   60.9-74.0 / 0.0-0.8
+  DB 3 P           ballast     40.8    41.8  132.39  -2.14   0.45    154.9    158.8   126.4-139.5 / 0.0-0.8
+  DB 3 S           ballast     40.8    41.8  132.39   2.14   0.45    154.9    158.8   126.4-139.5 / 0.0-0.8
+  DB 9 P           ballast    101.9   104.4   54.70  -5.16   0.42   1536.3   1574.8   47.8-60.9 / 0.0-0.8
+  DB 9 S           ballast    101.9   104.4   54.70   5.16   0.42   1536.3   1574.8   47.8-60.9 / 0.0-0.8
+  DB 10 P          ballast     68.1    69.8   41.84  -3.49   0.43    571.0    585.3   34.7-47.8 / 0.0-0.8
+  DB 10 S          ballast     68.1    69.8   41.84   3.49   0.43    571.0    585.3   34.7-47.8 / 0.0-0.8
+  DB 2 P           ballast     22.7    23.2  145.37  -1.26   0.46     36.2     37.1   139.5-152.6 / 0.0-0.8
+  DB 2 S           ballast     22.7    23.2  145.37   1.26   0.46     36.2     37.1   139.5-152.6 / 0.0-0.8
+  DB 1 P           ballast     10.7    11.0  158.20  -0.62   0.47      4.7      4.8   152.6-165.7 / 0.0-0.8
+  DB 1 S           ballast     10.7    11.0  158.20   0.62   0.47      4.7      4.8   152.6-165.7 / 0.0-0.8
+  DB 11 P          ballast     36.8    37.7   28.90  -1.96   0.44    106.8    109.5   21.6-34.7 / 0.0-0.8
+  DB 11 S          ballast     36.8    37.7   28.90   1.96   0.44    106.8    109.5   21.6-34.7 / 0.0-0.8
+  LOW 6 P          ballast    138.2   141.7   93.70 -11.96   3.43      9.9     10.2   87.1-100.2 / 0.8-6.1
+  LOW 6 S          ballast    138.2   141.7   93.70  11.96   3.43      9.9     10.2   87.1-100.2 / 0.8-6.1
+  LOW 5 P          ballast    138.2   141.7  106.75 -10.91   3.43      9.9     10.2   100.2-113.3 / 0.8-6.1
+  LOW 5 S          ballast    138.2   141.7  106.75  10.91   3.43      9.9     10.2   100.2-113.3 / 0.8-6.1
+  LOW 7 P          ballast    139.9   143.4   80.57 -12.43   3.43     10.1     10.3   74.0-87.1 / 0.8-6.1
+  LOW 7 S          ballast    139.9   143.4   80.57  12.43   3.43     10.1     10.3   74.0-87.1 / 0.8-6.1
+  LOW 4 P          ballast    138.2   141.7  119.80  -9.31   3.43      9.9     10.2   113.3-126.4 / 0.8-6.1
+  LOW 4 S          ballast    138.2   141.7  119.80   9.31   3.43      9.9     10.2   113.3-126.4 / 0.8-6.1
+  LOW 8 P          ballast    138.2   141.7   67.45 -12.41   3.43      9.9     10.2   60.9-74.0 / 0.8-6.1
+  LOW 8 S          ballast    138.2   141.7   67.45  12.41   3.43      9.9     10.2   60.9-74.0 / 0.8-6.1
+  LOW 3 P          ballast    139.9   143.4  132.93  -7.02   3.43     10.1     10.3   126.4-139.5 / 0.8-6.1
+  LOW 3 S          ballast    139.9   143.4  132.93   7.02   3.43     10.1     10.3   126.4-139.5 / 0.8-6.1
+  LOW 9 P          ballast    138.2   141.7   54.40 -12.06   3.43      9.9     10.2   47.8-60.9 / 0.8-6.1
+  LOW 9 S          ballast    138.2   141.7   54.40  12.06   3.43      9.9     10.2   47.8-60.9 / 0.8-6.1
+  LOW 10 P         ballast    139.9   143.4   41.27 -10.73   3.43     10.1     10.3   34.7-47.8 / 0.8-6.1
+  LOW 10 S         ballast    139.9   143.4   41.27  10.73   3.43     10.1     10.3   34.7-47.8 / 0.8-6.1
+  LOW 2 P          ballast    138.2   141.7  146.05  -4.34   3.43      9.9     10.2   139.5-152.6 / 0.8-6.1
+  LOW 2 S          ballast    138.2   141.7  146.05   4.34   3.43      9.9     10.2   139.5-152.6 / 0.8-6.1
+  LOW 1 P          ballast    135.3   138.7  159.03  -1.97   3.48      9.9     10.2   152.6-165.7 / 0.8-6.1
+  LOW 1 S          ballast    135.3   138.7  159.03   1.97   3.48      9.9     10.2   152.6-165.7 / 0.8-6.1
+  LOW 11 P         ballast    138.2   141.7   28.14  -7.52   3.43      9.9     10.2   21.6-34.7 / 0.8-6.1
+  LOW 11 S         ballast    138.2   141.7   28.14   7.52   3.43      9.9     10.2   21.6-34.7 / 0.8-6.1
+  HIGH 6 P         ballast    138.2   141.7   93.70 -12.49   8.69      9.9     10.2   87.1-100.2 / 6.1-11.3
+  HIGH 6 S         ballast    138.2   141.7   93.70  12.49   8.69      9.9     10.2   87.1-100.2 / 6.1-11.3
+  HIGH 5 P         ballast    138.2   141.7  106.75 -12.45   8.69      9.9     10.2   100.2-113.3 / 6.1-11.3
+  HIGH 5 S         ballast    138.2   141.7  106.75  12.45   8.69      9.9     10.2   100.2-113.3 / 6.1-11.3
+  HIGH 7 P         ballast    139.9   143.4   80.57 -12.49   8.69     10.1     10.3   74.0-87.1 / 6.1-11.3
+  HIGH 7 S         ballast    139.9   143.4   80.57  12.49   8.69     10.1     10.3   74.0-87.1 / 6.1-11.3
+  HIGH 4 P         ballast    138.2   141.7  119.80 -12.07   8.69      9.9     10.2   113.3-126.4 / 6.1-11.3
+  HIGH 4 S         ballast    138.2   141.7  119.80  12.07   8.69      9.9     10.2   113.3-126.4 / 6.1-11.3
+  HIGH 8 P         ballast    138.2   141.7   67.45 -12.49   8.69      9.9     10.2   60.9-74.0 / 6.1-11.3
+  HIGH 8 S         ballast    138.2   141.7   67.45  12.49   8.69      9.9     10.2   60.9-74.0 / 6.1-11.3
+  HIGH 3 P         ballast    139.9   143.4  132.93 -10.77   8.69     10.1     10.3   126.4-139.5 / 6.1-11.3
+  HIGH 3 S         ballast    139.9   143.4  132.93  10.77   8.69     10.1     10.3   126.4-139.5 / 6.1-11.3
+  HIGH 9 P         ballast    138.2   141.7   54.40 -12.49   8.69      9.9     10.2   47.8-60.9 / 6.1-11.3
+  HIGH 9 S         ballast    138.2   141.7   54.40  12.49   8.69      9.9     10.2   47.8-60.9 / 6.1-11.3
+  HIGH 10 P        ballast    139.9   143.4   41.27 -12.49   8.69     10.1     10.3   34.7-47.8 / 6.1-11.3
+  HIGH 10 S        ballast    139.9   143.4   41.27  12.49   8.69     10.1     10.3   34.7-47.8 / 6.1-11.3
+  HIGH 2 P         ballast    138.2   141.7  146.05  -8.24   8.69      9.9     10.2   139.5-152.6 / 6.1-11.3
+  HIGH 2 S         ballast    138.2   141.7  146.05   8.24   8.69      9.9     10.2   139.5-152.6 / 6.1-11.3
+  HIGH 1 P         ballast    138.2   141.7  159.10  -4.72   8.69      9.9     10.2   152.6-165.7 / 6.1-11.3
+  HIGH 1 S         ballast    138.2   141.7  159.10   4.72   8.69      9.9     10.2   152.6-165.7 / 6.1-11.3
+  HIGH 11 P        ballast    138.2   141.7   28.14 -12.47   8.69      9.9     10.2   21.6-34.7 / 6.1-11.3
+  HIGH 11 S        ballast    138.2   141.7   28.14  12.47   8.69      9.9     10.2   21.6-34.7 / 6.1-11.3
+  AP               ballast    247.6   253.8    0.13   0.00   7.92   9745.6   9989.3   -4.7-4.0 / 0.0-8.7
+  FP               ballast    320.9   328.9  174.45   0.00   3.66    126.5    129.7   165.7-187.1 / 0.0-7.0
+  FW P             FW          25.8    25.8  166.48  -2.21   9.57     34.3     34.3   165.7-167.3 / 7.0-11.3
+  FW S             FW          25.8    25.8  166.48   2.21   9.57     34.3     34.3   165.7-167.3 / 7.0-11.3
+  MGO P            MGO         28.2    24.0   20.36 -10.34   6.60      5.3      4.5   19.2-21.6 / 4.5-8.7
+  MGO S            MGO         28.2    24.0   20.36  10.34   6.60      5.3      4.5   19.2-21.6 / 4.5-8.7
+  HFO back-up P    HFO         78.9    74.9   15.73  -9.03   6.60     14.9     14.1   12.4-19.2 / 4.5-8.7
+  HFO back-up S    HFO         78.9    74.9   15.73   9.03   6.60     14.9     14.1   12.4-19.2 / 4.5-8.7
+  LO storage       LO          14.5    13.1   18.29   0.00   0.41     14.9     13.4   14.9-21.6 / 0.0-0.8
+  Sludge           sludge       4.2     4.0   13.70   0.00   0.45      5.0      4.7   12.6-14.9 / 0.0-0.8
+  Bilge water      bilge       10.5    10.5    7.56   0.00   1.79      2.7      2.7   6.0-8.8 / 0.8-2.8
+  Sewage holding   sewage       5.5     5.5    9.52   0.00   1.79      2.0      2.0   8.8-10.1 / 0.8-2.8
+  LNG Type C       LNG        630.5   283.7   15.05   0.00  15.93   2578.3   1160.2   11.4-18.7 / 12.3-19.5
+  totals: ballast 8207 m3 / 8412 t;  FW 52 m3 / 52 t;  MGO 56 m3 / 48 t;  HFO 158 m3 / 150 t;  LO 15 m3 / 13 t;  sludge 4 m3 / 4 t;  bilge 10 m3 / 10 t;  sewage 6 m3 / 6 t;  LNG 631 m3 / 284 t
+  check: cargo-space ballast 7829 t here vs 7877 t course Stage 4 (-0.6 %: integrated on the hull vs the course's 15-point mean breadth)
+  check: MGO     capacity    56.5 m3 vs needed    53.1 m3  OK
+  check: HFO     capacity   157.7 m3 vs needed   155.2 m3  OK
+  check: LO      capacity    14.5 m3 vs needed    14.4 m3  OK
+  check: FW      capacity    51.5 m3 vs needed    47.5 m3  OK
+  check: sludge  capacity     4.2 m3 vs needed     4.0 m3  OK
+  check: sewage  capacity     5.5 m3 vs needed     5.5 m3  OK
+  check: bilge   capacity    10.5 m3 vs needed    10.0 m3  OK
+
+wrote sp07_consumables.csv, sp07_tanks.csv, sp07_tank_plan.png

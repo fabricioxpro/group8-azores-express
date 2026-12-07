@@ -134,7 +134,7 @@ def tiers(hull, n_B, n_R, n_T, n_TD, tank_bays=0):
     x0 = L_AP(L) + L_ER(L)                              # aft end of the cargo space
     hold = []
     for t in range(n_T):
-        z_base = I.h_db(hull["B"]) + t * (I.h_c + I.gap)   # G8: h_db(B), was h_DB
+        z_base = I.h_DB + t * (I.h_c + I.gap)
         n, nx = 0, 0.0
         for k in range(0, n_B, 2):                      # one hold = 2 bays
             xa, xf = x0 + I.bay * k + 0.3, x0 + I.bay * (k + 2) - 0.3
@@ -187,7 +187,7 @@ def condition(ship, hull, hold_t, deck_t, ballast=(), share=1.0, boxes_off=0):
     rows = rows + [("containers in the hold", pH * I.t_per_TEU, zH, xH),
                    ("containers on deck", pD * I.t_per_TEU, zD, xD),
                    ("LNG", ship["lng"] * share, ship["tank_z"], xs["tank"]),     # in the tank on deck
-                   ("gas oil (double bottom)", ship["gas_oil"] * share, I.h_db(B) / 2, xs["gas_oil"]),   # G8: h_db
+                   ("gas oil (double bottom)", ship["gas_oil"] * share, I.h_DB / 2, xs["gas_oil"]),
                    ("stores", ship["stores"] * share, I.KG_STORES * D, xs["stores"])]
     rows += [("ballast " + t["name"], t["mass"], t["z"], t["x"]) for t in ballast]   # full tanks: no free surface
     Delta = sum(w for _, w, _, _ in rows)
@@ -248,9 +248,8 @@ def make_tanks(ship, hull):
     D = hull["D"]
     x0 = L_AP(hull["L"]) + L_ER(hull["L"])
     n_hold = ship["n_B"] // 2
-    h_DB = I.h_db(hull["B"])                                # G8: the double bottom of this beam, was I.h_DB
-    z_mid = (h_DB + D) / 2
-    levels = {"DB": (0.0, h_DB), "LOW": (h_DB, z_mid), "HIGH": (z_mid, D)}
+    z_mid = (I.h_DB + D) / 2
+    levels = {"DB": (0.0, I.h_DB), "LOW": (I.h_DB, z_mid), "HIGH": (z_mid, D)}
     x_mid = x0 + I.bay * ship["n_B"] / 2
     holds = sorted(range(n_hold), key=lambda k: abs(x0 + I.bay * (2 * k + 1) - x_mid))   # middle hold first
     tanks = []

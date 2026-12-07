@@ -41,8 +41,7 @@ def run(verbose=True):
 
     # 3. whole rows and tiers
     n_R = floor((B0 - 2 * I.w_DH) / 2.54) + I.add_row
-    B = 2 * I.w_DH + 2 * I.g_BC + n_R * I.b_c + I.g_BF * (n_R - 1)      # G8: B first, for the double bottom
-    n_T = floor((D0 + I.h_CO - I.h_db(B) - I.c_HC) / (I.h_c + I.gap)) + I.add_tier   # G8: h_db(B), was h_DB
+    n_T = floor((D0 + I.h_CO - I.h_DB - I.c_HC) / (I.h_c + I.gap)) + I.add_tier
 
     # 4. bays: the smallest even number that holds N_H
     n_B = ceil(N_H / (n_R * n_T * k_U) - 1e-9)
@@ -52,7 +51,7 @@ def run(verbose=True):
     # 5. the dimensions
     L = length(n_B)
     B = 2 * I.w_DH + 2 * I.g_BC + n_R * I.b_c + I.g_BF * (n_R - 1)
-    D = n_T * (I.h_c + I.gap) + I.h_db(B) + I.c_HC - I.h_CO                   # G8: h_db(B), was h_DB
+    D = n_T * (I.h_c + I.gap) + I.h_DB + I.c_HC - I.h_CO
 
     # 6. ratio check: the manual's table, Panama row chosen by N_H
     if N_H < 1000:

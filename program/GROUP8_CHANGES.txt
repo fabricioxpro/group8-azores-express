@@ -48,13 +48,8 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              3 x 900 = 2,700 kW carry the 2,494 kW with one out         constant rpm
                 Moved: manoeuvring gensets 1,842 -> 2,494 kW (4 running), one out: NOT ENOUGH -> enough; price
                 43.77 -> 44.60 M EUR (electrical group +0.6 M); RFR 507 -> 508 EUR/TEU; CII 2029 14.87 (C)
- 7  2026-12-07  STU-D3.4,   inputs.py,       Double bottom by SOLAS II-1/9.2: h_db(B) = B/20 within      Rule compliance: the
-                D7          stage1.py,       0.76-2.0 m (H_DB_RULE = True) in place of the fixed        course's 0.8 m is below
-                            stage2.py,       h_DB 0.8 m, in Stage 1 (tiers, D), Stage 2 (hold count),   B/20 for B > 16 m
-                            stage4.py,       Stage 4 (tiers, gas oil, ballast tanks) and the engine     (B 27.08 m: 1.35 m)
-                            economics.py     room height of the cost model. Stage 1 computes B before
-                                             the tiers
-                Moved: main.py least-power ship s_H 0.322 -> 0.344, MCR 9,401 -> 9,389 kW, 44 TEU lost to the tank
-                (was 55), price 44.60 -> 44.47 M EUR, RFR 508 unchanged, EEDI +5.0 %. Baseline A's own hull
-                (baseline.variant, D fixed by its tiers) with h_DB 1.35 m is REJECTED in Stage 4: D6 must choose
-                another hull. Checked: H_DB_RULE = False gives main_05 exactly. Question for the clinic (11 Dec)
+ 7  2026-12-07  STU-D3.4,   (reverted)       Double bottom by SOLAS II-1/9.2, h = B/20 within 0.76-2.0 m (commit 757715d),
+                D7                           reverted the same day at the group's request (commit after it): h_DB is
+                                             again the course's 0.8 m, below the SOLAS minimum (1.35 m at B 27.08 m).
+                                             To flag in D7; asked at the clinic (Questions for the professor, Q1).
+                                             With the rule, Baseline A's own hull was rejected in Stage 4

@@ -111,7 +111,7 @@ def building_cost(ship, ton):
     SPEED, GT = I.V, ton["GT"]
     HOLD_VOLUME = ton["Vc"]                                # the cargo spaces of the tonnage
     ER_LENGTH = L_ER(L)                                    # the engine room of Stage 1
-    ER_HEIGHT = D - I.h_db(B)                              # from the tank top to the deck  G8: h_db(B)
+    ER_HEIGHT = D - I.h_DB                                 # from the tank top to the deck
     MCR_KW = ship["P"] / I.ENGINE_LOAD                     # the service power of Stage 3 at ENGINE_LOAD
     P_BHP = MCR_KW * 1.341
     RPM = I.rpm                                            # the engine speed of Stage 3

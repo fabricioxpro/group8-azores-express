@@ -1,0 +1,279 @@
+======================================================================================================================
+VERSION add_row 0, add_tier 0: 10 shares in the hold
+  s_H 0.300: 24 bays, 7 rows x 4 tiers + 5 on deck, B 22.05, D 11.33, T 7.04 m, 8494 kW; GM without ballast -3.05 m -> REJECTED (tanks)
+  s_H 0.322: 22 bays, 8 rows x 4 tiers + 5 on deck, B 24.56, D 11.33, T 7.15 m, 8593 kW; GM without ballast -1.18 m -> REJECTED (tanks)
+  s_H 0.344: 24 bays, 8 rows x 4 tiers + 4 on deck, B 24.56, D 11.33, T 6.80 m, 8689 kW; GM without ballast -0.41 m -> REJECTED (freeboard)
+  s_H 0.367: 26 bays, 8 rows x 4 tiers + 4 on deck, B 24.56, D 11.33, T 6.51 m, 8739 kW; GM without ballast 0.29 m -> BALLASTED, ballast 228 t, T 6.57 m, 8789 kW
+  s_H 0.389: 28 bays, 8 rows x 4 tiers + 4 on deck, B 24.56, D 11.33, T 6.27 m, 8844 kW; GM without ballast 0.93 m -> STABLE
+  s_H 0.411: 28 bays, 8 rows x 4 tiers + 3 on deck, B 24.56, D 11.33, T 6.27 m, 8844 kW; GM without ballast 1.04 m -> STABLE
+  s_H 0.433: 26 bays, 9 rows x 4 tiers + 3 on deck, B 27.08, D 11.33, T 6.35 m, 8919 kW; GM without ballast 3.25 m -> STABLE
+  s_H 0.456: 28 bays, 9 rows x 4 tiers + 3 on deck, B 27.08, D 11.33, T 6.13 m, 8972 kW; GM without ballast 3.83 m -> STABLE
+  s_H 0.478: 22 bays, 9 rows x 5 tiers + 3 on deck, B 27.08, D 14.23, T 6.93 m, 8788 kW; GM without ballast 0.71 m -> STABLE
+  s_H 0.500: 22 bays, 9 rows x 5 tiers + 3 on deck, B 27.08, D 14.23, T 6.93 m, 8788 kW; GM without ballast 0.84 m -> STABLE
+======================================================================================================================
+VERSION add_row 0, add_tier 1: 10 shares in the hold
+  s_H 0.300: 18 bays, 7 rows x 5 tiers + 5 on deck, B 22.05, D 14.23, T 8.44 m, 8209 kW; GM without ballast -5.88 m -> REJECTED (tanks)
+  s_H 0.322: 18 bays, 8 rows x 5 tiers + 5 on deck, B 24.56, D 14.23, T 8.09 m, 8420 kW; GM without ballast -4.41 m -> REJECTED (tanks)
+  s_H 0.344: 18 bays, 8 rows x 5 tiers + 5 on deck, B 24.56, D 14.23, T 8.09 m, 8420 kW; GM without ballast -4.36 m -> REJECTED (tanks)
+  s_H 0.367: 20 bays, 8 rows x 5 tiers + 5 on deck, B 24.56, D 14.23, T 7.57 m, 8462 kW; GM without ballast -3.32 m -> REJECTED (tanks)
+  s_H 0.389: 20 bays, 8 rows x 5 tiers + 4 on deck, B 24.56, D 14.23, T 7.57 m, 8462 kW; GM without ballast -2.89 m -> REJECTED (tanks)
+  s_H 0.411: 22 bays, 8 rows x 5 tiers + 4 on deck, B 24.56, D 14.23, T 7.15 m, 8597 kW; GM without ballast -2.26 m -> REJECTED (tanks)
+  s_H 0.433: 20 bays, 9 rows x 5 tiers + 4 on deck, B 27.08, D 14.23, T 7.32 m, 8671 kW; GM without ballast -0.32 m -> BALLASTED, ballast 2095 t, T 7.95 m, 9192 kW
+  s_H 0.456: 22 bays, 9 rows x 5 tiers + 4 on deck, B 27.08, D 14.23, T 6.93 m, 8788 kW; GM without ballast 0.59 m -> STABLE
+  s_H 0.478: 20 bays, 9 rows x 6 tiers + 4 on deck, B 27.08, D 17.14, T 7.38 m, 8721 kW; GM without ballast -1.63 m -> REJECTED (tanks)
+  s_H 0.500: 20 bays, 9 rows x 6 tiers + 3 on deck, B 27.08, D 17.14, T 7.38 m, 8721 kW; GM without ballast -1.47 m -> REJECTED (tanks)
+======================================================================================================================
+VERSION add_row 1, add_tier 0: 10 shares in the hold
+  s_H 0.300: 22 bays, 8 rows x 4 tiers + 5 on deck, B 24.56, D 11.33, T 7.15 m, 8593 kW; GM without ballast -1.39 m -> REJECTED (tanks)
+  s_H 0.322: 20 bays, 9 rows x 4 tiers + 5 on deck, B 27.08, D 11.33, T 7.34 m, 8683 kW; GM without ballast 0.65 m -> STABLE
+  s_H 0.344: 22 bays, 9 rows x 4 tiers + 4 on deck, B 27.08, D 11.33, T 6.94 m, 8803 kW; GM without ballast 1.50 m -> STABLE
+  s_H 0.367: 22 bays, 9 rows x 4 tiers + 4 on deck, B 27.08, D 11.33, T 6.94 m, 8803 kW; GM without ballast 1.68 m -> STABLE
+  s_H 0.389: 24 bays, 9 rows x 4 tiers + 4 on deck, B 27.08, D 11.33, T 6.62 m, 8892 kW; GM without ballast 2.49 m -> STABLE
+  s_H 0.411: 24 bays, 9 rows x 4 tiers + 3 on deck, B 27.08, D 11.33, T 6.62 m, 8892 kW; GM without ballast 2.62 m -> STABLE
+  s_H 0.433: 24 bays, 10 rows x 4 tiers + 3 on deck, B 29.60, D 11.33, T 6.49 m, 9096 kW; GM without ballast 5.35 m -> STABLE
+  s_H 0.456: 24 bays, 10 rows x 4 tiers + 3 on deck, B 29.60, D 11.33, T 6.49 m, 9096 kW; GM without ballast 5.48 m -> STABLE
+  s_H 0.478: 20 bays, 10 rows x 5 tiers + 3 on deck, B 29.60, D 14.23, T 7.12 m, 8902 kW; GM without ballast 2.59 m -> STABLE
+  s_H 0.500: 22 bays, 10 rows x 5 tiers + 3 on deck, B 29.60, D 14.23, T 6.75 m, 8983 kW; GM without ballast 3.46 m -> STABLE
+======================================================================================================================
+VERSION add_row 1, add_tier 1: 10 shares in the hold
+  s_H 0.300: 18 bays, 8 rows x 5 tiers + 5 on deck, B 24.56, D 14.23, T 8.09 m, 8420 kW; GM without ballast -4.41 m -> REJECTED (tanks)
+  s_H 0.322: 18 bays, 9 rows x 5 tiers + 5 on deck, B 27.08, D 14.23, T 7.81 m, 8670 kW; GM without ballast -2.08 m -> REJECTED (tanks)
+  s_H 0.344: 20 bays, 9 rows x 5 tiers + 5 on deck, B 27.08, D 14.23, T 7.32 m, 8672 kW; GM without ballast -1.03 m -> REJECTED (tanks)
+  s_H 0.367: 20 bays, 9 rows x 5 tiers + 5 on deck, B 27.08, D 14.23, T 7.32 m, 8671 kW; GM without ballast -0.85 m -> BALLASTED, ballast 4691 t, T 8.73 m, 9844 kW
+  s_H 0.389: 18 bays, 9 rows x 5 tiers + 5 on deck, B 27.08, D 14.23, T 7.81 m, 8670 kW; GM without ballast -1.41 m -> REJECTED (tanks)
+  s_H 0.411: 20 bays, 9 rows x 5 tiers + 4 on deck, B 27.08, D 14.23, T 7.32 m, 8671 kW; GM without ballast -0.50 m -> BALLASTED, ballast 3206 t, T 8.28 m, 9467 kW
+  s_H 0.433: 20 bays, 10 rows x 5 tiers + 4 on deck, B 29.60, D 14.23, T 7.12 m, 8903 kW; GM without ballast 2.30 m -> STABLE
+  s_H 0.456: 20 bays, 10 rows x 5 tiers + 3 on deck, B 29.60, D 14.23, T 7.12 m, 8903 kW; GM without ballast 2.46 m -> STABLE
+  s_H 0.478: 18 bays, 10 rows x 6 tiers + 4 on deck, B 29.60, D 17.14, T 7.62 m, 8988 kW; GM without ballast 0.04 m -> BALLASTED, ballast 810 t, T 7.87 m, 9183 kW
+  s_H 0.500: 18 bays, 10 rows x 6 tiers + 4 on deck, B 29.60, D 17.14, T 7.62 m, 8988 kW; GM without ballast 0.22 m -> BALLASTED, ballast 238 t, T 7.70 m, 9046 kW
+======================================================================================================================
+STAGES 1-3: THE CANDIDATES COMPARED (design objective of Baseline A: minimum propulsion power)
+  r t  s_H   bays rows tiers deck  hold  deck      L      B      D      T    C_B   displ.   light    DWT   power  rnd warn
+  0 0  0.300   24    7     4    5   450  1040  193.9  22.05  11.33   7.04  0.689    21361    8009  13352    8494    3    3
+  0 0  0.322   22    8     4    5   444  1055  180.8  24.56  11.33   7.15  0.649    21232    7879  13353    8593    3    2
+  0 0  0.344   24    8     4    4   504   920  193.9  24.56  11.33   6.80  0.663    22118    8761  13357    8689    3    5
+  0 0  0.367   26    8     4    4   564   996  207.0  24.56  11.33   6.51  0.676    23062    9701  13361    8739    3    5
+  0 0  0.389   28    8     4    4   624  1072  220.1  24.56  11.33   6.27  0.690    24072   10707  13365    8844    3    5
+  0 0  0.411   28    8     4    3   624   804  220.1  24.56  11.33   6.27  0.690    24072   10707  13365    8844    3    5
+  0 0  0.433   26    9     4    3   624   855  207.0  27.08  11.33   6.35  0.654    23979   10613  13366    8919    3    6
+  0 0  0.456   28    9     4    3   688   918  220.1  27.08  11.33   6.13  0.667    25089   11720  13368    8972    3    6
+  0 0  0.478   22    9     5    3   662   723  180.8  27.08  14.23   6.93  0.627    21903    8543  13359    8788    3    2
+  0 0  0.500   22    9     5    3   662   723  180.8  27.08  14.23   6.93  0.627    21903    8543  13359    8788    3    2
+  0 1  0.300   18    7     5    5   400   780  154.6  22.05  14.23   8.44  0.647    19171    5829  13342    8209    3    3
+  0 1  0.322   18    8     5    5   452   860  154.6  24.56  14.23   8.09  0.621    19660    6311  13349    8420    3    2
+  0 1  0.344   18    8     5    5   452   860  154.6  24.56  14.23   8.09  0.621    19660    6311  13349    8420    3    2
+  0 1  0.367   20    8     5    5   524   960  167.7  24.56  14.23   7.57  0.635    20423    7074  13349    8462    3    1
+  0 1  0.389   20    8     5    4   524   768  167.7  24.56  14.23   7.57  0.635    20423    7074  13349    8462    3    1
+  0 1  0.411   22    8     5    4   592   844  180.8  24.56  14.23   7.15  0.649    21250    7897  13353    8597    3    1
+  0 1  0.433   20    9     5    4   582   880  167.7  27.08  14.23   7.32  0.613    21002    7645  13356    8671    3    2
+  0 1  0.456   22    9     5    4   662   964  180.8  27.08  14.23   6.93  0.627    21903    8543  13359    8788    3    2
+  0 1  0.478   20    9     6    4   738   880  167.7  27.08  17.14   7.38  0.614    21202    7843  13358    8721    3    5
+  0 1  0.500   20    9     6    3   738   660  167.7  27.08  17.14   7.38  0.614    21201    7842  13358    8721    3    5
+  1 0  0.300   22    8     4    5   444  1055  180.8  24.56  11.33   7.15  0.649    21232    7879  13353    8593    3    1
+  1 0  0.322   20    9     4    5   430  1100  167.7  27.08  11.33   7.34  0.613    21050    7694  13357    8683    3    4
+  1 0  0.344   22    9     4    4   492   964  180.8  27.08  11.33   6.94  0.627    21963    8603  13359    8803    3    5
+  1 0  0.367   22    9     4    4   492   964  180.8  27.08  11.33   6.94  0.627    21962    8603  13359    8803    3    5
+  1 0  0.389   24    9     4    4   556  1052  193.9  27.08  11.33   6.62  0.641    22939    9576  13363    8892    3    4
+  1 0  0.411   24    9     4    3   556   789  193.9  27.08  11.33   6.62  0.641    22939    9576  13363    8892    3    5
+  1 0  0.433   24   10     4    3   612   858  193.9  29.60  11.33   6.49  0.621    23837   10468  13369    9096    3    5
+  1 0  0.456   24   10     4    3   612   858  193.9  29.60  11.33   6.49  0.621    23837   10468  13369    9096    3    5
+  1 0  0.478   20   10     5    3   640   720  167.7  29.60  14.23   7.12  0.594    21608    8244  13364    8902    3    2
+  1 0  0.500   22   10     5    3   724   786  180.8  29.60  14.23   6.75  0.607    22587    9220  13366    8983    3    2
+  1 1  0.300   18    8     5    5   452   860  154.6  24.56  14.23   8.09  0.621    19661    6311  13349    8420    3    3
+  1 1  0.322   18    9     5    5   512  1000  154.6  27.08  14.23   7.81  0.599    20172    6813  13356    8670    3    3
+  1 1  0.344   20    9     5    5   582  1100  167.7  27.08  14.23   7.32  0.613    21006    7647  13356    8672    3    4
+  1 1  0.367   20    9     5    5   582  1100  167.7  27.08  14.23   7.32  0.613    21003    7646  13356    8671    3    3
+  1 1  0.389   18    9     5    5   512  1000  154.6  27.08  14.23   7.81  0.599    20169    6812  13356    8670    3    2
+  1 1  0.411   20    9     5    4   582   880  167.7  27.08  14.23   7.32  0.613    21002    7645  13356    8671    3    2
+  1 1  0.433   20   10     5    4   640   960  167.7  29.60  14.23   7.12  0.594    21610    8244  13364    8903    3    4
+  1 1  0.456   20   10     5    3   640   720  167.7  29.60  14.23   7.12  0.594    21610    8244  13364    8903    3    2
+  1 1  0.478   18   10     6    4   712   868  154.6  29.60  17.14   7.62  0.581    20868    7501  13366    8988    3    6
+  1 1  0.500   18   10     6    4   712   868  154.6  29.60  17.14   7.62  0.581    20868    7501  13366    8988    3    6
+LEAST POWER (Stages 1-3): version 01, s_H = 0.300, 8209 kW: is it stable? See Stage 4.
+======================================================================================================================
+STAGE 4: STABILITY AND FREEBOARD (GM_MIN 0.30 m, ballast mode add_to_dwt)
+  r t  s_H   rows tiers    B      D  GM0[m]  ballast      T  T_max   power  GM[m]  GMb[m]  Tb[m]  status
+  0 0  0.300    7  4+5   22.05  11.33   -3.05        0   7.04      -    8494  -3.05    3.36   5.79  REJECTED (tanks)
+           -> ways out: 335 TEU ashore; or Stage 1 with 2 row(s) more
+  0 0  0.322    8  4+5   24.56  11.33   -1.18        0   7.15      -    8593  -1.18    5.06   5.71  REJECTED (tanks)
+           -> ways out: 135 TEU ashore; or Stage 1 with 1 row(s) more
+  0 0  0.344    8  4+4   24.56  11.33   -0.41        0   6.80      -    8689  -0.41    5.25   5.68  REJECTED (freeboard)
+           -> with 2574 t of ballast: T 7.49 m against T_max 7.39 m, bow 6453 / 6215 mm
+           -> ways out: 68 TEU ashore; or Stage 1 with 1 row(s) more
+  0 0  0.367    8  4+4   24.56  11.33    0.29      228   6.57   7.06    8789   0.36    5.36   5.66  BALLASTED
+  0 0  0.389    8  4+4   24.56  11.33    0.93        0   6.27   6.75    8844   0.93    5.50   5.65  STABLE
+  0 0  0.411    8  4+3   24.56  11.33    1.04        0   6.27   6.75    8844   1.04    5.50   5.65  STABLE
+  0 0  0.433    9  4+3   27.08  11.33    3.25        0   6.35   7.09    8919   3.25    7.59   5.58  STABLE
+  0 0  0.456    9  4+3   27.08  11.33    3.83        0   6.13   6.79    8972   3.83    7.73   5.58  STABLE
+  0 0  0.478    9  5+3   27.08  14.23    0.71        0   6.93  10.04    8788   0.71    5.66   6.08  STABLE
+  0 0  0.500    9  5+3   27.08  14.23    0.84        0   6.93  10.04    8788   0.84    5.66   6.08  STABLE
+  0 1  0.300    7  5+5   22.05  14.23   -5.88        0   8.44      -    8209  -5.88    1.47   6.51  REJECTED (tanks)
+           -> ways out: 660 TEU ashore; or Stage 1 with 3 row(s) more
+  0 1  0.322    8  5+5   24.56  14.23   -4.41        0   8.09      -    8420  -4.41    3.10   6.33  REJECTED (tanks)
+           -> ways out: 408 TEU ashore; or Stage 1 with 2 row(s) more
+  0 1  0.344    8  5+5   24.56  14.23   -4.36        0   8.09      -    8420  -4.36    3.10   6.33  REJECTED (tanks)
+           -> ways out: 371 TEU ashore; or Stage 1 with 2 row(s) more
+  0 1  0.367    8  5+5   24.56  14.23   -3.32        0   7.57      -    8462  -3.32    3.37   6.27  REJECTED (tanks)
+           -> ways out: 315 TEU ashore; or Stage 1 with 2 row(s) more
+  0 1  0.389    8  5+4   24.56  14.23   -2.89        0   7.57      -    8462  -2.89    3.37   6.27  REJECTED (tanks)
+           -> ways out: 315 TEU ashore; or Stage 1 with 2 row(s) more
+  0 1  0.411    8  5+4   24.56  14.23   -2.26        0   7.15      -    8597  -2.26    3.60   6.22  REJECTED (tanks)
+           -> ways out: 259 TEU ashore; or Stage 1 with 2 row(s) more
+  0 1  0.433    9  5+4   27.08  14.23   -0.32     2095   7.95  10.20    9192   0.32    4.91   6.16  BALLASTED
+  0 1  0.456    9  5+4   27.08  14.23    0.59        0   6.93  10.04    8788   0.59    5.66   6.08  STABLE
+  0 1  0.478    9  6+4   27.08  17.14   -1.63        0   7.38      -    8721  -1.63    3.82   6.64  REJECTED (tanks)
+           -> ways out: 179 TEU ashore; or Stage 1 with 1 row(s) more
+  0 1  0.500    9  6+3   27.08  17.14   -1.47        0   7.38      -    8721  -1.47    3.82   6.64  REJECTED (tanks)
+           -> ways out: 179 TEU ashore; or Stage 1 with 1 row(s) more
+  1 0  0.300    8  4+5   24.56  11.33   -1.39        0   7.15      -    8593  -1.39    5.06   5.71  REJECTED (tanks)
+           -> ways out: 149 TEU ashore; or Stage 1 with 1 row(s) more
+  1 0  0.322    9  4+5   27.08  11.33    0.65        0   7.34   8.03    8683   0.65    6.83   5.67  STABLE
+  1 0  0.344    9  4+4   27.08  11.33    1.50        0   6.94   7.73    8803   1.50    7.15   5.63  STABLE
+  1 0  0.367    9  4+4   27.08  11.33    1.68        0   6.94   7.73    8803   1.68    7.15   5.63  STABLE
+  1 0  0.389    9  4+4   27.08  11.33    2.49        0   6.62   7.40    8892   2.49    7.40   5.60  STABLE
+  1 0  0.411    9  4+3   27.08  11.33    2.62        0   6.62   7.40    8892   2.62    7.40   5.60  STABLE
+  1 0  0.433   10  4+3   29.60  11.33    5.35        0   6.49   7.43    9096   5.35    9.79   5.56  STABLE
+  1 0  0.456   10  4+3   29.60  11.33    5.48        0   6.49   7.43    9096   5.48    9.79   5.56  STABLE
+  1 0  0.478   10  5+3   29.60  14.23    2.59        0   7.12  10.19    8902   2.59    7.61   6.02  STABLE
+  1 0  0.500   10  5+3   29.60  14.23    3.46        0   6.75  10.05    8983   3.46    8.00   5.97  STABLE
+  1 1  0.300    8  5+5   24.56  14.23   -4.41        0   8.09      -    8420  -4.41    3.10   6.33  REJECTED (tanks)
+           -> ways out: 408 TEU ashore; or Stage 1 with 2 row(s) more
+  1 1  0.322    9  5+5   27.08  14.23   -2.08        0   7.81      -    8670  -2.08    4.97   6.20  REJECTED (tanks)
+           -> ways out: 190 TEU ashore; or Stage 1 with 2 row(s) more
+  1 1  0.344    9  5+5   27.08  14.23   -1.03        0   7.32      -    8672  -1.03    5.35   6.13  REJECTED (tanks)
+           -> ways out: 110 TEU ashore; or Stage 1 with 1 row(s) more
+  1 1  0.367    9  5+5   27.08  14.23   -0.85     4691   8.73  10.22    9844   0.31    4.53   6.21  BALLASTED
+  1 1  0.389    9  5+5   27.08  14.23   -1.41        0   7.81      -    8670  -1.41    4.97   6.20  REJECTED (tanks)
+           -> ways out: 153 TEU ashore; or Stage 1 with 1 row(s) more
+  1 1  0.411    9  5+4   27.08  14.23   -0.50     3206   8.28  10.21    9467   0.32    4.73   6.18  BALLASTED
+  1 1  0.433   10  5+4   29.60  14.23    2.30        0   7.12  10.19    8903   2.30    7.61   6.02  STABLE
+  1 1  0.456   10  5+3   29.60  14.23    2.46        0   7.12  10.19    8903   2.46    7.61   6.02  STABLE
+  1 1  0.478   10  6+4   29.60  17.14    0.04      810   7.87  12.42    9183   0.34    5.32   6.59  BALLASTED
+  1 1  0.500   10  6+4   29.60  17.14    0.22      238   7.70  12.41    9046   0.31    5.50   6.58  BALLASTED
+======================================================================================================================
+CANDIDATES 40: dropped in Stages 1-3 0; rejected in Stage 4 16; accepted 24 (24 different ships; '= ...' marks a candidate that repeats a ship)
+LEAST POWER, ACCEPTED: version 10, s_H = 0.322, 8683 kW, STABLE, ballast 0 t, T 7.34 m
+LEAST POWER, NO BALLAST: version 10, s_H = 0.322, 8683 kW
+======================================================================================================================
+ECONOMICS OF THE ACCEPTED SHIPS (EUR; 8% over 25 years; the same service for all: 1720 TEU loaded per round voyage, at most 1000 on board)
+  r t  s_H    TEU      GT      NT  price[M]  capital[M/yr]  costs[M/yr]  carbon[M/yr]  LNG[t/yr]  RFR  RFR_ship  status
+  (TEU: the ship's capacity; carbon: ETS + FuelEU + shore power, level over the life; RFR, RFR_ship: EUR per TEU carried, all the costs / the ship's own costs)
+  0 0  0.367  1560   15898    5697     51.21           4.76        37.43          3.22       6052  521       249  BALLASTED
+  0 0  0.389  1696   17228    5658     54.48           5.07        37.52          3.25       6109  525       253  STABLE
+  0 0  0.411  1428   17228    5658     54.45           5.06        37.52          3.25       6109  525       253  STABLE
+  0 0  0.433  1479   17313    5855     54.42           5.06        37.53          3.25       6119  526       253  STABLE
+  0 0  0.456  1606   18745    5935     58.05           5.40        37.61          3.28       6172  531       259  STABLE
+  0 0  0.478  1385   18944    5683     47.93           4.46        37.33          3.19       5989  516       244  STABLE
+  0 0  0.500  1385   18944    5683     47.93           4.46        37.33          3.19       5989  516       244  STABLE
+  0 1  0.433  1458   16756    5527     45.20           4.21        37.62          3.28       6176  517       245  BALLASTED
+  0 1  0.456  1626   18944    5683     47.96           4.46        37.33          3.19       5989  516       244  STABLE
+  1 0  0.322  1530   13105    5775     44.87           4.18        37.26          3.16       5944  511       239  STABLE
+  1 0  0.344  1456   14489    5773     47.85           4.45        37.34          3.19       5996  516       244  STABLE
+  1 0  0.367  1456   14489    5773     47.85           4.45        37.34          3.19       5996  516       244  STABLE
+  1 0  0.389  1608   15893    5801     51.06           4.75        37.45          3.22       6065  521       249  STABLE
+  1 0  0.411  1345   15893    5801     51.02           4.75        37.45          3.22       6065  521       249  STABLE
+  1 0  0.433  1470   17152    6066     54.28           5.05        37.63          3.28       6186  527       255  STABLE
+  1 0  0.456  1470   17152    6066     54.28           5.05        37.63          3.28       6186  527       255  STABLE
+  1 0  0.478  1360   18584    5575     47.23           4.40        37.48          3.23       6090  517       245  STABLE
+  1 0  0.500  1510   20601    6180     50.48           4.70        37.53          3.25       6118  521       249  STABLE
+  1 1  0.367  1621   16429    6534     46.54           4.33        38.05          3.42       6455  525       253  BALLASTED
+  1 1  0.411  1418   16605    5940     45.34           4.22        37.80          3.34       6298  520       248  BALLASTED
+  1 1  0.433  1600   18583    5575     47.26           4.40        37.48          3.23       6090  517       245  STABLE
+  1 1  0.456  1360   18583    5575     47.23           4.40        37.48          3.23       6090  517       245  STABLE
+  1 1  0.478  1576   20791    6237     45.18           4.21        37.67          3.29       6215  518       246  BALLASTED
+  1 1  0.500  1576   20962    6289     45.15           4.20        37.57          3.26       6149  516       244  BALLASTED
+LEAST RFR, ACCEPTED: version 10, s_H = 0.322, RFR 511 (RFR_ship 239) EUR/TEU, price 44.87 M EUR (information: the objective of Baseline A is still the least power)
+======================================================================================================================
+COMPLIANCE OF THE ACCEPTED SHIPS (judged, none rejected; contract 2027, in service 2029-2053)
+  r t  s_H   T_s[m]  DWT_s[t]  EEDI  req.  margin   CII  rating 2029 2030 2035 2040   deepest port T[m]  status
+  0 0  0.367    6.57     13590 18.57 19.09  +2.7%  16.74  C    C    E    E       6.33 / 10.0 Ponta Delgada  BALLASTED
+  0 0  0.389    6.27     13365 19.03 19.33  +1.6%  17.16  C    C    E    E       6.04 / 10.0 Ponta Delgada  STABLE
+  0 0  0.411    6.27     13365 19.03 19.33  +1.6%  17.16  C    C    E    E       6.04 / 10.0 Ponta Delgada  STABLE
+  0 0  0.433    6.35     13366 19.20 19.33  +0.7%  17.18  C    C    E    E       6.13 / 10.0 Ponta Delgada  STABLE
+  0 0  0.456    6.13     13368 19.39 19.33  -0.3%  17.31  C    C    E    E       5.92 / 10.0 Ponta Delgada  STABLE
+  0 0  0.478    6.93     13358 19.01 19.34  +1.7%  16.88  C    C    E    E       6.67 / 10.0 Ponta Delgada  STABLE
+  0 0  0.500    6.93     13358 19.01 19.34  +1.7%  16.88  C    C    E    E       6.67 / 10.0 Ponta Delgada  STABLE
+  0 1  0.433    7.95     15462 17.25 17.54  +1.7%  14.97  B    B    D    E       7.67 / 10.0 Ponta Delgada  BALLASTED
+  0 1  0.456    6.93     13358 19.01 19.34  +1.7%  16.88  C    C    E    E       6.67 / 10.0 Ponta Delgada  STABLE
+  1 0  0.322    7.34     13354 18.87 19.34  +2.5%  16.77  C    C    D    E       7.06 / 10.0 Ponta Delgada  STABLE
+  1 0  0.344    6.94     13359 19.04 19.34  +1.5%  16.89  C    C    E    E       6.69 / 10.0 Ponta Delgada  STABLE
+  1 0  0.367    6.94     13359 19.05 19.34  +1.5%  16.89  C    C    E    E       6.69 / 10.0 Ponta Delgada  STABLE
+  1 0  0.389    6.62     13363 19.17 19.33  +0.8%  17.06  C    C    E    E       6.38 / 10.0 Ponta Delgada  STABLE
+  1 0  0.411    6.62     13363 19.17 19.33  +0.8%  17.06  C    C    E    E       6.38 / 10.0 Ponta Delgada  STABLE
+  1 0  0.433    6.49     13368 19.72 19.33  -2.0%  17.34  C    C    E    E       6.27 / 10.0 Ponta Delgada  STABLE
+  1 0  0.456    6.49     13368 19.72 19.33  -2.0%  17.34  C    C    E    E       6.27 / 10.0 Ponta Delgada  STABLE
+  1 0  0.478    7.12     13365 19.35 19.33  -0.1%  17.11  C    C    E    E       6.86 / 10.0 Ponta Delgada  STABLE
+  1 0  0.500    6.75     13361 19.49 19.34  -0.8%  17.18  C    C    E    E       6.51 / 10.0 Ponta Delgada  STABLE
+  1 1  0.367    8.73     18071 15.77 17.00  +7.2%  13.34  B    B    D    E       8.45 / 10.0 Ponta Delgada  BALLASTED
+  1 1  0.411    8.28     16580 16.55 17.30  +4.3%  14.20  B    B    D    E       8.00 / 10.0 Ponta Delgada  BALLASTED
+  1 1  0.433    7.12     13365 19.35 19.33  -0.1%  17.11  C    C    E    E       6.86 / 10.0 Ponta Delgada  STABLE
+  1 1  0.456    7.12     13365 19.35 19.33  -0.1%  17.11  C    C    E    E       6.86 / 10.0 Ponta Delgada  STABLE
+  1 1  0.478    7.87     14181 18.85 18.48  -2.0%  16.41  C    C    E    E       7.59 / 10.0 Ponta Delgada  BALLASTED
+  1 1  0.500    7.70     13607 19.35 19.08  -1.4%  16.94  C    C    E    E       7.41 / 10.0 Ponta Delgada  BALLASTED
+EEDI above the required line: 9 of 24; a port draught too deep: 0 of 24
+======================================================================================================================
+THE LEAST-POWER ACCEPTED SHIP: version 10, s_H = 0.322
+POWER        Holtrop-Mennen at 18.00 kn (Fn 0.227): RT 566 kN (friction x (1+k1) 384, wave 73, appendages 10, correlation 91), PE 5,237 kW
+             w 0.265, t 0.169, eta_H 1.130, eta_R 1.007, eta_0 0.59 -> eta_D 0.670; propeller D 5.87 m, 4 blades, AE/A0 0.55 (Keller); P_D 7,815, P_B 7,894 kW calm
+             service 8,683 kW (+10% sea margin; Admiralty 11,033), MCR 9,648 kW; trial speed 18.51 kn, top speed 19.05 kn (calm water, at T 7.34 m)
+             in the weekly service at V_OP 15.44 kn: 5,117 kW with the sea margin, 53% of the MCR (the fuel, the costs, the carbon and the CII)
+LNG TANK     152 t of LNG (1.3 round voyages): tank 376 m3, 16.2 m x 5.43 m athwartships over the engine room, 188 t empty, centre 15.04 m; 1 deck bay(s) taken: 55 TEU lost
+STORES       37.6 t: crew 2.8, provisions 1.9, fresh water 25.8, lubricants 7.1
+ELECTRIC (STU-D3.3)  load = installed kW x load factor (Klein Woud and Stapersma 2002, 3.5)
+         consumer group                             kW          sea  manoeuvring         port
+         main-engine auxiliaries (pumps, fans)     241          205          145           24
+         LNG fuel-gas system                        60           48           48           12
+         accommodation, HVAC, galley               175          105          105          105
+         navigation, communication, lighting        40           40           40           20
+         steering gear                              80           32           48            0
+         windlass and mooring winches              240            0           96           24
+         bow thruster                              820            0          656            0
+         ballast pumps                             144           14           29           72
+         bilge, fire, compressors, workshop         60           18           30           18
+         reefer containers                        1320         1320         1320         1320
+         total                                                 1782         2517         1595   (course voyage model: 450 / 1100 / 600)
+         own load at sea, no reefers, 462 kW against the EEDI's P_AE 482 kW
+         supply: at sea the shaft generator 1782 kW (shaft 1876 kW; main engine 6,994 kW = 72% MCR) + gensets 0 kW; manoeuvring, the shaft generator 0 kW to the bow thruster + gensets 2517 kW; gensets running (of 4 x 900 kW) sea/manoeuvring/port 0/4/3; with one out: enough
+         gensets' gas oil, one round voyage: sea 0.0 t (114 h), manoeuvring 2.3 t (4.5 h), berth 15.8 t (49.5 h) = 18.1 t
+SPEED THE WEEK NEEDS  1,709 nm, 2,150 boxes moved, 48.0 h in port, buffer 6 h -> V_OP = 15.44 kn, the operating speed; contract speed V = 18.00 kn: the ship keeps the week
+TONNAGE      V 44,727 m3 (hull to deck 40,465, erections 4,261), cargo spaces 26,831 m3 -> GT 13,105, NT 5,775 (summer draught 7.34 m)
+ROUND VOYAGE at 15.44 kn: 114.0 h at sea + 48.0 h in port = 162.0 h, 6.0 h spare; LNG 117 t, gas oil 19 t
+             costs, EUR: fuel 194,272 + port 17,000 + pilots/tugs 21,000 + bunkering 15,000 + cargo handling 430,000 + ship's time 57,528 = 734,800 (carbon: by year)
+ONE YEAR     50.7 round voyages, 87,229 TEU carried; LNG 5,944 t, gas oil 956 t; operating 2.92 + voyage 34.35 = 37.26 M EUR
+BUILDING COST, EUR (nine groups; steel 5,015 t of Stage 3; MCR 9,648 kW, 5 cylinders at 100 rpm)
+  1 Steel structure            equipment   6.53  labour   6.02  total  12.55 M
+  2 Deck and cargo handling    equipment   2.44  labour   0.55  total   2.99 M
+  3 Propulsion                 equipment   5.67  labour   0.28  total   5.95 M
+  4 Auxiliary machinery        equipment   3.46  labour   0.36  total   3.82 M
+  5 Electrical power           equipment   2.50  labour   1.06  total   3.56 M
+  6 Living spaces              equipment   0.51  labour   0.29  total   0.80 M
+  7 Sanitary system            equipment   0.11  labour   0.02  total   0.13 M
+  8 Navigation                 equipment   0.36  labour   0.04  total   0.39 M
+  9 Safety equipment           equipment   0.20  labour   0.01  total   0.21 M
+  direct 30.41 M (labour 28%); external items 2.71 M (LNG fuel system 1.32, Dual-fuel engine extra 0.58, Cell guides 0.21, Shore connection 0.60; LNG tank 376 m3); cost 33.12 M; PRICE 44.87 M EUR
+CARBON       ETS: 22,179 t CO2e a year (with the methane slip, 1.7 %), nothing to pay to 2030, then 2.01 M EUR a year at 90.5 EUR/t
+             FuelEU: 156 TJ a year in scope at 83.78 gCO2e/MJ (well to wake)
+             shore power at berth from 2030 (Lisbon; FuelEU Art. 6): -0.12 M EUR a year (electricity at 0.15 EUR/kWh less the gas oil saved); ETS then 20,994 t CO2e a year
+             2029: limit  89.34 gCO2e/MJ, penalty  0.00 M, ETS  0.00 M, shore power +0.00 M ->  0.00 M EUR a year
+             2030: limit  85.69 gCO2e/MJ, penalty  0.00 M, ETS  0.00 M, shore power -0.12 M -> -0.12 M EUR a year
+             2031: limit  85.69 gCO2e/MJ, penalty  0.00 M, ETS  1.90 M, shore power -0.12 M ->  1.78 M EUR a year
+             2035: limit  77.94 gCO2e/MJ, penalty  0.72 M, ETS  1.90 M, shore power -0.12 M ->  2.50 M EUR a year
+             2040: limit  62.90 gCO2e/MJ, penalty  2.50 M, ETS  1.90 M, shore power -0.12 M ->  4.28 M EUR a year
+             2045: limit  34.64 gCO2e/MJ, penalty  5.86 M, ETS  1.90 M, shore power -0.12 M ->  7.64 M EUR a year
+             2050: limit  18.23 gCO2e/MJ, penalty  7.81 M, ETS  1.90 M, shore power -0.12 M ->  9.59 M EUR a year
+FINANCE      8% over 25 years, scrap 1.89 M: capital 4.18 M a year, carbon 3.16 M a year (level, same present value) -> RFR 511 EUR per TEU carried (capital recovery form: 511)
+             RFR_ship 239 EUR per TEU: the ship's own costs only (capital, operating 2.92 M, fuel 9.85 M a year, carbon), no port, pilots, cargo handling
+             loan 31.41 M (70%), equity 13.46 M, debt service in year 1 4.35 M
+             market freight   EUR/TEU      NPV [M EUR]   IRR     payback [years]
+              0.8 x RFR           409       -95.23        -       -
+              0.9 x RFR           460       -47.62        -       -
+              1.0 x RFR           511         0.00     8.0%     7.6
+              1.1 x RFR           563        47.62    22.4%     4.1
+              1.2 x RFR           614        95.23    33.5%     2.8
+SUMMER DRAUGHT  7.34 m, the deepest the ship reaches (the load line allows 8.03 m): displacement 21,048 t, DWT 13,354 t (the DWT of the EEDI and the CII)
+EEDI  D7.1  attained 18.87 g CO2/t nm, required 19.34 (phase 3, x = 25.1%) -> margin +2.5%
+            MCR 9,648 kW, P_PTO 643 kW, P_ME 6,754 kW, P_AE 482 kW; gas primary (f_DFgas 0.88 >= 0.5); Capacity 9,348 t at T 6.24 m; V_ref 17.36 kn (Holtrop-Mennen, calm water)
+CII   D7.1  attained 16.77 g CO2/t nm (19,410 t CO2, 86,671 nm a year); line 19.06; rating C 2029-2032*, D 2033-2035*, E 2036-2053*  (* after 2030: Z by the trend, not yet set by IMO)
+            G8: G5 reefer correction (MEPC.355(78) 4.3.1): reefers' fuel 3,478 t CO2 a year x (0.75 - 0.03 y) taken off; 2029: factor 0.57, attained 15.06 against 16.77 uncorrected; the factor reaches 0 in 2048
+ECA   D7.5  North-East Atlantic ECA, 400 nm a round voyage (LNG 27 t, gas oil 0.2 t inside): NOx Tier III required (contract 2027), met in gas mode; sulphur 0.10 % gas oil and LNG from 2028: OK
+PORTS D7.3  draught, even keel [m]:  Lisbon arr 5.96 dep 7.07 / 14.5;  Ponta Delgada arr 7.06 dep 6.43 / 10.0;  Praia da Vitoria arr 6.43 dep 5.97 / 10.0

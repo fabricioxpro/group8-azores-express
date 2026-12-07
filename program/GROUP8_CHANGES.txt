@@ -126,3 +126,12 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 Probe, same hull, larger propeller (not adopted): D/T 0.75 -> eta0 0.551, EEDI -3.1 %;
                 D/T 0.80 (5.63 m) -> eta0 0.589, MCR 9,623 kW, EEDI +3.3 %, CII C, but the tips are 0.23 m out of
                 the water at the 5.69 m ballast draught (0.2 D immersion needs about 7.0 m aft). OPEN DECISION
+16  2026-12-07  STU-SP02.4, inputs.py,       DP_T 0.70 -> 0.80 (D 5.62 m) and ETA0 0.51 -> 0.589 (SP02    Group 8 decision 7 Dec
+                D3.3        ../sp02/         B-series at 108 rpm). SP02 design method: propeller designed  (way out 1: larger
+                            sp02_propulsion  light, LRM 5 % (calm, clean, design T at SMCR), SMCR from the  propeller, same hull)
+                            .py              contract point 18.0 kn + sea margin at 90 % SMCR
+                Moved: D6 (optimize_13_dp080.txt) 112 feasible, SAME x and hull (s_H 0.322, add_row 1, N 2, LCB -4 %):
+                MCR 9,378 -> 9,623 kW, RFR 508 -> 511 EUR/TEU, price 49.00 -> 49.16 M EUR, EEDI +5.9 -> +3.3 %, CII C.
+                SP02 on it: 5X62DF-S2.0, SMCR 9,584 kW at 107 rpm, B4-60, D 5.62 m, P/D 1.07, service 8,625 kW at
+                107.6 rpm, eta0 0.591 (assumed 0.589): loop closed. Top 19.26 kn. OPEN for SP07: tips 0.21 m out of
+                the water at the 5.69 m ballast draught; aft draught in ballast >= about 7.0 m needed

@@ -36,6 +36,7 @@ ENGINE = dict(name="5X62DF-S2.0", cyl=5,
               BSPC_R1=1.0,              # g/kWh pilot fuel
               BSFC_diesel_R1=178.3,     # g/kWh, diesel mode, Tier II, ISO, R1
               gas_min_load=0.10)        # gas mode down to 10 % power; start and stop in diesel mode (WinGD LNG FAQ)
+LRM = 0.05                              # light-running margin on rpm (MAN ES: 4-7 %)
 PD_MAX = 1.4                            # B-series range: P/D 0.5-1.4, AE/A0 0.30-1.05, Z 2-7 (Oosterveld, van Oossanen 1975)
 D_SWEEP = (0.70, 0.75, 0.80, 0.85)      # D/T of the sensitivity table (0.70 is the course's DP_T)
 ETA_PTO = I.ETA_PTO                     # shaft generator and converter (course input)
@@ -199,27 +200,33 @@ def run():
              "top (design T, calm, 100 % MCR)": chain(r, V_top_course)}
     out["optimum"] = {k: (c, optimum(c["Th"], c["VA"], D, AE, Z, c["etaR"], I.ETA_SG)) for k, c in conds.items()}
 
-    # SP02.4-6 the design (design statement): the contract point is 18.0 kn at the design draught with the sea margin
-    # (added resistance SEA_POWER) at CSR = ENGINE_LOAD x SMCR, on the heavy (service) propeller curve P ~ n^3 through
-    # the SMCR, so the service rpm is n_M x ENGINE_LOAD^(1/3). The P/D follows from that rpm; SMCR = P_B,service /
-    # ENGINE_LOAD. The light-running margin is then the calm-water, clean-hull rpm at the SMCR over n_M, checked against
-    # 4-7 % (MAN ES, Basic principles of ship propulsion 2023). The engine is the fewest cylinders whose layout field
-    # holds the SMCR; n_M is chosen for the best service eta0 inside the field (82-108 rpm).
-    c_srv = chain(r, I.V, None, I.SEA_POWER)
+    # SP02.4-6 the design (design statement). The propeller is designed LIGHT: in calm water, with a clean hull at the
+    # design draught it absorbs the SMCR at n_M (1 + LRM), LRM 5 % (MAN ES, Basic principles of ship propulsion: 4-7 %),
+    # so hull fouling and weather move it towards the engine layout curve P ~ n^3 through the SMCR, not past it. The SMCR
+    # is set by the contract point: 18.0 kn at the design draught with the sea margin (added resistance SEA_POWER) at
+    # CSR = ENGINE_LOAD x SMCR (fixed point, 3 passes). n_M: the best service eta0 with the service rpm inside the field
+    # (<= 108 rpm) and P/D inside the B-series range; the engine is the fewest cylinders whose field holds the SMCR.
     best = None
     for n_M in np.arange(82.0, 108.01, 0.5):
-        n_srv = n_M * I.ENGINE_LOAD ** (1 / 3)
-        p_srv = pd_for_rpm(c_srv["Th"], c_srv["VA"], D, AE, Z, c_srv["etaR"], I.ETA_SG, n_srv)
-        smcr = p_srv["PB"] / I.ENGINE_LOAD
+        smcr = MCR
+        for _ in range(3):
+            lo, hi = 0.5, 2.0
+            for _ in range(40):
+                PDx = (lo + hi) / 2
+                _, pl = speed_at_power(r, smcr, D, PDx, AE)
+                lo, hi = (PDx, hi) if pl["n"] > n_M * (1 + LRM) else (lo, PDx)
+            PDx = (lo + hi) / 2
+            p_srv, _ = power_at(r, I.V, D, PDx, AE, None, I.SEA_POWER)
+            smcr = p_srv["PB"] / I.ENGINE_LOAD
         cyl = next((k for k in (5, 6, 7, 8) if field(n_M, k)[1] <= smcr <= field(n_M, k)[0]), None)
         if cyl is None:
             continue
-        valid = p_srv["PD"] <= PD_MAX
-        V_top, p_top = speed_at_power(r, smcr, D, p_srv["PD"], AE)
-        cand = dict(n_M=n_M, PD=p_srv["PD"], cyl=cyl, SMCR=smcr, V_top=V_top, top=p_top, srv=p_srv, valid=valid,
+        valid = PDx <= PD_MAX and p_srv["n"] <= ENGINE["R1"][0]
+        V_top, p_top = speed_at_power(r, smcr, D, PDx, AE)
+        cand = dict(n_M=n_M, PD=PDx, cyl=cyl, SMCR=smcr, V_top=V_top, top=p_top, srv=p_srv, valid=valid,
                     LRM=p_top["n"] / n_M - 1)
-        # in the B-series range first, then eta0, then fewer cylinders; out of range: the least P/D (the highest rpm)
-        key = (valid, round(p_srv["eta0"], 4) if valid else -p_srv["PD"], -cyl)
+        # in range first, then eta0, then fewer cylinders; out of range: the least P/D (the highest rpm)
+        key = (valid, round(p_srv["eta0"], 3) if valid else -PDx, -cyl, n_M)
         if best is None or key > best["key"]:
             best = dict(cand, key=key)
     ENGINE["cyl"] = best["cyl"]
@@ -288,6 +295,8 @@ def report(o):
           f" J {d['srv']['J']:.3f}, eta0 {d['srv']['eta0']:.3f}")
     print(f"  top (calm, clean, design T) at SMCR: {d['V_top']:.2f} kn, {d['top']['n']:.1f} rpm, eta0 {d['top']['eta0']:.3f}; "
           f"light-running margin {d['LRM']:.1%} (MAN ES advice 4-7 %)")
+    print(f"  service on the layout curve? {d['srv']['PB']:,.0f} kW vs {d['SMCR'] * (d['srv']['n'] / d['n_M']) ** 3:,.0f} kW "
+          f"on the curve at {d['srv']['n']:.1f} rpm: the margin left for fouling and ageing")
     Vt, pt = o["trial"]
     print(f"  trial (ballast T {o['T_b']:.2f} m, calm) at SMCR: {Vt:.2f} kn, {pt['n']:.1f} rpm "
           f"({pt['n'] / d['n_M'] - 1:+.1%} on n_M)")

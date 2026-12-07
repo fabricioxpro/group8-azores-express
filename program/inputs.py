@@ -176,9 +176,10 @@ TANK_SADDLE = 1.0      # m from the deck to the bottom of the tank: the saddles 
 # ==== STAGE 3. C. THE POWER (power.py): Holtrop-Mennen on the hull =======================================
 # Holtrop & Mennen (1982), Holtrop (1984); the chain of Lecture 2.4. The form (C_M, C_WP, LCB, bulb, transom) comes
 # from the hull of make_hull; these are the appendages, the propeller and the margins.
-ETA0 = 0.51            # open-water efficiency of the propeller (STU-D3.3). G8 (STU-SP02.3, 7 Dec 2026): 0.60 -> 0.51,
-                       # the B-series value of SP02 for D = DP_T x T = 4.91 m at 108 rpm (P/D 1.56, slightly beyond the
-                       # series range 1.4); the same for every D6 candidate (limitation: deeper hulls could fit more D)
+ETA0 = 0.589           # open-water efficiency of the propeller (STU-D3.3). G8 (STU-SP02.3, 7 Dec 2026): the course's
+                       # 0.60 checked by SP02 (Wageningen B4-72 at 108 rpm, 18.0 kn with the sea margin): 0.51 for
+                       # D = 0.70 T (P/D 1.56, beyond the series), 0.589 for D = 0.80 T (P/D 1.12). Same value for every
+                       # D6 candidate (limitation: the real value depends on each hull's draught)
 ETA_SG = 0.99          # shaft line and reduction gear (ASSUMED)
                        # G8 (STU-D3.3, 6 Dec 2026): 0.99, was 0.97. Direct drive, no reduction gear: shaft line
                        # bearings only (ASSUMED, as our D3 Rev 6; Klein Woud and Stapersma 2002: 0.98-0.99)
@@ -190,7 +191,9 @@ SEA_POWER = 0.10       # sea margin on the power: weather and fouling (MAN; Papa
 K2_APP = 1.5           # 1 + k2 of the rudder (Holtrop 1984: rudder behind skeg 1.5-2.0) (ASSUMED); its wetted area is
                        # 2 x RUDDER_H x RUDDER_L of the building cost block
 C_STERN = 0.0          # afterbody shape: -25 pram, -10 V, 0 normal, +10 U sections (ASSUMED: normal)
-DP_T = 0.70            # propeller diameter / draught (ASSUMED, single screw)
+DP_T = 0.80            # propeller diameter / draught (ASSUMED, single screw). G8 (STU-SP02.4, 7 Dec 2026): 0.70 -> 0.80
+                       # for eta0 0.589 at 108 rpm (EEDI met); the propeller is immersed in ballast by the SP07 ballast
+                       # plan (aft draught about 1.25 D)
 Z_BLADES = 4           # blades
 K_KELLER, AE_MIN = 0.2, 0.30   # Keller's constant for a single screw; the least blade area ratio used
 SHAFT_H = 0.55         # height of the shaft above the keel / propeller diameter (ASSUMED)

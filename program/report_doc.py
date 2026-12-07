@@ -25,11 +25,13 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
 
+import inputs as I                                       # G8: for SHIP_JSON and REPORT_DOCX
 import references
-from baseline import JSON_FILE, load
+from baseline import load
+from report import JSON_FILE                              # G8: our ship's file (inputs.SHIP_JSON), not baseline_A.json
 from report import OUT, VERSION
 
-DOCX = os.path.join(OUT, "Baseline_A_draft_report.docx")
+DOCX = os.path.join(OUT, I.REPORT_DOCX)                   # G8: was Baseline_A_draft_report.docx
 BLUE, INK, GREY = RGBColor(0x1F, 0x4E, 0x79), RGBColor(0x19, 0x19, 0x19), RGBColor(0x66, 0x66, 0x66)
 GAP_INK, GAP_FILL, HEAD_FILL, RULE = RGBColor(0xA8, 0x47, 0x14), "FDF1E7", "E8EEF4", "BFBFBF"
 WIDTH = 16.0                                     # cm of text: A4 with margins of 2.5 cm
@@ -919,7 +921,7 @@ def back(D, A):
 
 def write(path=DOCX):
     """The draft report of Baseline A from baseline_A.json and results/; returns the path of the .docx."""
-    A = load()                                            # checked against its SHA-256
+    A = load(JSON_FILE)                                   # checked against its SHA-256  G8: our ship's file
     if not os.path.exists(os.path.join(OUT, "D10_datasheet.csv")):         # say what to do
         raise FileNotFoundError("results/ is not there yet: run python report.py first (about 16 min)")
     with open(JSON_FILE) as f:

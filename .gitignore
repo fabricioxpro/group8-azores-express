@@ -9,3 +9,8 @@ outputs/check.txt
 
 # figures written by scripts when run (e.g. d3/d3_3_power_chady)
 figures/
+
+# report.py: the hull offsets are large; commit only if D8 uses them
+program/results/D8_offsets.csv
+# baseline.variant() writes these when run
+program/variant_*.json

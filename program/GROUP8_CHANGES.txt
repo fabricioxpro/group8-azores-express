@@ -105,3 +105,15 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 Moved on the D6 ship: tank 25.1 x 5.74 m -> 16.2 x 7.13 m (650 m3), centre +0.69 m, GM dep 0.749 ->
                 0.730 m; TEU, MCR, price, RFR 508, EEDI +5.9 %, CII C unchanged. main.py: near-tie pick back to version 10
                 (main_10_tank_igf.txt). Printout outputs/program/d7_igf_10.txt
+13  2026-12-07  STU-D10     inputs.py,       report.py and report_doc.py write OUR ship to group8_ship.json Keep the lecturer's
+                            report.py,       and results/Group8_draft_report.docx (inputs SHIP_JSON,       baseline_A.json frozen
+                            report_doc.py,   REPORT_DOCX) instead of overwriting baseline_A.json; figures/,
+                            .gitignore       D8_offsets.csv (1221 x 236) and variant_*.json are not tracked
+                Moved: nothing in the design (same D6 ship); baseline_A.json md5 unchanged. Printout
+                outputs/program/report_11.txt
+14  2026-12-07  STU-SP02    ../sp02/         SP02 propulsion matching on the D6 ship (no change to the      Specialization 1
+                            sp02_propulsion  program): B-series (Chady's coefficient tables), WinGD
+                            .py (new)        X62DF-S2.0 field, light-running margin, PTO/PTI.
+                Finding: with the course propeller D = 0.70 T = 4.91 m and 82-108 rpm, eta0 at 18 kn is 0.51, not the
+                course's 0.60 (P/D 1.56, above the B-series range 1.4); SMCR 11,050 kW (6X62DF-S2.0) vs MCR 9,378 kW.
+                eta0 0.60 needs D about 5.9 m (0.85 T), which the 5.68 m ballast draught cannot immerse. OPEN DECISION

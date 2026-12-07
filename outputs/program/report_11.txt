@@ -1,0 +1,68 @@
+  80 of 640 candidates closed (83 s)
+  160 of 640 candidates closed (165 s)
+  240 of 640 candidates closed (249 s)
+  320 of 640 candidates closed (355 s)
+  400 of 640 candidates closed (453 s)
+  480 of 640 candidates closed (547 s)
+  560 of 640 candidates closed (655 s)
+  640 of 640 candidates closed (758 s)
+D6. THE CHOICE OF BASELINE A
+GRID 640 candidates: 10 shares x 4 versions x bunkering every 1, 2, 3, 4 round voyages x LCB -1, -2, -3, -4 % L; contract speed 18.0 kn, operating speed 15.44 kn
+FAILED, by constraint (a candidate can fail several): closing 0, stability 289, capacity 6, EEDI 15, CII 0, HM range 229, ports 0, week 0
+FEASIBLE 121 of 640
+  x (r t s_H n LCB)       MCR    P_op    TEU  lost  tank m3  calls/yr  price M   RFR  RFR_ship   EEDI margin  CII  trim m
+  10 0.344 n1 -4%         9,291   4,913   1434    44      365      50.7    47.59   510       238      +6.4%    C   +1.15
+  10 0.367 n1 -4%         9,291   4,914   1434    44      365      50.7    47.59   510       238      +6.4%    C   +1.17
+  10 0.322 n1 -4%         9,292   4,914   1670    55      365      50.7    47.62   510       238      +6.4%    C   +1.13
+  00 0.478 n1 -4%         9,335   4,935   1352    33      366      50.7    47.69   511       239      +6.4%    C   +1.65
+  00 0.478 n1 -3%         9,357   4,947   1372    33      367      50.7    47.71   511       239      +5.8%    C   +2.05
+  00 0.500 n1 -3%         9,357   4,947   1372    33      367      50.7    47.71   511       239      +5.8%    C   +2.08
+  10 0.344 n1 -3%         9,373   4,955   1450    44      367      50.7    47.64   511       239      +5.7%    C   +1.52
+  10 0.367 n1 -3%         9,373   4,955   1450    44      367      50.7    47.64   511       239      +5.7%    C   +1.54
+  10 0.322 n1 -3%         9,374   4,955   1690    55      367      50.7    47.67   511       239      +5.7%    C   +1.50
+  10 0.344 n2 -4%         9,377   4,956   1386    88      650      25.4    48.97   508       236      +5.9%    C   +0.91
+  10 0.367 n2 -4%         9,377   4,956   1386    88      650      25.4    48.97   508       236      +5.9%    C   +0.96
+  10 0.322 n2 -4%         9,378   4,956   1611   110      650      25.4    49.00   508       236      +5.9%    C   +0.86
+  01 0.456 n1 -3%         9,420   4,978   1612    44      368      50.7    47.76   512       240      +5.5%    C   +1.98
+  01 0.456 n1 -2%         9,440   4,987   1616    44      369      50.7    47.78   512       240      +5.0%    C   +2.57
+  00 0.478 n1 -2%         9,440   4,988   1375    33      369      50.7    47.76   512       240      +5.0%    C   +2.58
+  ... 106 more, larger MCR
+LEAST MCR: 9,291 kW; 4 candidate(s) within 0.5% of it (tied): 10 0.322 n1 -4% 1670 TEU, 10 0.344 n1 -4% 1434 TEU, 10 0.367 n1 -4% 1434 TEU, 00 0.478 n1 -4% 1352 TEU; the most TEU: 10 0.322 n1 -4%
+BUNKERING, that hull:  n  tank m3  TEU lost  calls/yr  MCR kW   RFR  (the least RFR is chosen)
+                      1      365        55      50.7   9,292   510
+                      2      650       110      25.4   9,378   508  <- BASELINE A
+                      3      938       110      16.9   9,464   509
+                      4     1230       110      12.7   9,549   511
+BASELINE A: x = {'s_H': 0.322, 'add_row': 1, 'add_tier': 0, 'n_bunker': 2, 'LCB': -4.0}: MCR 9,378 kW, RFR 508 EUR/TEU, price 49.00 M EUR, trim +0.86 m (departure, + by the stern), EEDI margin +5.9%, CII C in 2029; binding margins: CII +0.0%, EEDI +5.9%, HM range +14.2%
+PARETO, MCR [kW] against RFR [EUR/TEU]: 3 ships: 10 0.344 n1 -4% (9,291, 510); 10 0.344 n2 -4% (9,377, 508); 10 0.322 n2 -1% (9,534, 507)
+PARETO, TEU lost against bunkering calls a year: 2 ships: 00 0.478 n1 -1% (33, 50.7); 00 0.478 n4 -1% (66, 12.7)
+PARETO, attained EEDI against price [M EUR]: 7 ships: 11 0.411 n2 -3% (15.08, 47.90); 11 0.411 n1 -3% (15.25, 46.33); 11 0.411 n1 -2% (15.72, 45.29); 01 0.433 n1 -3% (15.79, 45.21); 01 0.433 n1 -2% (16.33, 45.15); 01 0.433 n1 -1% (16.92, 45.10); 10 0.322 n1 -1% (18.44, 44.77)
+EPSILON, the price of the EEDI limit:  EEDI margin >=   least MCR   its RFR   x
+                                           0%        9,292      510   10 0.322 n1 -4%
+                                           2%        9,292      510   10 0.322 n1 -4%
+                                           4%        9,292      510   10 0.322 n1 -4%
+                                           6%        9,292      510   10 0.322 n1 -4%
+                                           8%       10,271      517   01 0.433 n1 -3%
+SENSITIVITY of Baseline A, each input -/+10% (ENGINE_LOAD -/+5%; the ship closed again): RFR 508, MCR 9,378, EEDI margin +5.9%
+  input              base        RFR -     RFR +    MCR -    MCR +   EEDI -   EEDI +
+  SFOC_LNG               147       495       522    9,361    9,395   +14.4%    -2.7%
+  ETA0                   0.6       520       498   10,450    8,505    -4.7%   +14.6%
+  PRICE_LNG_USD         1630       498       518    9,378    9,378    +5.9%    +5.9%
+  CRANE_RATE              25       516       502    9,389    9,370    +5.8%    +5.9%
+  t_per_TEU               10       504       513    9,001    9,796    +6.8%    +4.0%
+  OC_DAY_USD            9031       505       512    9,378    9,378    +5.9%    +5.9%
+  DISCOUNT              0.08       506       510    9,378    9,378    +5.9%    +5.9%
+  T_FIXED                  4       506       510    9,375    9,381    +5.9%    +5.8%
+  EUA                   90.5       506       510    9,378    9,378    +5.9%    +5.9%
+  LABOUR_COST             30       507       510    9,378    9,378    +5.9%    +5.9%
+  SEA_POWER              0.1       507       509    9,290    9,465    +6.5%    +5.2%
+  PRICE_MGO_USD         1191       507       509    9,378    9,378    +5.9%    +5.9%
+  STEEL_PRICE            750       508       509    9,378    9,378    +5.9%    +5.9%
+  ENGINE_LOAD            0.9       509       508    9,876    8,927    +2.4%    +9.1%
+saved /home/claude/group8-azores-express/program/results/D8_offsets.csv: 1221 stations x 236 waterlines
+WRITTEN  22 files in results/ and group8_ship.json (SHA-256 8aadbb8fba1e285c...)
+WRITTEN  results/Group8_draft_report.docx, the draft report (Word)
+
+real	13m31.716s
+user	13m27.148s
+sys	0m1.007s

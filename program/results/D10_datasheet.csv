@@ -1,0 +1,32 @@
+quantity,value,unit
+design variables x,"{""s_H"": 0.322, ""add_row"": 1, ""add_tier"": 0, ""n_bunker"": 2, ""LCB"": -4.0}",
+L_BP,180.8,m
+B,27.082,m
+D,11.326,m
+T design,7.018956,m
+summer draught,7.018956,m
+C_B,0.628308,-
+LCB,-4.0,% L
+displacement,22241.381919,t
+light ship,8730.347607,t
+deadweight (design),13509.308547,t
+summer DWT,13511.047877,t
+TEU capacity,1611,TEU
+GT,14459.685875,-
+NT,5886.821595,-
+MCR,9377.773934,kW
+contract speed,18.0,kn
+trial speed,18.525215,kn
+top speed,19.124681,kn
+operating speed,15.440965,kn
+LNG tank,649.64302,m3
+electric load sea / manoeuvring / port,1777 / 2533 / 1594,kW
+GM departure,0.730044,m
+trim departure (+ by the stern),0.856245,m
+price,48999401.534682,EUR
+RFR,508.199596,EUR/TEU
+RFR_ship,236.106573,EUR/TEU
+EEDI attained,18.054635,g CO2/t nm
+EEDI required,19.177524,g CO2/t nm
+EEDI margin,0.058552,-
+CII rating 2029,C,-

@@ -46,7 +46,7 @@ from make_hull import export_offsets
 VERSION = "5.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
-JSON_FILE = os.path.join(HERE, "baseline_A.json")
+JSON_FILE = os.path.join(HERE, I.SHIP_JSON)            # G8: was baseline_A.json (the course's frozen file stays)
 
 
 # ==== HELPERS =========================================================================================================
@@ -410,7 +410,7 @@ def main_run():
     content = plain(content)
     with open(JSON_FILE, "w") as f:
         json.dump(dict(sha256=checksum(content), content=content), f, indent=1, sort_keys=True)
-    print(f"WRITTEN  {len(os.listdir(OUT))} files in results/ and baseline_A.json "
+    print(f"WRITTEN  {len(os.listdir(OUT))} files in results/ and {I.SHIP_JSON} "
           f"(SHA-256 {checksum(content)[:16]}...)")
     try:                                                # the draft report, from what was written
         import report_doc

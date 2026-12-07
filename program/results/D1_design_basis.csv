@@ -1,0 +1,316 @@
+input,value,tag,comment and source
+N_TEU,1300,Given or chosen,"total containers (TEU), from the owner's brief (Baseline A)"
+s_H,0.45,Given or chosen,share carried in the hold (a choice). Used when a stage file runs alone; main.py sweeps it:
+S_H_MIN,0.3,Given or chosen,main.py: the range of shares in the hold (the manual sweeps 0.30 to 0.50)
+S_H_MAX,0.5,Given or chosen,main.py: the range of shares in the hold (the manual sweeps 0.30 to 0.50)
+N_SHARES,10,Given or chosen,"main.py: how many shares, evenly spaced from S_H_MIN to S_H_MAX (both included)"
+add_row,1,Given or chosen,0 or 1: one more row or tier than the whole number of step 3
+add_tier,1,Given or chosen,0 or 1: one more row or tier than the whole number of step 3
+USE_RATIOS,False,Given or chosen,
+L_AP_m,4.0,Given or chosen,"aft peak, engine room, fore peak (m)"
+L_ER_m,17.6,Given or chosen,"aft peak, engine room, fore peak (m)"
+L_FP_m,15.1,Given or chosen,"aft peak, engine room, fore peak (m)"
+r_AP,0.035,Given or chosen,the same three as fractions of L
+r_ER,0.156,Given or chosen,the same three as fractions of L
+r_FP,0.134,Given or chosen,the same three as fractions of L
+w_DH,2.1,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
+h_DB,0.8,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
+h_CO,1.6,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
+c_HC,0.49,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
+t_cover,0.6,Given or chosen,hatch cover
+n_l,2,Given or chosen,deck bays over the engine room
+BRIDGE,'forward',Given or chosen,"""forward"", the deckhouse on the forecastle over the fore peak (the brief); ""aft"", over the engine room"
+x_eye,10.8,Given or chosen,"officer's eye: distance from the stern (aft bridge), height above the bridge deck"
+h_eye,1.8,Given or chosen,"officer's eye: distance from the stern (aft bridge), height above the bridge deck"
+x_eye_fwd,4.0,Assumed,"m, the eye aft of the FP with the forward bridge (ASSUMED)"
+C_B_assumed,0.68,Assumed,"assumed block coefficient: k_U, the first hull, the start of Stage 3"
+g_BC,0.15,Given or chosen,"beam gaps, Table 2.9.2 (lower values)"
+g_BF,0.08,Given or chosen,"beam gaps, Table 2.9.2 (lower values)"
+b_c,2.438,Given or chosen,"high-cube container: width, height"
+h_c,2.896,Given or chosen,"high-cube container: width, height"
+gap,0.013,Given or chosen,gap added to each tier (m)
+g_LB,0.115,Given or chosen,cell-guide clearances at the hold ends and between the two boxes; 20 ft container length (m)
+g_LF,0.18,Given or chosen,cell-guide clearances at the hold ends and between the two boxes; 20 ft container length (m)
+l_c,6.058,Given or chosen,cell-guide clearances at the hold ends and between the two boxes; 20 ft container length (m)
+t_BH,0.574,Given or chosen,"length taken by one transverse bulkhead, per hold (m). 0.574 gives a bay of 6.55 m; a real box or corrugated bulkhead takes 0.8 to 1.2 m"
+hold_len,13.1,Given or chosen,"length of one hold, 13.10 m"
+bay,6.55,Given or chosen,"length of one bay, 6.55 m"
+LCB,-1.0,Given or chosen,"centre of buoyancy, per cent of L from midship (+ forward); the KCS has about -0.7"
+deck_pitch,2.464,Given or chosen,"m, container pitch across the deck"
+V,18.0,Given or chosen,"knots, the CONTRACT speed of the brief (18-19 kn): it sizes the ship (C_B, power, MCR, machinery, propeller). The brief's lower end, so that the EEDI is met. The speed the ship sails at in the weekly service is V_OP, computed at the end of this file G8 (STU-D1.3, 6 Dec 2026): kept, Group 8 decision (Key decisions, contract speed). On the course hull 18.5 kn fails the EEDI (-1.5 %) and 19.0 kn (-8.8 %); V_OP sets the fuel"
+t_per_TEU,10.0,Given or chosen,"t per TEU, design (homogeneous) weight: 1 300 x 10 = 13 000 t of cargo, as Weight_and_CoG_Basic.py (the voyage model uses 12 t per LOADED TEU, but the ship sails part empty)"
+ROUND_NM,1709.0,Given or chosen,"nm, one round voyage: 780 + 92 + 837 (Voyage_Model_A_Basic.py)"
+ROUND_DAYS,7.0,Given or chosen,"days, one round voyage a week"
+SEA_MARGIN,1.03,Given or chosen,3 % more time at sea for weather (voyage model)
+N_BUNKER,1,Given or chosen,round voyages between LNG bunkerings at Lisbon (STU-D1.4; a design variable of the optimization)
+FUEL_RESERVE,0.3,Given or chosen,round voyages of reserve (Papanikolaou 2.15.7: C = 1.2 to 1.4)
+VOYAGES_ON_BOARD,1.3,Given or chosen,"fuel carried, in round voyages"
+SFOC_LNG,147.0,Assumed,"g/kWh, main engine in gas mode (ASSUMED, voyage model)"
+PILOT,1.0,Assumed,"g/kWh of gas oil as pilot fuel (ASSUMED, voyage model)"
+CREW_T,0.135,Given or chosen,"t per person, crew and luggage"
+PROV_T_DAY,0.01,Given or chosen,"t per person per day, provisions"
+FW_T_DAY,0.135,Given or chosen,"t per person per day, fresh water"
+LUB_SHARE,0.04,Given or chosen,"lubricants, share of the fuel (Papanikolaou 2.15.7: 3-5 %)"
+HFO_BACKUP_VOYAGES,1.0,Assumed,G8 round voyages of main engine in diesel mode at V_OP (Key decisions) (ASSUMED)
+SFOC_HFO,178.3,Given or chosen,"G8 [EQUIPMENT] g/kWh, WinGD X62DF-S2.0 diesel mode, R1, ISO (wingd.com, checked 3 Dec)"
+RHO_HFO,0.95,Assumed,"G8 t/m3, residual fuel oil (ISO 8217 RMG 380 max. 0.991; ULSFO blends lighter) (ASSUMED)"
+RHO_FW,1.0,Assumed,"t/m3, fresh water and lubricating oil (gas oil: RHO_GO, Stage 4) (ASSUMED)"
+RHO_LO,0.9,Assumed,"t/m3, fresh water and lubricating oil (gas oil: RHO_GO, Stage 4) (ASSUMED)"
+TANK_ALLOW,0.04,Assumed,tank volume over the liquid's: 98 % filling and about 2 % structure (ASSUMED)
+P_START,9605.0,Given or chosen,"kW, the power used for the fuel of the FIRST round only (voyage model); then Stage 3 gives it (the power at the operating speed V_OP)"
+TOL_DWT,20.0,Given or chosen,t: the deadweight has settled when it moves less than this between rounds
+DWT,None,Given or chosen,set by main.py from deadweight.py in every round (Stage 3 reads it): do not give it here
+CONSUMERS,"[['main-engine auxiliaries (pumps, fans)', 'ME', 0.85, 0.6, 0.1], ['LNG fuel-gas system', 60.0, 0.8, 0.8, 0.2], ['accommodation, HVAC, galley', 175.0, 0.6, 0.6, 0.6], ['navigation, communication, lighting', 40.0, 1.0, 1.0, 0.5], ['steering gear', 80.0, 0.4, 0.6, 0.0], ['windlass and mooring winches', 240.0, 0.0, 0.4, 0.1], ['bow thruster', 'thruster', 0.0, 0.8, 0.0], ['ballast pumps', 'ballast', 0.1, 0.2, 0.5], ['bilge, fire, compressors, workshop', 60.0, 0.3, 0.5, 0.3], ['reefer containers', 'reefers', 1.0, 1.0, 1.0]]",Assumed,(ASSUMED)
+ME_AUX,0.025,Assumed,kW of main-engine auxiliaries per kW of MCR (ASSUMED; the EEDI's P_AE uses 0.025 MCR too)
+N_REEFERS,300,Assumed,"reefer plugs: about 10 % of the slots (ASSUMED: the brief is silent) G8 (STU-D3.3, 6 Dec 2026): 300, was 150. Our D2 reference ships: median 22 % of TEU, range 15-28 %; Azores incumbent Acor B 22 %; chilled and frozen food both ways (group decision 27 Nov, D2 gf14). ASSUMED. Load factor 1.0 (every plug drawing) kept: conservative"
+KW_REEFER,4.4,Given or chosen,"kW per reefer, average: 4.38 kW (Yeh et al. 2022, as reported by Sustainable Ships 2026)"
+F_THRUSTER,0.1,Assumed,"kN per m2 of L x T, bow thruster (ASSUMED; Papanikolaou 2026, 5.4, after Brix 1993, Fig. 5.46). Checked: Bertram, Practical Ship Hydrodynamics: 0.08-0.12 kN/m2 of underwater lateral area; Carlton, Marine Propellers and Propulsion, Table 14.1, cargo ships 6-10 kp/m2 (0.06-0.10 kN/m2); container ships of 130-200 m at C0 0.150: Cecilie Maersk 0.074 and Nuevo Leon 0.079 (Portacontentores), Philly CV2600 0.089, an 800 TEU feeder 0.110"
+C0_THRUSTER,0.15,Given or chosen,"kN per kW, specific thrust of a bow thruster (Papanikolaou 2026, 5.4)"
+N_BALLAST_PUMPS,2,Assumed,"pumps of BALLAST_PUMP_FLOW each; head, m; efficiency (ASSUMED)"
+BALLAST_HEAD,30.0,Assumed,"pumps of BALLAST_PUMP_FLOW each; head, m; efficiency (ASSUMED)"
+PUMP_ETA,0.7,Assumed,"pumps of BALLAST_PUMP_FLOW each; head, m; efficiency (ASSUMED)"
+PTO_MAX,0.9,Assumed,the shaft generator carries at sea up to this share of its rating (ASSUMED)
+ETA_PTO,0.95,Assumed,shaft generator: electric kW / shaft kW (ASSUMED)
+DG_MAX_LOAD,0.85,Assumed,"the gensets run at no more than this share of their rating (ASSUMED, as Baseline B)"
+T_MAN,1.5,Assumed,"h manoeuvring per call, in and out, part of T_FIXED (ASSUMED)"
+OPS_PORTS,"[True, False, False]",Given or chosen,Lisbon (TEN-T); Ponta Delgada and Praia da Vitoria exempt (not on the mainland grid)
+OPS_FROM,2030,Given or chosen,first year
+PRICE_SHORE,0.15,Assumed,EUR per kWh from shore (ASSUMED)
+C_N,403.0,Given or chosen,"Admiralty constant of the reference ship (Manual 6.1): only the check printed beside Holtrop-Mennen (power.py), and stage3.py run without a hull"
+C_ST,0.093,Given or chosen,"Schneekluth steel constant; C_BD constant (Manual 6.3: 0.25 small, 0.40 large flare) one constant for Stage 3, freeboard and tonnage"
+C_1,0.4,Given or chosen,"Schneekluth steel constant; C_BD constant (Manual 6.3: 0.25 small, 0.40 large flare) one constant for Stage 3, freeboard and tonnage"
+K_OT,0.36,Given or chosen,"outfit, t per m2; reserve margin (Manual 6.5)"
+R_frac,0.02,Given or chosen,"outfit, t per m2; reserve margin (Manual 6.5)"
+C_DH,"[57, 55, 52, 53, 40]",Given or chosen,"deckhouse weights, kp per m3, layers I-IV and wheelhouse (Manual 6.3)"
+dh_l,12.0,Given or chosen,deckhouse length (m) and number of layers
+dh_layers,5,Given or chosen,deckhouse length (m) and number of layers
+rpm,100.0,Assumed,"engine speed; exponent of the main-engine weight 12 (MCR/rpm)^0.84, eq. (28) G8 (STU-D3.3, 6 Dec 2026): 100 rpm, was 500. 2-stroke WinGD X62DF-S2.0, direct drive: speed range 82-108 rpm (wingd.com). ASSUMED inside it; SP02 sets the propeller rpm (B-series optimum) and the engine's point in its layout field"
+mach_exp,0.84,Assumed,"engine speed; exponent of the main-engine weight 12 (MCR/rpm)^0.84, eq. (28) G8 (STU-D3.3, 6 Dec 2026): 100 rpm, was 500. 2-stroke WinGD X62DF-S2.0, direct drive: speed range 82-108 rpm (wingd.com). ASSUMED inside it; SP02 sets the propeller rpm (B-series optimum) and the engine's point in its layout field"
+ME_MASS,"[55.0, 45.0]",Assumed,"G8 [EQUIPMENT] main-engine mass, t = a + b x cylinders: WinGD X62DF-S2.0, 6 cyl 325 t, 7 cyl 370 t (wingd.com); 5 cyl 280 t by the same line (ASSUMED). Watson's 12 (MCR/rpm)^0.84 gives about twice the maker's mass for this engine; None: Watson 0.84 from Watson (1998); Papanikolaou 2.15.6 D prints no exponent; the formula takes the MCR = P / ENGINE_LOAD"
+LNG_RHO,0.45,Given or chosen,t/m3 of LNG
+LNG_FILL,0.95,Given or chosen,"loading limit: IGF Code 6.8, 98 % x the density ratio"
+LNG_HEEL,0.05,Assumed,"share of the tank left as heel, to keep it cold (ASSUMED)"
+TANK_T_M3,0.5,Assumed,"t of empty tank per m3 of tank volume (ASSUMED: no published figure found, check a maker)"
+TANK_SIDE,1.0,Assumed,"m clear of each side (ASSUMED): the tank lies athwartships, its length the deck width less these"
+TANK_SIDE_IGF,True,Rule,"G8 (STU-D7.6, 7 Dec 2026) [RULE] the tank ends at least B/5 or 11.5 m, whichever is less, from the ship side: IGF Code 5.3.3.1 (deterministic). The course's 1.0 m fails it and passes only by the alternative 5.3.4 (fCN 0.0020 < 0.04, d7_igf.py). Cost on the D6 ship: GM -0.02 m, no TEU, no price change (the tank is shorter and fatter: 16.2 m x 7.13 m for 650 m3). False: the course"
+TANK_CLEAR_X,0.5,Assumed,"m clear forward and aft of the tank, along the ship (ASSUMED)"
+TANK_SADDLE,1.0,Assumed,m from the deck to the bottom of the tank: the saddles (ASSUMED)
+ETA0,0.6,Given or chosen,open-water efficiency of the propeller (STU-D3.3)
+ETA_SG,0.99,Assumed,"shaft line and reduction gear (ASSUMED) G8 (STU-D3.3, 6 Dec 2026): 0.99, was 0.97. Direct drive, no reduction gear: shaft line bearings only (ASSUMED, as our D3 Rev 6; Klein Woud and Stapersma 2002: 0.98-0.99)"
+SEA_POWER,0.1,Given or chosen,"sea margin on the power: weather and fouling (MAN; Papanikolaou: 10-25 %, typically 15 %) 0.10, the low end of the range G8 (STU-SP02.2, 6 Dec 2026): kept at 0.10, Group 8 decision (Key decisions, margins; was 0.15 in our D1). The ship needs only V_OP of the 18.0 kn it is sized for: the speed reserve carries the weather. 0.15 and 0.20 are D6 sensitivity cases (0.20 fails the EEDI)"
+K2_APP,1.5,Assumed,1 + k2 of the rudder (Holtrop 1984: rudder behind skeg 1.5-2.0) (ASSUMED); its wetted area is 2 x RUDDER_H x RUDDER_L of the building cost block
+C_STERN,0.0,Assumed,"afterbody shape: -25 pram, -10 V, 0 normal, +10 U sections (ASSUMED: normal)"
+DP_T,0.7,Assumed,"propeller diameter / draught (ASSUMED, single screw)"
+Z_BLADES,4,Given or chosen,blades
+K_KELLER,0.2,Given or chosen,Keller's constant for a single screw; the least blade area ratio used
+AE_MIN,0.3,Given or chosen,Keller's constant for a single screw; the least blade area ratio used
+SHAFT_H,0.55,Assumed,height of the shaft above the keel / propeller diameter (ASSUMED)
+D_THRUSTER,1.5,Assumed,"bow thruster tunnel diameter, m (ASSUMED); its resistance coefficient (Holtrop 1984: 0.003-0.012, the lower value for openings in the cylindrical part of the bow)"
+C_BTO,0.003,Assumed,"bow thruster tunnel diameter, m (ASSUMED); its resistance coefficient (Holtrop 1984: 0.003-0.012, the lower value for openings in the cylindrical part of the bow)"
+SPEED_CURVE,"[10.0, 20.0, 0.5]",Given or chosen,"kn: from, to and step of the speed-power curve of the report (power.curve)."
+MAX_ROUNDS,6,Given or chosen,hull -> count -> close; a loop must have a limit
+MAX_PASSES,50,Given or chosen,passes of the draught loop of Stage 3
+TOL_CB,0.003,Given or chosen,MOVED (the ship changed) if the closed C_B or T differ more than this from the hull's
+TOL_T,0.05,Given or chosen,MOVED (the ship changed) if the closed C_B or T differ more than this from the hull's
+SHOW_PASSES,False,Given or chosen,True: print every pass of the draught loop
+SHOW_ROUNDS,False,Given or chosen,True: print every round of every share (long); False: one line per share and the table
+GM_MIN,0.3,Given or chosen,"m, minimum GM at departure and arrival (Papanikolaou 2.18.7: not less than about 0.30-0.35 m; the IS Code 2008 minimum is 0.15 m)"
+GM_HIGH,0.6,Given or chosen,"m, upper end of Table 2.39 for container ships: above it the ship is stiff (only a note)"
+KG_ST,0.59,Given or chosen,"KG of steel, outfit, machinery as shares of D_S (Table 2.19)"
+KG_OT,0.955,Given or chosen,"KG of steel, outfit, machinery as shares of D_S (Table 2.19)"
+KG_M,0.41,Given or chosen,"KG of steel, outfit, machinery as shares of D_S (Table 2.19)"
+KG_RES,1.2,Given or chosen,the reserve sits 20 % above the KG of the groups
+VCG_BOX,0.45,Assumed,"centre of gravity of a container, share of its height above its base (ASSUMED)"
+KG_STORES,0.6,Assumed,"water, stores, crew, share of D (ASSUMED)"
+ARRIVAL,0.1,Given or chosen,share of fuel and stores left at arrival
+GM0_IS,0.15,Given or chosen,"m, IS Code minimum initial GM, checked in the two BALLAST conditions (information only)"
+FS_L,10.0,Given or chosen,"one slack gas-oil double-bottom tank each side at arrival: length (m), density (t/m3)"
+RHO_GO,0.85,Given or chosen,"one slack gas-oil double-bottom tank each side at arrival: length (m), density (t/m3)"
+TANK_NET,0.97,Assumed,"share of a ballast tank's moulded volume that holds water (frames, girders) (ASSUMED)"
+RHO_BW,1.025,Given or chosen,"t/m3, sea water ballast"
+BALLAST_MODE,'add_to_dwt',Given or chosen,"""add_to_dwt"": ballast is deadweight, Stage 3 closes the ship again (new T, Delta, power) ""keep_draught"": the ship keeps its draught; the same weight of containers stays ashore"
+TOL_BALLAST,20.0,Given or chosen,t: the ballast has settled when it moves less than this between rounds
+MAX_BALLAST_ROUNDS,10,Given or chosen,rounds Stage 4 -> Stage 3; a loop must have a limit
+COMBOS,"[[0, 0], [0, 1], [1, 0], [1, 1]]",Given or chosen,
+FB_TYPE,'B',Given or chosen,"""A"": liquid cargo in bulk only; ""B"": all other ships"
+FB_LF,1.022,Assumed,freeboard length / L_PP (ASSUMED)
+FB_C4,0.4,Given or chosen,"flare above the waterline, C_B at 0.85 D: 0.25 small, 0.40 large (container ships); the C_BD constant of Stage 3, one value"
+FB_TDECK,0.015,Given or chosen,"m, deck stringer plate"
+FB_E,0.07,Assumed,effective length of enclosed superstructures / L: a forecastle of 0.07 L (ASSUMED)
+FB_FC_H,2.6,Assumed,"m, height of the forecastle above the freeboard deck (ASSUMED)"
+FB_C_WF,0.78,Assumed,waterplane coefficient of the fore body at 0.85 D (ASSUMED)
+PORTS,"['Lisbon', 'Ponta Delgada', 'Praia da Vitoria']",Given or chosen,
+DIST,"[780.0, 92.0, 837.0]",Given or chosen,"nm, leg after each port; their sum is ROUND_NM of the deadweight block"
+LOAD,"[1000, 460, 260]",Assumed,TEU loaded at each port (ASSUMED)
+DISCH,"[680, 650, 390]",Assumed,TEU discharged at each port (ASSUMED)
+CRANES,"[3, 2, 2]",Assumed,"quay cranes at each port, the ship is gearless (ASSUMED)"
+CRANE_RATE,25.0,Assumed,moves per hour per crane (ASSUMED)
+TEU_PER_BOX,1.6,Assumed,mix of 20 ft and 40 ft boxes (ASSUMED)
+T_FIXED,4.0,Assumed,"h per call: pilot, mooring, services, papers (ASSUMED)"
+BUFFER,6.0,Assumed,h kept spare in the week for delays (ASSUMED)
+DAYS_OFF,10,Given or chosen,days a year out of service
+FX,1.0989,Given or chosen,"USD per EUR, ECB reference rate"
+OC_DAY_USD,9031.0,Given or chosen,"USD per working day: OC + PM of a listed feeder owner, 2026 (8,785 a day over 355 days)"
+PRICE_LNG_USD,1630.0,Given or chosen,"USD/t of LNG, Rotterdam"
+PRICE_MGO_USD,1191.0,Given or chosen,USD/t of gas oil (pilot fuel and generators)
+PD_CALL,"[6000, 5500, 5500]",Given or chosen,"EUR per call: port and light dues, mooring, agency (ESTIMATE)"
+TP_CALL,"[9000, 6000, 6000]",Given or chosen,EUR per call: pilotage and towage (ESTIMATE)
+CHC_BOX,200.0,Given or chosen,EUR per box moved (liner terms: the owner pays)
+BUNKER_CALL_EUR,15000.0,Assumed,EUR per LNG bunkering at Lisbon: truck or barge fee (ASSUMED until a supplier's quote); paid every N_BUNKER round voyages
+S_F,0.0,Given or chosen,"m, sheer at the forward and aft perpendicular (0: straight deck)"
+S_A,0.0,Given or chosen,"m, sheer at the forward and aft perpendicular (0: straight deck)"
+CAMBER,0.0,Given or chosen,"m, camber of the upper deck at the centreline (0: flat deck); fullness of its area"
+C3,0.55,Given or chosen,"m, camber of the upper deck at the centreline (0: flat deck); fullness of its area"
+ERECTION_LAYER,2.8,Assumed,"m, height of one deckhouse layer (ASSUMED, Tonnage_Basic.py)"
+ERECTIONS,"[['forecastle', 9.0, 18.0, 2.6], ['deckhouse', 12.0, 18.0, 14.0], ['wheelhouse', 8.0, 24.0, 3.0], ['engine casing', 10.0, 8.0, 3.0]]",Assumed,"(name, length, breadth, height) in m, each a box (ASSUMED, as the example of Tonnage_Basic.py). The deckhouse length and layers are those of Stage 3 (dh_l, dh_layers), so one change moves both its weight and its volume"
+K_HOLD,0.62,Given or chosen,cargo spaces / hull volume below the upper deck (0.60 to 0.77)
+N1_PAX,0,Given or chosen,passengers (cargo ship: 0)
+N2_PAX,0,Given or chosen,passengers (cargo ship: 0)
+ENGINE_LOAD,0.9,Assumed,"service power / MCR (ASSUMED): a 10 % engine margin (the voyage model, Voyage_Model_A_Basic.py, runs at 85 %: 9,605 kW of 11,300 kW)"
+KW_PER_CYL,2110.0,To be checked,"[EQUIPMENT] kW per cylinder of a 51 cm bore medium-speed DF engine (ASSUMED, check maker) G8: 2,110 kW, was 1,050: WinGD X62DF-S2.0 R1 rating, 108 rpm (wingd.com)"
+BORE,620.0,Assumed,"[EQUIPMENT] cylinder bore, mm (ASSUMED)  G8: 620, was 510 (X62DF)"
+STROKES,2,Given or chosen,"[EQUIPMENT] 2- or 4-stroke main engine  G8: 2, was 4"
+GEAR_T,0.0,Assumed,"[EQUIPMENT] reduction gear mass, t (ASSUMED)  G8: 0, was 35: direct drive"
+PITCH,'fixed',Given or chosen,"[EQUIPMENT] ""fixed"" or ""controllable"" propeller  G8: fixed, was controllable"
+N_ENGINES,1,Given or chosen,"[DESIGN] single shaft; shaft line length, m"
+N_PROPELLERS,1,Given or chosen,"[DESIGN] single shaft; shaft line length, m"
+SHAFT_LEN,20.0,Given or chosen,"[DESIGN] single shaft; shaft line length, m"
+N_ER_FANS,4,Given or chosen,"[EQUIPMENT] engine room fans, m3/h each"
+ER_FAN_FLOW,40000.0,Given or chosen,"[EQUIPMENT] engine room fans, m3/h each"
+LABOUR_COST,30.0,Given or chosen,[YARD] EUR per hour per worker
+CREW,21,Given or chosen,[DESIGN] crew members; passengers
+PASSENGERS,0,Given or chosen,[DESIGN] crew members; passengers
+CABIN_AREA,408.0,Assumed,"[DESIGN] total area of the cabins, m2 (ASSUMED)"
+CREW_SERVICE,16,Assumed,G8 [DESIGN] crew in normal service (Key decisions; D2 gf15) (ASSUMED)
+MH_PER_T,40.0,Given or chosen,[YARD] man-hours per t of steel; consumables share; cutting loss
+F1,0.15,Given or chosen,[YARD] man-hours per t of steel; consumables share; cutting loss
+WASTE,0.08,Given or chosen,[YARD] man-hours per t of steel; consumables share; cutting loss
+STEEL_PRICE,750.0,Given or chosen,[YARD] EUR per t of plates and profiles
+N_DELIVERIES,30,Given or chosen,"[YARD] steel deliveries to the yard, EUR each"
+COST_DELIVERY,2000.0,Given or chosen,"[YARD] steel deliveries to the yard, EUR each"
+S_UW,5000.0,Assumed,"[DESIGN] painted areas, m2 (ASSUMED): under water, above water, inside"
+S_AW,3500.0,Assumed,"[DESIGN] painted areas, m2 (ASSUMED): under water, above water, inside"
+S_IN,30000.0,Assumed,"[DESIGN] painted areas, m2 (ASSUMED): under water, above water, inside"
+T_UW,300.0,Given or chosen,"[EQUIPMENT] coating thickness, micron"
+T_AW,250.0,Given or chosen,"[EQUIPMENT] coating thickness, micron"
+T_IN,200.0,Given or chosen,"[EQUIPMENT] coating thickness, micron"
+N_ANCHORS,2,Given or chosen,"[EQUIPMENT] anchors, t each"
+ANCHOR_T,5.0,Given or chosen,"[EQUIPMENT] anchors, t each"
+CHAIN_D,64.0,Given or chosen,"[EQUIPMENT] chain diameter mm, length m, grade 1-3"
+CHAIN_LEN,550.0,Given or chosen,"[EQUIPMENT] chain diameter mm, length m, grade 1-3"
+CHAIN_GRADE,2,Given or chosen,"[EQUIPMENT] chain diameter mm, length m, grade 1-3"
+N_CRANES,0,Given or chosen,[EQUIPMENT] ship cranes (gearless)
+CRANE_T,0.0,Given or chosen,[EQUIPMENT] ship cranes (gearless)
+CRANE_REACH,0.0,Given or chosen,[EQUIPMENT] ship cranes (gearless)
+RUDDER_L,5.0,Assumed,"[DESIGN] rudder chord and height, m (ASSUMED)"
+RUDDER_H,8.0,Assumed,"[DESIGN] rudder chord and height, m (ASSUMED)"
+WINDLASS_CHAIN_D,64.0,Given or chosen,[EQUIPMENT] windlass chain mm; capstan traction t
+CAPSTAN_T,10.0,Given or chosen,[EQUIPMENT] windlass chain mm; capstan traction t
+WINCH_PULL_KN,150.0,Given or chosen,"[EQUIPMENT] mooring winch pull kN, drums"
+WINCH_DRUMS,2,Given or chosen,"[EQUIPMENT] mooring winch pull kN, drums"
+DECK_LABOUR_FIX,True,Given or chosen,"True: deck-group labour counted in EUR, outside the hours bracket (correction of the printed cost model, which counts 0.2 x equipment EUR as hours: about +14 M EUR)"
+STEAM_T_H,1.5,Given or chosen,"[EQUIPMENT] steam, t/h"
+N_COMPRESSORS,2,Given or chosen,"[EQUIPMENT] starting air compressors, m3/h each"
+COMPRESSOR_FLOW,100.0,Given or chosen,"[EQUIPMENT] starting air compressors, m3/h each"
+N_FUEL_PUMPS,2,Given or chosen,"[EQUIPMENT] fuel transfer pumps, m3/h each"
+FUEL_PUMP_FLOW,20.0,Given or chosen,"[EQUIPMENT] fuel transfer pumps, m3/h each"
+N_LO_PUR,2,Given or chosen,"[EQUIPMENT] purifiers: lube oil, diesel oil, fuel oil"
+N_DO_PUR,1,Given or chosen,"[EQUIPMENT] purifiers: lube oil, diesel oil, fuel oil"
+N_FO_PUR,2,Given or chosen,"[EQUIPMENT] purifiers: lube oil, diesel oil, fuel oil"
+LO_PUR_FLOW,2.0,Given or chosen,[EQUIPMENT] m3/h each
+DO_PUR_FLOW,1.5,Given or chosen,[EQUIPMENT] m3/h each
+FO_PUR_FLOW,3.0,Given or chosen,[EQUIPMENT] m3/h each
+SELF_CLEANING,True,Given or chosen,"[EQUIPMENT] purifiers; fuel oil viscosity, Redwood s"
+FO_VISCOSITY,1500,Given or chosen,"[EQUIPMENT] purifiers; fuel oil viscosity, Redwood s"
+BILGE_PUMP_FLOW,100.0,Given or chosen,[EQUIPMENT] m3/h
+FIRE_PUMP_FLOW,120.0,Given or chosen,[EQUIPMENT] m3/h
+BALLAST_PUMP_FLOW,600.0,Given or chosen,[EQUIPMENT] m3/h
+PROTECTED_VOLUME,3000.0,Assumed,"[DESIGN] volume of the fixed firefighting system, m3 (ASSUMED)"
+N_BOW_THRUSTERS,1,Assumed,"[DESIGN] bow thrusters; lateral wind area, m2 (ASSUMED)"
+LATERAL_AREA,1800.0,Assumed,"[DESIGN] bow thrusters; lateral wind area, m2 (ASSUMED)"
+SCRUBBER,'none',Given or chosen,"[EQUIPMENT] none: LNG, and gas oil in the ECA"
+N_DG,4,Assumed,"[EQUIPMENT] diesel generators G8 (STU-D3.3, 6 Dec 2026): 4, was 3. With the fixed-pitch propeller the gensets carry the whole manoeuvring load incl. the bow thruster (~2,500 kW with 300 reefers); with one out, 3 x 900 = 2,700 kW must carry it (ASSUMED, same unit)"
+DG_CYL,6,Assumed,"[EQUIPMENT] diesel generators G8 (STU-D3.3, 6 Dec 2026): 4, was 3. With the fixed-pitch propeller the gensets carry the whole manoeuvring load incl. the bow thruster (~2,500 kW with 300 reefers); with one out, 3 x 900 = 2,700 kW must carry it (ASSUMED, same unit)"
+DG_BORE,270.0,Assumed,"[EQUIPMENT] diesel generators G8 (STU-D3.3, 6 Dec 2026): 4, was 3. With the fixed-pitch propeller the gensets carry the whole manoeuvring load incl. the bow thruster (~2,500 kW with 300 reefers); with one out, 3 x 900 = 2,700 kW must carry it (ASSUMED, same unit)"
+DG_KW,900.0,Assumed,"[EQUIPMENT] diesel generators G8 (STU-D3.3, 6 Dec 2026): 4, was 3. With the fixed-pitch propeller the gensets carry the whole manoeuvring load incl. the bow thruster (~2,500 kW with 300 reefers); with one out, 3 x 900 = 2,700 kW must carry it (ASSUMED, same unit)"
+DG_RPM,900.0,Assumed,"[EQUIPMENT] diesel generators G8 (STU-D3.3, 6 Dec 2026): 4, was 3. With the fixed-pitch propeller the gensets carry the whole manoeuvring load incl. the bow thruster (~2,500 kW with 300 reefers); with one out, 3 x 900 = 2,700 kW must carry it (ASSUMED, same unit)"
+N_TG,0,Given or chosen,[EQUIPMENT] turbo- and clutch generators: none
+TG_KW,500.0,Given or chosen,[EQUIPMENT] turbo- and clutch generators: none
+N_CLUTCH_G,0,Given or chosen,[EQUIPMENT] turbo- and clutch generators: none
+CLUTCH_G_KW,500.0,Given or chosen,[EQUIPMENT] turbo- and clutch generators: none
+N_SHAFT_G,1,Assumed,"[EQUIPMENT] the PTO/PTI on the shaft, kW (ASSUMED) G8 (STU-D3.3/SP02.7, 6 Dec 2026): 2,000 kW, was 800: carries the whole load at sea with 300 reefers (1,765 kW <= PTO_MAX x 2,000 = 1,800 kW), so the gensets stop at sea; as PTI it drives the ship home on the gensets (brief: 7-8 kn). ASSUMED; SP02.7 checks the PTO/PTI modes and the frequency converter"
+SHAFT_G_KW,2000.0,Assumed,"[EQUIPMENT] the PTO/PTI on the shaft, kW (ASSUMED) G8 (STU-D3.3/SP02.7, 6 Dec 2026): 2,000 kW, was 800: carries the whole load at sea with 300 reefers (1,765 kW <= PTO_MAX x 2,000 = 1,800 kW), so the gensets stop at sea; as PTI it drives the ship home on the gensets (brief: 7-8 kn). ASSUMED; SP02.7 checks the PTO/PTI modes and the frequency converter"
+P_INSTALLED_KW,3000.0,Assumed,"[DESIGN] electrical power installed, kW (ASSUMED)"
+COLD_STORE_M3,60.0,Given or chosen,"[DESIGN] refrigerated provision stores, m3"
+N_FW_GEN,1,Given or chosen,"[EQUIPMENT] fresh water generators, t/day"
+FW_GEN_T_DAY,25.0,Given or chosen,"[EQUIPMENT] fresh water generators, t/day"
+NAV_LEVEL,'medium',Given or chosen,"[EQUIPMENT] ""low"", ""medium"" or ""high"""
+BOATS,"{'ROWBOATS': [0, 0], 'OPEN_BOATS': [1, 6], 'SEMI_CLOSED': [0, 0], 'CLOSED_BOATS': [0, 0], 'FIRE_RES_BOATS': [1, 25], 'LIFERAFTS': [2, 25]}",Given or chosen,
+RATE_LNG_M3,3500.0,Assumed,EUR per m3 of LNG tank incl. fuel gas supply; labour share (ASSUMED)
+LAB_LNG,0.15,Assumed,EUR per m3 of LNG tank incl. fuel gas supply; labour share (ASSUMED)
+RATE_DF_KW,60.0,Assumed,"EUR per kW, dual-fuel engine extra over a diesel engine (ASSUMED)"
+LAB_DF,0.0,Assumed,"EUR per kW, dual-fuel engine extra over a diesel engine (ASSUMED)"
+RATE_CELL_TEU,500.0,Assumed,"EUR per TEU in the hold, cell guides (ASSUMED)"
+LAB_CELL,0.3,Assumed,"EUR per TEU in the hold, cell guides (ASSUMED)"
+RATE_SHORE,600000.0,Assumed,"EUR lump sum, shore connection on board (ASSUMED)"
+LAB_SHORE,0.3,Assumed,"EUR lump sum, shore connection on board (ASSUMED)"
+DESIGN_ENGINEERING,0.06,Assumed,ASSUMED
+CLASS_CERTIFICATION,0.015,Assumed,ASSUMED
+YARD_OVERHEADS,0.15,Assumed,ASSUMED
+CONTINGENCY,0.05,Assumed,ASSUMED
+PROFIT,0.08,Assumed,ASSUMED
+DISCOUNT,0.08,Assumed,owner's required return before tax (ASSUMED)
+LIFE,25,Given or chosen,"economic life, years"
+LOAN_SHARE,0.7,Given or chosen,"loan: share of the price, rate (6M Euribor + margin), years"
+LOAN_RATE,0.055,Given or chosen,"loan: share of the price, rate (6M Euribor + margin), years"
+LOAN_YEARS,12,Given or chosen,"loan: share of the price, rate (6M Euribor + margin), years"
+SCRAP_USD_LDT,270.0,Given or chosen,"USD per tonne of light ship, demolition, Sep 2026"
+FREIGHT_SCAN,"[0.8, 0.9, 1.0, 1.1, 1.2]",Given or chosen,the NPV curve: market freight as multiples of the RFR
+CONTRACT_YEAR,2027,Assumed,building contract (ASSUMED)
+DELIVERY_YEAR,2029,Assumed,first year in service (ASSUMED); the life is DELIVERY_YEAR to DELIVERY_YEAR + LIFE - 1
+FUELS,"{'LNG': [2.75, 0.0, 0.00011, 0.0491, 18.5], 'MGO': [3.206, 5e-05, 0.00018, 0.0427, 14.4]}",Given or chosen,
+C_SLIP,1.7,Assumed,"[RULE] % of the LNG slipped unburnt: LNG Otto, dual fuel, medium speed (FuelEU Annex II default); taken for the ETS too (ASSUMED: the same default) G8 (STU-D4.2, 6 Dec 2026): 1.7, was 3.1: FuelEU Annex II default for LNG Otto (dual fuel slow speed), the 2-stroke X-DF. The gensets burn gas oil: no slip"
+GWP_FUELEU,"[25.0, 298.0]",Rule,"[RULE] CH4, N2O, 100 years: Directive (EU) 2018/2001, Annex V C.4 (FuelEU)"
+GWP_ETS,"[28.0, 265.0]",Rule,"[RULE] CH4, N2O, 100 years: Delegated Regulation (EU) 2020/1044 (MRV, ETS)"
+EEDI_REF,"[174.22, 0.201]",Rule,"[RULE] container ship reference line, a x DWT^-c (Reg. 24, Table 2)"
+EEDI_CAPACITY,0.7,Rule,"[RULE] container ships: Capacity = 70 % of the DWT (MEPC.364(79), 2.2.3.3)"
+EEDI_PTO,True,Given or chosen,"count the shaft generator (N_SHAFT_G x SHAFT_G_KW) in the EEDI, option 1 of MEPC.364(79) 2.2.5.2: it supplies the ship at sea"
+SFC_AE,200.0,To be checked,"g/kWh of gas oil, diesel generators (ASSUMED, check maker)"
+CII_REF,"[1984.0, 0.489]",Rule,"[RULE] container ship reference line, a x DWT^-c (MEPC.353(78))"
+CII_BANDS,"[0.83, 0.94, 1.07, 1.19]",Rule,"[RULE] exp(d1..d4), container ships (MEPC.354(78)): A | B | C | D | E"
+CII_Z,"{'2023': 5.0, '2024': 7.0, '2025': 9.0, '2026': 11.0, '2027': 13.625, '2028': 16.25, '2029': 18.875, '2030': 21.5}",Rule,[RULE] % below the 2019 line: MEPC.338(76)
+CII_Z_STEP,2.625,Assumed,% a year after 2030: the 2027-2030 trend (ASSUMED: not yet set by IMO)
+CII_G5_REEFER,True,Rule,"G8 [RULE] apply the G5 reefer correction (False: the course CII, no correction)"
+CII_REEFER_KW,2.75,Rule,"G8 [RULE] C_x, kW per reefer, G5 App. 1 Part A (default without monitoring; a metered ship deducts its measured kWh: our load table uses KW_REEFER)"
+CII_G5_YEAR0,2023,Assumed,"G8 [RULE] y = 0 in 2023, the factor reaches 0 in 2048 (ASSUMED: not below 0)"
+ECA_TIER3_CONTRACT,2027,Rule,[RULE] NOx Tier III for ships contracted from 1 Jan 2027 (in force 1 Sep 2027)
+ECA_SOX_YEAR,2028,Rule,[RULE] 0.10 % sulphur from 1 Sep 2028
+ECA_NM,"[200.0, 0.0, 200.0]",Assumed,"nm of each leg inside the ECA: the mainland EEZ, 200 nm (ASSUMED) G8 (STU-D7.5, 7 Dec 2026): [RULE] North-East Atlantic ECA, MEPC.407(84), adopted 1 May 2026, in force 1 Sep 2027, 0.10 % S from 1 Sep 2028: EEZs of the mainlands of PT, ES, FR, UK, IE, IS, FO, GL up to 200 nm. The Azores EEZ is not in it, so 200 nm of the Lisbon legs and none of Ponta Delgada - Praia da Vitoria"
+MGO_S,0.1,Assumed,"% sulphur of the gas oil, DMA (ASSUMED)"
+TIER3_GAS_MODE,True,To be checked,"the dual-fuel engine meets Tier III in gas mode (ASSUMED, check maker)"
+PORT_T_MAX,"[14.5, 10.0, 10.0]",To be checked,"m. Lisbon: Liscont berth 1 (Yilport). Ponta Delgada: over 10 m is restricted manoeuvrability (port rules, Edital 01/2008). Praia da Vitoria: ASSUMED, to confirm G8 (STU-D1.1/D7.3, 7 Dec 2026), checked, values unchanged. Lisbon 14.5 m: Liscont berth 1, 400 m (yilport.com). Ponta Delgada 10.0 m kept: the -12 m berth (565 m) allows 10.5 m (portosdosacores.pt), the port rule above is stricter. Praia da Vitoria 10.0 m now SOURCED: -12 m berth (~350 m), max. draught 10 m, max. length 270 m (portosdosacores.pt, Port of Praia da Vitoria page)"
+T_PER_TEU_VOY,12.0,Given or chosen,t per loaded TEU (Voyage_Model_A_Basic.py)
+BUNKER_PORT,0,Assumed,the port where the tanks are filled: Lisbon (ASSUMED)
+EUA,90.5,Given or chosen,"EUR per t CO2e (Voyage_Model_A_Basic.py, Nov 2026), constant prices"
+ETS_FREE_UNTIL,2030,Rule,[RULE] ETS Art. 12(3-b): no allowances for mainland - outermost region voyages to 2030
+ETS_SHARE,1.0,Rule,[RULE] then 100 %: voyages between ports of one Member State and stays in port
+FE_REF,91.16,Rule,"[RULE] gCO2e/MJ, FuelEU Art. 4(2)"
+FE_CUT,"{'2025': 2.0, '2030': 6.0, '2035': 14.5, '2040': 31.0, '2045': 62.0, '2050': 80.0}",Rule,"[RULE] % below FE_REF, Art. 4(2)"
+FE_LEG,"[0.5, 0.5, 0.5]",Rule,"[RULE] share of the energy of each leg: to or from an outermost region, Art. 2(1)(c)"
+FE_PORT,"[1.0, 1.0, 1.0]",Rule,"[RULE] share of the energy of the stay in each port, Art. 2(1)(a)"
+FE_FREE_UNTIL_LEG,"[0, 2029, 0]",Rule,[RULE] Art. 2(4): Portugal exempts the Azores inter-island routes to 2029 (0: none)
+FE_FREE_UNTIL_PORT,"[0, 2029, 2029]",Assumed,and the stays in the Azores ports (ASSUMED: the notice lists the routes)
+FE_PENALTY,2400.0,Rule,[RULE] EUR per t of VLSFO-equivalent and its MJ (Annex IV B); no multiplier
+FE_MJ_T,41000.0,Rule,[RULE] EUR per t of VLSFO-equivalent and its MJ (Annex IV B); no multiplier
+LCB_RANGE,"[-1.0, -2.0, -3.0, -4.0]",Given or chosen,"% L, the LCB of the hull: a design variable"
+TIE_MCR,0.005,Given or chosen,MCRs within 0.5 % of the least are tied: the most TEU is taken
+N_BUNKER_RANGE,"[1, 2, 3, 4]",Given or chosen,round voyages between LNG bunkerings (STU-D1.4)
+SHIP_JSON,'group8_ship.json',Given or chosen,"G8 (STU-D10, 7 Dec 2026): report.py writes our ship here, not over the course's frozen baseline_A.json (kept for the comparisons ""with the Baseline"", baseline.py)"
+REPORT_DOCX,'Group8_draft_report.docx',Given or chosen,"G8: the draft report of report_doc.py, in results/"
+D2_BOUNDS,False,Given or chosen,"G8 (STU-D6.1, 7 Dec 2026): True keeps LOA, B and D inside the 95 % prediction intervals of our D2 reference ships (d2_bounds.py); `python optimize.py --d2`"
+CII_WORST_2029,'C',Given or chosen,the worst CII rating accepted in the first year (an owner's target)
+HM_RANGE,"{'Fn': [0.0, 0.45], 'C_P': [0.55, 0.67], 'L/B': [6.0, 9.5], 'B/T': [3.0, 4.0]}",To be checked,Holtrop-Mennen's container ships (as compiled in the course notes; to check in the 1982/1984 papers)
+EPS_EEDI,"[0.0, 0.02, 0.04, 0.06, 0.08]",Given or chosen,epsilon-constraint: the least MCR with EEDI margin >= each value
+TORNADO,0.1,Given or chosen,+/- share for the sensitivity of the chosen ship
+TORNADO_STEP,{'ENGINE_LOAD': 0.05},Given or chosen,inputs with their own step: 0.90 x 1.10 = 0.99 is no engine margin
+TORNADO_INPUTS,"['PRICE_LNG_USD', 'PRICE_MGO_USD', 'EUA', 'CRANE_RATE', 'T_FIXED', 'SFOC_LNG', 'STEEL_PRICE', 'LABOUR_COST', 'OC_DAY_USD', 'DISCOUNT', 'SEA_POWER', 'ENGINE_LOAD', 'ETA0', 't_per_TEU']",Given or chosen,fuel prices and carbon

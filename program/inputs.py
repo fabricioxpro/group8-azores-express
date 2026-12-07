@@ -483,6 +483,9 @@ TIE_MCR = 0.005                   # MCRs within 0.5 % of the least are tied: the
 # The choice: the least installed power (MCR at the contract speed) among the feasible ships; for that hull, the
 # bunkering interval with the least RFR.
 N_BUNKER_RANGE = [1, 2, 3, 4]     # round voyages between LNG bunkerings (STU-D1.4)
+SHIP_JSON = "group8_ship.json"    # G8 (STU-D10, 7 Dec 2026): report.py writes our ship here, not over the course's
+                                  # frozen baseline_A.json (kept for the comparisons "with the Baseline", baseline.py)
+REPORT_DOCX = "Group8_draft_report.docx"   # G8: the draft report of report_doc.py, in results/
 D2_BOUNDS = False                 # G8 (STU-D6.1, 7 Dec 2026): True keeps LOA, B and D inside the 95 % prediction
                                   # intervals of our D2 reference ships (d2_bounds.py); `python optimize.py --d2`
 CII_WORST_2029 = "C"              # the worst CII rating accepted in the first year (an owner's target)

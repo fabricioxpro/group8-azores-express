@@ -96,3 +96,12 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 optimize_09_d2_bounds.txt: 0 feasible of 640. 359 outside the D2 bands; the 3 hulls inside them
                   (L 154.6 m, D 14.23 m, B 24.56 or 27.08 m) are all REJECTED by Stage 4 (GM below 0.30 m even with
                   the tanks full) and B 27.08 also has L/B 5.71 < 6.0 (H&M range)
+12  2026-12-07  STU-D7.6    d7_igf.py (new), IGF Code 5.3 check of the LNG tank location (d7_igf.py, with the  The course tank, 1.0 m
+                            lng_tank.py,     SOLAS II-1/7-1 p and r factors for 5.3.4, self-tested): the   from each side, fails
+                            inputs.py        course layout FAILS 5.3.3.1 (1.00 m < B/5 = 5.42 m) and      IGF 5.3.3.1
+                                             passes only by 5.3.4 (fCN 0.0020 < 0.04). New TANK_SIDE_IGF
+                                             = True [RULE]: the tank ends at least min(B/5, 11.5 m) from
+                                             the side (lng_tank.py), passing 5.3.3 directly (fCN 0.0008)
+                Moved on the D6 ship: tank 25.1 x 5.74 m -> 16.2 x 7.13 m (650 m3), centre +0.69 m, GM dep 0.749 ->
+                0.730 m; TEU, MCR, price, RFR 508, EEDI +5.9 %, CII C unchanged. main.py: near-tie pick back to version 10
+                (main_10_tank_igf.txt). Printout outputs/program/d7_igf_10.txt

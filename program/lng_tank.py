@@ -18,11 +18,12 @@ import inputs as I
 def tank(lng, B, D):
     net = lng / I.LNG_RHO
     volume = net / (I.LNG_FILL - I.LNG_HEEL)
-    length = B - 2 * I.TANK_SIDE
+    side = max(I.TANK_SIDE, min(B / 5, 11.5)) if I.TANK_SIDE_IGF else I.TANK_SIDE   # G8: IGF 5.3.3.1
+    length = B - 2 * side
     diameter = sqrt(4 * volume / (pi * length))
     bays = ceil((diameter + 2 * I.TANK_CLEAR_X) / I.bay)
     return dict(net=net, volume=volume, length=length, diameter=diameter, mass=I.TANK_T_M3 * volume,
-                z=D + I.TANK_SADDLE + diameter / 2, bays=bays)
+                z=D + I.TANK_SADDLE + diameter / 2, bays=bays, side=side)                # G8: + side
 
 
 def report(ship):

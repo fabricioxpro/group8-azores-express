@@ -166,6 +166,10 @@ LNG_HEEL = 0.05        # share of the tank left as heel, to keep it cold (ASSUME
 TANK_T_M3 = 0.5        # t of empty tank per m3 of tank volume (ASSUMED: no published figure found, check a maker)
 TANK_SIDE = 1.0        # m clear of each side (ASSUMED): the tank lies athwartships, its length the deck
                        # width less these
+TANK_SIDE_IGF = True   # G8 (STU-D7.6, 7 Dec 2026) [RULE] the tank ends at least B/5 or 11.5 m, whichever is less,
+                       # from the ship side: IGF Code 5.3.3.1 (deterministic). The course's 1.0 m fails it and passes only
+                       # by the alternative 5.3.4 (fCN 0.0020 < 0.04, d7_igf.py). Cost on the D6 ship: GM -0.02 m, no TEU,
+                       # no price change (the tank is shorter and fatter: 16.2 m x 7.13 m for 650 m3). False: the course
 TANK_CLEAR_X = 0.5     # m clear forward and aft of the tank, along the ship (ASSUMED)
 TANK_SADDLE = 1.0      # m from the deck to the bottom of the tank: the saddles (ASSUMED)
 

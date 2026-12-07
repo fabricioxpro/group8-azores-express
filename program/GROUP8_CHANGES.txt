@@ -88,3 +88,11 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              same numbers as the D2 tab). T not bounded (scantling vs design
                                              draught). D2_BOUNDS = False by default; python optimize.py --d2
                 Moved: nothing by default (flag off)
+    2026-12-07  STU-D6.1    (runs, no code)  D6 runs on our inputs (commit 5d8cd95), printouts in outputs/program/:
+                optimize_08_free.txt: 640 candidates, 128 feasible; chosen x = s_H 0.322, add_row 1, add_tier 0,
+                  N 2, LCB -4 %: L 180.8 x B 27.08 x D 11.33 m (Baseline A's hull), T 7.02 m, 22 bays, 9 rows,
+                  4 + 5 tiers, 1,611 TEU (110 lost to a 650 m3 tank), MCR 9,378 kW, RFR 508 EUR/TEU, price 49.00 M EUR,
+                  EEDI +5.9 %, CII C 2029 (binding, margin 0), GM 0.75 / 0.71 m, no ballast.
+                optimize_09_d2_bounds.txt: 0 feasible of 640. 359 outside the D2 bands; the 3 hulls inside them
+                  (L 154.6 m, D 14.23 m, B 24.56 or 27.08 m) are all REJECTED by Stage 4 (GM below 0.30 m even with
+                  the tanks full) and B 27.08 also has L/B 5.71 < 6.0 (H&M range)

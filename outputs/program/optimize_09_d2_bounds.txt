@@ -1,0 +1,12 @@
+D6. THE CHOICE OF BASELINE A
+GRID 640 candidates: 10 shares x 4 versions x bunkering every 1, 2, 3, 4 round voyages x LCB -1, -2, -3, -4 % L; contract speed 18.0 kn, operating speed 15.44 kn
+G8 D2 BOUNDS (95 % prediction intervals of the D2 ships): LOA 143.7-169.7 m, B 24.4-28.2 m, D 12.4-15.6 m; LOA = L / 0.955
+FAILED, by constraint (a candidate can fail several): closing 0, stability 281, capacity 5, EEDI 15, CII 0, HM range 230, ports 0, week 0, D2 bounds 359
+FEASIBLE 0 of 640
+  x (r t s_H n LCB)       MCR    P_op    TEU  lost  tank m3  calls/yr  price M   RFR  RFR_ship   EEDI margin  CII  trim m
+NO FEASIBLE CANDIDATE: relax a constraint or widen the grid.
+(715 s)
+
+real	11m54.761s
+user	11m50.258s
+sys	0m0.912s

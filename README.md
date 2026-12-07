@@ -17,6 +17,8 @@ This repository holds the **code and data** that reproduce the numbers in it.
 | `d3/` | D3 Rev 6; from now on the independent D5 cross-check | `d3_model.py` and the two course files it needs |
 | `d3/d3_3_power_chady/` | D3.3 power and propulsion (Chady) | Holtrop-Mennen, B-series propeller, X62DF engine choice, bow thruster, PTI, on the Rev 6 basis (18.5 kn); Word report. Base for SP02 |
 | `d3/d3_4_capacities_erica/` | D3.4 hold capacity (Erica) | Course-style Stages 1-3 (bays/rows/tiers, hold count, displacement) on the pre-Rev 6 basis (DWT 17,300 t, LNG hold); `hull_model.py` is a stand-in hull (Demo 8 file not included). History and D5 |
+| `sp02/` | SP02 Propulsion Matching | `sp02_propulsion.py` (B-series, WinGD X62DF-S2.0 layout field, light-running margin, PTO/PTI) on the D6 ship; printout, CSV, figures. About 19 min |
+| `sp07/` | SP07 Preliminary Stability Calculation | `sp07_stability.py` runs all of it (about 2 min): hull calculations and their checks, consumables and tanks with the tank and capacity plan, loading conditions and ballast plan, still-water SF/BM, GZ and IS Code 2008, BWM D-2. Printout `sp07_output.txt`, CSVs, figures |
 | `outputs/` | all | printouts of the runs quoted in the project doc |
 
 Later deliverables get their own folder (`d1/`, `d2/`, `d4/`, `d6/`, …).
@@ -30,6 +32,15 @@ cd program
 python checks/check_baseline.py   # about 40 s; PASS = course Baseline A reproduced
 python main.py                    # about 35 s; the design run
 python report.py                  # 10-16 min; results/ CSVs, figures, draft report .docx
+```
+
+## Run the specializations
+
+Both build the ship with the course program (they set their path to `../program`) and change none of its files.
+
+```
+cd sp02 && python sp02_propulsion.py   # about 19 min
+cd sp07 && python sp07_stability.py    # about 2 min; every SP07 module, writes sp07_output.txt
 ```
 
 `program/` started as the course files, copied unchanged from github.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026,

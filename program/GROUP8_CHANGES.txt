@@ -135,3 +135,16 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 SP02 on it: 5X62DF-S2.0, SMCR 9,584 kW at 107 rpm, B4-60, D 5.62 m, P/D 1.07, service 8,625 kW at
                 107.6 rpm, eta0 0.591 (assumed 0.589): loop closed. Top 19.26 kn. OPEN for SP07: tips 0.21 m out of
                 the water at the 5.69 m ballast draught; aft draught in ballast >= about 7.0 m needed
+17  2026-12-07  STU-SP07.1  ../sp07/         SP07 Preliminary Stability Calculation on the D6 ship (no      Specialization 2;
+                to SP07.7   (new, 8 files)   change to the program): hull calculations on the make_hull     Group 8 decisions
+                                             offsets (free trim, heel, buoyancy), consumables and tanks,   a-h of 7 Dec
+                                             loading conditions and ballast, SF/BM (UR S11A + S11), GZ and
+                                             IS Code 2008 Part A, BWM D-2. Run: cd sp07; python sp07_stability.py
+                Finding 1 (SP02 open issue closed): with all ballast pairs full the tips are 0.26 m under at the AP
+                (T_A 6.16 m; the 0.21 m "out" was at the mean draught). Plan (decision g): AP + all pairs except LOW 1,
+                HIGH 1, FP = 7,522 t: T_A 6.78 / 6.54 m, trim 2.66 / 2.32 m, T_mid 5.45 / 5.38 m (tanker guidance 5.62).
+                Finding 2: light containers 1,611 TEU x 8.07 t has GM -0.14 m; 1,005 t in DB 4-8 gives 0.32 / 0.30 m.
+                Finding 3: every loaded condition FAILS IS Code 2008 Part A 2.2 and 2.3 on the hull to the deck (deck
+                edge 17.5-19 deg, D 11.33 m, B/D 2.39; Stage 4 checks GM only). Decision h: ship kept; deck-cargo
+                limit 1,104 TEU x 10 t (85 %); 1,244 TEU with weathertight coamings and DB ballast. SF/BM within the
+                allowable (worst 86 %); W_min short of the S11A sagging wave (W >= 12.06 m3). Pumps 2 x 350 m3/h, UV.

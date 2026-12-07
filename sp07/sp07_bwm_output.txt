@@ -1,0 +1,8 @@
+STU-SP07.7 BALLAST WATER: BWM Convention D-2, treatment system and pump capacity
+  ballast tanks: 8,412 t (8,207 m3) in 68 tanks; port stays (voyage model): Lisbon 18.0 h, Ponta Delgada 17.9 h, Praia da Vitoria 12.1 h
+  service: LT condition DB ballast, shortest stay         1,005 t =    981 m3 in 60% of 12.1 h (Praia da Vitoria) ->   135 m3/h
+  design: seagoing ballast out while loading at Lisbon    7,522 t =  7,339 m3 in 60% of 18.0 h (Lisbon) ->   680 m3/h
+  PUMPS: 2 x 350 m3/h (total 700 m3/h); one pump alone moves the service case in 2.8 h
+  BWMS: filter + UV, rated 700 m3/h (treats at uptake and at discharge); power about 70 kW (ASSUMED 0.1 kW per m3/h, to be checked with a maker) in port, on the gensets (4 x 900 kW)
+  full exchange of all 8,412 t with both pumps: 11.7 h
+  APPLICABILITY: likely outside the Convention (Art. 3.2(b)/(d), flag dispensation); D-2 system fitted for trade, dry-docking and resale abroad (decision e)

@@ -254,6 +254,15 @@ BUFFER = 6.0                      # h kept spare in the week for delays (ASSUMED
 # G8 (STU-D4.1, 6 Dec 2026): LOAD, DISCH, CRANES, CRANE_RATE, TEU_PER_BOX, T_FIXED, BUFFER kept as the course values,
 # To be checked: to be replaced by sourced values for Lisbon, Ponta Delgada and Praia da Vitoria. They set V_OP
 # (Group 8 decision: fuel, costs, carbon and CII at V_OP). 20 moves/h -> 16.8 kn; buffer 12 h -> 16.3 kn
+# G8 (STU-D1.1/D4.1, 7 Dec 2026), sources checked; values unchanged:
+#   CRANES [3, 2, 2]: cranes AVAILABLE are sourced, the number working our ship is ASSUMED. Lisbon, Liscont
+#     (Alcantara, YILPORT): 5 ship-to-shore cranes (yilport.com, Liscont page) -> 3 on a 1,300 TEU feeder. Ponta
+#     Delgada: 3 mobile harbour cranes since the 2025 delivery (RTP Acores; Portos dos Acores tender 2023) -> 2.
+#     Praia da Vitoria: 2 mobile harbour cranes since the 2025 delivery (Portos dos Acores, PRR sheet "Aquisicao de
+#     grua movel", 2025; it had one before) -> 2. No STS gantry cranes in the Azores ports.
+#   CRANE_RATE 25 moves/h: ASSUMED, no terminal figure found. Below the maker's peak for a feeder-size mobile
+#     harbour crane (Liebherr LHM 180: up to 35 cycles/h), so a sustained gross rate; 20 moves/h in the D6 tornado.
+#   LOAD, DISCH, TEU_PER_BOX, T_FIXED, BUFFER: ASSUMED (no source found); in the D6 tornado.
 DAYS_OFF = 10                     # days a year out of service
 
 # ---- E2. PRICES AND TARIFFS, NOVEMBER 2026 (Voyage_Model_A_Basic.py, section D; date yours) --------------------------
@@ -416,12 +425,21 @@ CII_G5_YEAR0 = 2023               # G8 [RULE] y = 0 in 2023, the factor reaches 
 ECA_TIER3_CONTRACT = 2027         # [RULE] NOx Tier III for ships contracted from 1 Jan 2027 (in force 1 Sep 2027)
 ECA_SOX_YEAR = 2028               # [RULE] 0.10 % sulphur from 1 Sep 2028
 ECA_NM = [200.0, 0.0, 200.0]      # nm of each leg inside the ECA: the mainland EEZ, 200 nm (ASSUMED)
+                                  # G8 (STU-D7.5, 7 Dec 2026): [RULE] North-East Atlantic ECA, MEPC.407(84), adopted
+                                  # 1 May 2026, in force 1 Sep 2027, 0.10 % S from 1 Sep 2028: EEZs of the mainlands
+                                  # of PT, ES, FR, UK, IE, IS, FO, GL up to 200 nm. The Azores EEZ is not in it, so
+                                  # 200 nm of the Lisbon legs and none of Ponta Delgada - Praia da Vitoria
 MGO_S = 0.10                      # % sulphur of the gas oil, DMA (ASSUMED)
 TIER3_GAS_MODE = True             # the dual-fuel engine meets Tier III in gas mode (ASSUMED, check maker)
 
 # ---- C6. PORT DRAUGHTS (STU-D7.3), even keel ------------------------------------------------------------------------
 PORT_T_MAX = [14.5, 10.0, 10.0]   # m. Lisbon: Liscont berth 1 (Yilport). Ponta Delgada: over 10 m is restricted
                                   # manoeuvrability (port rules, Edital 01/2008). Praia da Vitoria: ASSUMED, to confirm
+                                  # G8 (STU-D1.1/D7.3, 7 Dec 2026), checked, values unchanged. Lisbon 14.5 m: Liscont
+                                  # berth 1, 400 m (yilport.com). Ponta Delgada 10.0 m kept: the -12 m berth (565 m)
+                                  # allows 10.5 m (portosdosacores.pt), the port rule above is stricter. Praia da
+                                  # Vitoria 10.0 m now SOURCED: -12 m berth (~350 m), max. draught 10 m, max. length
+                                  # 270 m (portosdosacores.pt, Port of Praia da Vitoria page)
 T_PER_TEU_VOY = 12.0              # t per loaded TEU (Voyage_Model_A_Basic.py)
 BUNKER_PORT = 0                   # the port where the tanks are filled: Lisbon (ASSUMED)
 

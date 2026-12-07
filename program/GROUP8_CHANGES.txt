@@ -71,3 +71,12 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 44.77 M EUR, RFR 509) to version 00 (s_H 0.367, B 24.56 m, 8,498 kW, 51.04 M EUR, RFR 517): a
                 1 kW difference (it was 3 kW the other way). Least power is nearly flat over these hulls: D6 to
                 break ties by RFR. Version 10 itself: STABLE, GM 0.66 m, RFR 509 EUR/TEU
+10  2026-12-07  STU-D1.1,   inputs.py        Sources for the port inputs, values unchanged: cranes        Step 3 closed: every
+                D4.1,                        available (Liscont 5 STS; Ponta Delgada 3 and Praia da       port input sourced or
+                D7.3,                        Vitoria 2 mobile harbour cranes since 2025) vs cranes on     tagged ASSUMED for the
+                D7.5                         our ship (ASSUMED 3/2/2); CRANE_RATE 25 ASSUMED (maker's      D6 tornado
+                                             peak 35 cycles/h); PORT_T_MAX Praia da Vitoria 10.0 m now
+                                             sourced (port authority, -12 m berth), Ponta Delgada 10.0 m
+                                             kept (port rule stricter than the 10.5 m berth); ECA_NM 200 nm
+                                             now [RULE] (MEPC.407(84), mainland EEZs only, not the Azores)
+                Moved: nothing (main.py output identical to main_07)

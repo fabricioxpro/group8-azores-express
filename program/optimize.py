@@ -59,6 +59,9 @@ def judge(r, ev):
     m["HM range"] = min(min(v - lo, hi - v) / (hi - lo) for k, v in hm.items() for lo, hi in [I.HM_RANGE[k]])
     m["ports"] = min(min(pt["limit"] - pt["arr"], pt["limit"] - pt["dep"]) / pt["limit"] for pt in c["ports"])
     m["week"] = (I.V - I.V_OP) / I.V
+    if I.D2_BOUNDS:                                         # G8 (STU-D6.1): LOA, B, D inside the D2 bands
+        from d2_bounds import margin
+        m["D2 bounds"] = margin(ship)
     return m, [k for k, v in m.items() if v < 0]
 
 
@@ -181,6 +184,11 @@ def report(rows, light, best, eps, torn):
           f"x LCB {', '.join(f'{v:+.0f}' for v in I.LCB_RANGE)} % L; "
           f"contract speed {I.V:.1f} kn, operating speed {I.V_OP:.2f} kn")
     names = ["closing", "stability", "capacity", "EEDI", "CII", "HM range", "ports", "week"]
+    if I.D2_BOUNDS:                                         # G8: the D2 bands, printed with the run
+        from d2_bounds import BOUNDS, LPP_LOA
+        names.append("D2 bounds")
+        print("G8 D2 BOUNDS (95 % prediction intervals of the D2 ships): " + ", ".join(
+            f"{k} {lo:.1f}-{hi:.1f} m" for k, (lo, mid, hi) in BOUNDS.items()) + f"; LOA = L / {LPP_LOA}")
     print("FAILED, by constraint (a candidate can fail several): " + ", ".join(
         f"{k} {sum(1 for q in rows if k in q['failed'])}" for k in names))
     feas = [q for q in rows if q["feasible"]]
@@ -239,6 +247,9 @@ def report(rows, light, best, eps, torn):
 
 
 if __name__ == "__main__":
+    import sys
+    if "--d2" in sys.argv:                                  # G8 (STU-D6.1): the run inside the D2 bounds
+        I.D2_BOUNDS = True
     t0 = time.time()
     rows = sweep()
     light, best = choose(rows)

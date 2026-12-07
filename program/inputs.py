@@ -479,6 +479,8 @@ TIE_MCR = 0.005                   # MCRs within 0.5 % of the least are tied: the
 # The choice: the least installed power (MCR at the contract speed) among the feasible ships; for that hull, the
 # bunkering interval with the least RFR.
 N_BUNKER_RANGE = [1, 2, 3, 4]     # round voyages between LNG bunkerings (STU-D1.4)
+D2_BOUNDS = False                 # G8 (STU-D6.1, 7 Dec 2026): True keeps LOA, B and D inside the 95 % prediction
+                                  # intervals of our D2 reference ships (d2_bounds.py); `python optimize.py --d2`
 CII_WORST_2029 = "C"              # the worst CII rating accepted in the first year (an owner's target)
 HM_RANGE = {"Fn": (0.0, 0.45), "C_P": (0.55, 0.67), "L/B": (6.0, 9.5), "B/T": (3.0, 4.0)}   # Holtrop-Mennen's
                                   # container ships (as compiled in the course notes; to check in the 1982/1984 papers)

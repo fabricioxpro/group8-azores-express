@@ -80,3 +80,11 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              kept (port rule stricter than the 10.5 m berth); ECA_NM 200 nm
                                              now [RULE] (MEPC.407(84), mainland EEZs only, not the Azores)
                 Moved: nothing (main.py output identical to main_07)
+11  2026-12-07  STU-D2.2,   d2_bounds.py     Optional D6 constraint "D2 bounds": LOA (= L / 0.955) and B  Group 8 decision 7 Dec:
+                D6.1        (new),           inside the 95 % prediction intervals of our D2 ships at     two D6 runs, free and
+                            optimize.py,     1,300 TEU (143.7-169.7 m, 24.4-28.3 m), D at the D2 target   within the D2 bounds
+                            inputs.py        DWT0 17,333 t (12.4-15.6 m). Fits made from
+                                             ../d2/d2_reference_ships.csv as in d2_regressions.py (checked:
+                                             same numbers as the D2 tab). T not bounded (scantling vs design
+                                             draught). D2_BOUNDS = False by default; python optimize.py --d2
+                Moved: nothing by default (flag off)

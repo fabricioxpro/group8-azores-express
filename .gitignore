@@ -6,3 +6,6 @@ Thumbs.db
 .vscode/
 .idea/
 outputs/check.txt
+
+# figures written by scripts when run (e.g. d3/d3_3_power_chady)
+figures/

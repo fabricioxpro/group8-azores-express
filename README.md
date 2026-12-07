@@ -12,7 +12,11 @@ This repository holds the **code and data** that reproduce the numbers in it.
 | Folder | Deliverable | Contents |
 |---|---|---|
 | `program/` | **Backbone** (D3, D4, D6, D7, D10 report) | Course program Stages 1–4 v5.1, imported unmodified, then our changes as commits |
+| `d1/` | D1 Design Basis | `d1_route_distances.py`: great-circle and waypoint route distances (1,703.3 / 1,710.7 nm per round voyage) |
+| `d2/` | D2 Reference Ships | `d2_reference_ships.csv` (12 ships), `d2_regressions.py` (fits and 95 % prediction intervals, Papanikolaou App. A.3), `d2_regressions.png`. Run from inside `d2/` |
 | `d3/` | D3 Rev 6; from now on the independent D5 cross-check | `d3_model.py` and the two course files it needs |
+| `d3/d3_3_power_chady/` | D3.3 power and propulsion (Chady) | Holtrop-Mennen, B-series propeller, X62DF engine choice, bow thruster, PTI, on the Rev 6 basis (18.5 kn); Word report. Base for SP02 |
+| `d3/d3_4_capacities_erica/` | D3.4 hold capacity (Erica) | Course-style Stages 1-3 (bays/rows/tiers, hold count, displacement) on the pre-Rev 6 basis (DWT 17,300 t, LNG hold); `hull_model.py` is a stand-in hull (Demo 8 file not included). History and D5 |
 | `outputs/` | all | printouts of the runs quoted in the project doc |
 
 Later deliverables get their own folder (`d1/`, `d2/`, `d4/`, `d6/`, …).

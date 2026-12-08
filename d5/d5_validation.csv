@@ -1,15 +1,15 @@
 quantity,unit,n,a,b,R2,fit,ours,error,scatter,d2_min,d2_max,verdict,note
-length L_BP,m,5,26.3328,0.2435,0.8724,158.9841,180.8000,0.1372,0.0234,145.2000,164.0000,"OUTSIDE the scatter, outside the D2 range",L_BP (published for 5 ships)
-beam B,m,12,5.6979,0.2130,0.7274,27.4754,27.0820,-0.0143,0.0321,24.5000,28.4000,inside the scatter,
-depth D,m,8,8.7038,0.0662,0.0739,14.1886,11.3260,-0.2018,0.0543,12.5000,14.8000,"OUTSIDE the scatter, outside the D2 range",
-draught T (summer/scantling),m,10,4.5879,0.0988,0.0840,9.5137,7.0254,-0.2615,0.0789,8.1000,10.5000,"OUTSIDE the scatter, outside the D2 range",refs: summer; ours: summer = design
-draught T (design),m,6,4.9055,0.0747,0.2350,8.5184,7.0254,-0.1753,0.0347,8.0000,8.7500,"OUTSIDE the scatter, outside the D2 range",refs: design draught
-deadweight DWT (summer),t,12,12.7695,1.0045,0.7606,21261.0704,13518.2931,-0.3642,0.1462,12265.0000,24420.0000,OUTSIDE the scatter,
-MCR at 18 kn,kW,7,21808.0102,-0.0948,0.0112,10830.0914,9623.1830,-0.1114,0.2088,8570.7188,14169.6000,inside the scatter,refs' MCR x (18/V)^3
-Admiralty constant DWT^(2/3) V^3 / MCR,-,7,,,,411.0710,343.9115,-0.1634,0.2171,235.6534,505.9000,inside the scatter,"mean of the D2 ships, not a fit"
-light ship per TEU (vs R02 only),t/TEU,1,,,,6.2892,5.4285,-0.1369,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
-light ship / (L B D) (vs R02 only),t/m3,1,,,,0.1327,0.1577,0.1880,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
-light ship / displacement (design) (vs R02 only),-,1,,,,0.3564,0.3928,0.1021,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
-displacement per TEU (design) (vs R02 only),t/TEU,1,,,,17.6463,13.8208,-0.2168,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
-installed genset power per reefer plug,kWe/plug,2,,,,12.3263,12.0000,-0.0265,,11.5154,13.1371,2 ships: To be checked,"R02, R12"
-newbuilding price,MUSD,4,,,,29.2500,54.0189,0.8468,,25.0000,34.0000,OUTSIDE the D2 range,"mean of 4 prices (2 proxies, 2 estimates), not escalated"
+length L_BP,m,12,13.9927,0.3303,0.8345,153.5547,180.8000,0.1774,0.0327,129.5000,169.0000,"OUTSIDE the scatter, outside the D2 range",L_BP (published for 5 ships)
+beam B,m,13,5.8275,0.2101,0.7146,26.7490,27.0820,0.0124,0.0312,24.5000,28.4000,inside the scatter,
+depth D,m,12,2.8696,0.2149,0.2347,13.6367,11.8801,-0.1288,0.0887,11.0000,14.8000,OUTSIDE the scatter,
+draught T (summer/scantling),m,13,3.0650,0.1536,0.2065,9.3406,7.0113,-0.2494,0.0722,8.1000,10.5000,"OUTSIDE the scatter, outside the D2 range",refs: summer; ours: summer = design
+draught T (design),m,6,4.9055,0.0747,0.2350,8.4349,7.0113,-0.1688,0.0347,8.0000,8.7500,"OUTSIDE the scatter, outside the D2 range",refs: design draught
+deadweight DWT (summer),t,13,13.6311,0.9963,0.7524,18740.4978,13517.8685,-0.2787,0.1415,12265.0000,24420.0000,OUTSIDE the scatter,
+MCR at 18 kn,kW,8,23576.3113,-0.1057,0.0152,10950.8009,9609.5114,-0.1225,0.1891,8570.7188,14169.6000,inside the scatter,refs' MCR x (18/V)^3
+Admiralty constant DWT^(2/3) V^3 / MCR,-,8,,,,417.9936,344.3936,-0.1761,0.2031,235.6534,505.9000,inside the scatter,"mean of the D2 ships, not a fit"
+light ship per TEU (vs R02 only),t/TEU,1,,,,6.2892,6.1574,-0.0210,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
+light ship / (L B D) (vs R02 only),t/m3,1,,,,0.1327,0.1495,0.1259,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
+light ship / displacement (design) (vs R02 only),-,1,,,,0.3564,0.3914,0.0982,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
+displacement per TEU (design) (vs R02 only),t/TEU,1,,,,17.6463,15.7316,-0.1085,,,,1 ship: To be checked,"R02 Tropic Hope, RINA Significant Ships 2018"
+installed genset power per reefer plug,kWe/plug,4,,,,11.5351,12.0000,0.0403,,10.4878,13.1371,2 ships: To be checked,"R02, R12"
+newbuilding price,MUSD,4,,,,29.2500,53.8336,0.8405,,25.0000,34.0000,OUTSIDE the D2 range,"mean of 4 prices (2 proxies, 2 estimates), not escalated"

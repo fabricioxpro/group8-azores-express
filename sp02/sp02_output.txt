@@ -1,43 +1,43 @@
-SP02 PROPULSION MATCHING, D6 ship 180.8 x 27.08 x 11.33 m, T 7.03 m (ballast 5.69 m); course MCR 9,623 kW (eta0 0.589 assumed); propeller D 5.62 m (DP_T 0.8 x T), Z 4, AE/A0 0.604 (Keller, course)
+SP02 PROPULSION MATCHING, D6 ship 180.8 x 27.08 x 11.88 m, T 7.01 m (ballast 6.02 m); course MCR 9,610 kW (eta0 0.589 assumed); propeller D 5.61 m (DP_T 0.8 x T), Z 4, AE/A0 0.606 (Keller, course)
 
 SP02.1 RESISTANCE (course Holtrop-Mennen on our hull) and the course Baseline A (baseline_A.json)
   V kn   Fn     RT kN  RF(1+k1)   RW    PE kW    w      t     etaR   PB kW (eta0 0.589) | Baseline A PE   PB
-    10  0.121   170.3    134.4     0.3      876  0.302  0.170  1.010    1,230        |       870   1,203
-    11  0.133   204.5    160.7     1.0    1,157  0.301  0.170  1.010    1,630        |     1,150   1,596
-    12  0.146   242.4    189.2     2.4    1,496  0.300  0.170  1.010    2,114        |     1,486   2,070
-    13  0.158   284.4    219.8     5.3    1,902  0.299  0.170  1.010    2,695        |     1,889   2,641
-    14  0.170   331.0    252.6    10.0    2,384  0.299  0.170  1.010    3,387        |     2,368   3,323
-    15  0.182   384.3    287.5    18.5    2,965  0.298  0.170  1.010    4,226        |     2,944   4,148
-    16  0.194   441.8    324.6    28.7    3,636  0.297  0.170  1.010    5,199        |     3,610   5,108
-    17  0.206   512.3    363.7    49.0    4,480  0.297  0.170  1.010    6,428        |     4,447   6,322
-    18  0.218   590.2    404.9    74.3    5,466  0.296  0.170  1.010    7,873        |     5,420   7,744
-    19  0.230   665.4    448.2    94.0    6,504  0.296  0.170  1.010    9,404        |     6,448   9,258
-    20  0.243   756.5    493.6   127.0    7,784  0.295  0.170  1.010   11,303        |     7,721  11,149
-    21  0.255   883.1    541.0   192.8    9,540  0.295  0.170  1.010   13,934        |         -       -
+    10  0.121   170.1    134.3     0.3      875  0.302  0.170  1.010    1,229        |       870   1,203
+    11  0.133   204.3    160.5     1.0    1,156  0.301  0.170  1.010    1,628        |     1,150   1,596
+    12  0.146   242.2    189.0     2.4    1,495  0.300  0.170  1.010    2,111        |     1,486   2,070
+    13  0.158   284.2    219.6     5.3    1,900  0.300  0.170  1.010    2,691        |     1,889   2,641
+    14  0.170   330.7    252.3    10.0    2,382  0.299  0.170  1.010    3,383        |     2,368   3,323
+    15  0.182   383.9    287.2    18.5    2,963  0.298  0.170  1.010    4,220        |     2,944   4,148
+    16  0.194   441.4    324.2    28.6    3,633  0.298  0.170  1.010    5,192        |     3,610   5,108
+    17  0.206   511.8    363.3    49.0    4,476  0.297  0.170  1.010    6,420        |     4,447   6,322
+    18  0.218   589.6    404.5    74.1    5,460  0.296  0.170  1.010    7,862        |     5,420   7,744
+    19  0.230   664.7    447.8    93.7    6,497  0.296  0.170  1.010    9,390        |     6,448   9,258
+    20  0.243   755.7    493.1   126.7    7,775  0.295  0.170  1.010   11,288        |     7,721  11,149
+    21  0.255   882.1    540.4   192.4    9,530  0.295  0.170  1.010   13,915        |         -       -
 
 SP02.3 OPTIMUM B-SERIES PROPELLER per condition (D fixed, rpm free)
-  trial (ballast T, calm, 100 % MCR)         V 19.57 kn, T 5.69 m, Th 814 kN, VA 7.01 m/s -> P/D 0.93, J 0.606, eta0 0.611, 123 rpm, P_B 9,352 kW
-  service (design T, sea margin, 18.0 kn)    V 18.00 kn, T 7.03 m, Th 782 kN, VA 6.52 m/s -> P/D 0.91, J 0.579, eta0 0.598, 120 rpm, P_B 8,532 kW
-  top (design T, calm, 100 % MCR)            V 19.13 kn, T 7.03 m, Th 815 kN, VA 6.93 m/s -> P/D 0.93, J 0.602, eta0 0.608, 123 rpm, P_B 9,284 kW
+  trial (ballast T, calm, 100 % MCR)         V 19.41 kn, T 6.02 m, Th 816 kN, VA 6.95 m/s -> P/D 0.93, J 0.602, eta0 0.608, 123 rpm, P_B 9,339 kW
+  service (design T, sea margin, 18.0 kn)    V 18.00 kn, T 7.01 m, Th 782 kN, VA 6.51 m/s -> P/D 0.91, J 0.578, eta0 0.597, 121 rpm, P_B 8,528 kW
+  top (design T, calm, 100 % MCR)            V 19.13 kn, T 7.01 m, Th 814 kN, VA 6.93 m/s -> P/D 0.93, J 0.601, eta0 0.608, 123 rpm, P_B 9,279 kW
 
-SP02.4-6 DESIGN: 5X62DF-S2.0, SMCR 9,584 kW at 107.0 rpm (field at that rpm: 8,694-10,452 kW); course MCR (eta0 0.589) 9,623 kW
-  propeller: B4-60, D 5.62 m, P/D 1.071
-  service 18.0 kn with sea margin: 8,625 kW = 90% SMCR at 107.6 rpm, J 0.647, eta0 0.591
-  top (calm, clean, design T) at SMCR: 19.26 kn, 112.3 rpm, eta0 0.603; light-running margin 5.0% (MAN ES advice 4-7 %)
-  service on the layout curve? 8,625 kW vs 9,735 kW on the curve at 107.6 rpm: the margin left for fouling and ageing
-  trial (ballast T 5.69 m, calm) at SMCR: 19.66 kn, 112.5 rpm (+5.2% on n_M)
+SP02.4-6 DESIGN: 5X62DF-S2.0, SMCR 9,584 kW at 107.0 rpm (field at that rpm: 8,694-10,452 kW); course MCR (eta0 0.589) 9,610 kW
+  propeller: B4-61, D 5.61 m, P/D 1.075
+  service 18.0 kn with sea margin: 8,626 kW = 90% SMCR at 107.6 rpm, J 0.648, eta0 0.591
+  top (calm, clean, design T) at SMCR: 19.26 kn, 112.3 rpm, eta0 0.602; light-running margin 5.0% (MAN ES advice 4-7 %)
+  service on the layout curve? 8,626 kW vs 9,736 kW on the curve at 107.6 rpm: the margin left for fouling and ageing
+  trial (ballast T 6.02 m, calm) at SMCR: 19.51 kn, 112.3 rpm (+5.0% on n_M)
   sensitivity to the propeller diameter (service 18.0 kn, sea margin, at 107 rpm SMCR):
     D/T    D m    P/D    eta0   SMCR kW  | B-series optimum: rpm  eta0 | tip immersion, ballast T
-    0.70   4.92  1.625* 0.513   10,901  |               156  0.556 |  0.53 m
-    0.75   5.27  1.342  0.546   10,314  |               136  0.578 |  0.16 m
-    0.80   5.62  1.138  0.586    9,665  |               120  0.598 | -0.21 m
-    0.85   5.97  0.988  0.615    9,259  |               107  0.615 | -0.58 m
-    * outside the B-series range; course eta0 0.589 assumed (STU-D3.3), MCR 9,623 kW
-  layout field at the service rpm: 8,739-10,507 kW; service point inside
+    0.70   4.91  1.633* 0.513   10,892  |               156  0.556 |  0.87 m
+    0.75   5.26  1.348  0.545   10,319  |               137  0.578 |  0.50 m
+    0.80   5.61  1.143  0.585    9,668  |               121  0.597 |  0.13 m
+    0.85   5.96  0.992  0.614    9,256  |               107  0.615 | -0.24 m
+    * outside the B-series range; course eta0 0.589 assumed (STU-D3.3), MCR 9,610 kW
+  layout field at the service rpm: 8,740-10,507 kW; service point inside
   gas and diesel mode: same rating field (WinGD: max. values of gas/diesel mode); gas mode from 10% power = 958 kW; start/stop in diesel mode. SFOC at R1: gas 142.2 g LNG/kWh (BSEC 6982 kJ/kWh) + 1.0 g/kWh pilot; diesel 178.3 g/kWh; course SFOC_LNG 147.0
 
-SP02.7 PTO at V_OP 15.44 kn: propulsion 5,046 kW at 90.5 rpm + PTO 1,781 kW electric (sea load 1,781 kW) / 0.95 = ME 6,920 kW (72% SMCR); field max at that rpm 8,832 kW
+SP02.7 PTO at V_OP 15.44 kn: propulsion 5,047 kW at 90.5 rpm + PTO 1,781 kW electric (sea load 1,781 kW) / 0.95 = ME 6,922 kW (72% SMCR); field max at that rpm 8,832 kW
      PTI get-home (target 7-8 kn, ASSUMED), sea margin on, from the gensets (4 x 900 kW at 85%), motor 2,000 kW:
        4 gensets, all sea loads on                shaft  1,215 kW -> 9.6 kn at 56 rpm
        3 gensets (one standby), all sea loads on  shaft    488 kW -> 7.0 kn at 41 rpm
-       3 gensets, reefers off                     shaft  1,742 kW -> 10.9 kn at 64 rpm
+       3 gensets, reefers off                     shaft  1,742 kW -> 10.9 kn at 63 rpm

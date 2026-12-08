@@ -308,7 +308,7 @@ def plot(res, path, title):
     for c, a in res:
         tag = c["name"].split()[0]
         col, ls = sty.get(tag, ("k", ":"))
-        short = {"HOM": "homogeneous 1,300 TEU x 10 t", "LT": "light containers 1,611 TEU x 8.07 t",
+        short = {"HOM": "homogeneous 1,300 TEU x 10 t", "LT": "light containers " + c["name"].split(": ")[-1].split(",")[0],   # G8 8 Dec: from the condition, not fixed
                  "BAL": "ballast", "LIM": "deck limit " + c["name"].split("limit ")[-1].split(",")[0]}[tag[:-2]]
         lab = f"{tag} {short}: {'PASS' if a['ok'] else 'FAIL'}"
         axx = bx if tag.startswith("BAL") else ax

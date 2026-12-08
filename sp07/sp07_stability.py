@@ -1,6 +1,6 @@
 """sp07_stability.py : SP07 Preliminary Stability Calculation, Group 8 Azores Express (STU-SP07.1 to SP07.7)
 
-G8 (7 Dec 2026). Runs every SP07 module on the D6 ship (x = s_H 0.322, add_row 1, add_tier 0, n_bunker 2, LCB -4 %)
+G8 (7 Dec 2026). Runs every SP07 module on the D6 ship (x = s_H 0.344 since 8 Dec h_DB = B/20; was 0.322, add_row 1, add_tier 0, n_bunker 2, LCB -4 %)
 and writes sp07_output.txt (all printouts), the CSVs and the figures next to itself. About 2 minutes (most of it the
 deck-cargo limit of SP07.6). Run from this folder:  python sp07_stability.py
 

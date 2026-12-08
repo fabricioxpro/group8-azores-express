@@ -1,11 +1,11 @@
 item,per_voyage,between_bunkerings,reserve,departure,arrival,rho,volume_needed,source
-LNG (main engine gas mode + bow thruster),116.86819467929159,233.73638935858318,35.060458403787464,268.79684776237065,26.879684776237067,0.45,621.2193814952566,deadweight.py: SFOC_LNG 147.0 g/kWh x (P + PTO) x sea h; on board 2.3 voyages (N 2 + reserve 0.3); + heel 14.9 t kept in the tank (LNG_HEEL 0.05) [GIVEN program]
-MGO (pilot fuel + gensets),18.86810614991978,37.73621229983956,5.660431844975932,43.39664414481549,4.3396644144815495,0.85,53.097070483068364,deadweight.py: pilot 1.0 g/kWh + gensets in port and manoeuvring; 2.3 voyages [GIVEN program]
-"HFO back-up (ULSFO, diesel mode)",141.75237490692305,141.75237490692305,0.0,141.75237490692305,141.75237490692305,0.95,155.18154726652628,"one round voyage in diesel mode, carried full, not burnt (Key decisions, Reserves) [ASSUMED]"
-Lubricating oil,5.429452033168455,10.85890406633691,1.628835609950535,12.487739676287445,1.2487739676287446,0.9,14.430276959265491,LUB_SHARE 0.04 of the fuel (Papanikolaou 2.15.7: 3-5 %) [ASSUMED program]
+LNG (main engine gas mode + bow thruster),116.75208273318084,233.50416546636168,35.02562481995423,268.5297902863159,26.852979028631594,0.45,620.6021819950412,deadweight.py: SFOC_LNG 147.0 g/kWh x (P + PTO) x sea h; on board 2.3 voyages (N 2 + reserve 0.3); + heel 14.9 t kept in the tank (LNG_HEEL 0.05) [GIVEN program]
+MGO (pilot fuel + gensets),18.865571603787476,37.73114320757495,5.659671481136236,43.39081468871119,4.339081468871119,0.85,53.08993797207017,deadweight.py: pilot 1.0 g/kWh + gensets in port and manoeuvring; 2.3 voyages [GIVEN program]
+"HFO back-up (ULSFO, diesel mode)",141.61153980493975,141.61153980493975,0.0,141.61153980493975,141.61153980493975,0.95,155.02736989172354,"one round voyage in diesel mode, carried full, not burnt (Key decisions, Reserves) [ASSUMED]"
+Lubricating oil,5.424706173478733,10.849412346957466,1.6274118520436183,12.476824199001085,1.2476824199001086,0.9,14.417663518845698,LUB_SHARE 0.04 of the fuel (Papanikolaou 2.15.7: 3-5 %) [ASSUMED program]
 Fresh water,19.845,39.69,5.953499999999998,45.643499999999996,4.56435,1.0,47.46924,0.135 t/person/day x 21 persons x 16.1 days (Lecture 3.1) [GIVEN program]
 Provisions,1.4699999999999998,2.9399999999999995,0.44099999999999984,3.3809999999999993,0.33809999999999996,,0.0,0.01 t/person/day x 21 x 16.1 days [GIVEN program]
 Crew and effects,2.835,2.835,0.0,2.835,2.835,,0.0,0.135 t/person x 21 [GIVEN program]
-Sludge (oil residue),1.9845332486969227,1.9845332486969227,0.0,0.0,1.9845332486969227,0.95,2.0889823670493923,MEPC.1/Circ.867: V1 = K1 C D = 0.01 x 29.8 t/d (diesel mode) x 7 d = 2.09 m3; tank 4.0 m3 [RULE + ASSUMED]
+Sludge (oil residue),1.9825615572691566,1.9825615572691566,0.0,0.0,1.9825615572691566,0.95,2.086906902388586,MEPC.1/Circ.867: V1 = K1 C D = 0.01 x 29.8 t/d (diesel mode) x 7 d = 2.09 m3; tank 4.0 m3 [RULE + ASSUMED]
 Sewage (black water),4.41,4.41,0.0,0.0,4.41,1.0,5.5125,21 x 70 L/day x 3 days held (port stays); treatment plant at sea (MARPOL IV Reg. 11) [ASSUMED]
 Bilge water,5.0,5.0,0.0,0.0,5.0,1.0,10.0,"holding tank (MEPC.1/Circ.642 IBTS), half full at arrival [ASSUMED]"

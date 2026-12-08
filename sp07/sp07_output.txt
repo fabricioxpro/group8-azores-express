@@ -3,60 +3,60 @@ SP07 Preliminary Stability Calculation, Group 8 Azores Express (sp07_stability.p
 ======================================================================================================================
 sp07_check_hull.py
 ======================================================================================================================
-Ship: L 180.80  B 27.082  D 11.326  T 7.025 m;  hull stations 1221, waterlines to the deck 173
+Ship: L 180.80  B 27.082  D 11.880  T 7.011 m;  hull stations 1221, waterlines to the deck 173
 
 1. Upright, even keel, against make_hull.hydrostatics
- T = 7.03 m -> grid waterline 7.0254 m (course V at 7.03 m short by 0.0 m3 = AWP x gap 0.0 m3: its truncation, not ours)
-  V [m3]                             ours   21616.7888  course   21616.7888  diff    +0.0000      (tol 64.8503664331462) PASS
+ T = 7.01 m -> grid waterline 7.0113 m (course V at 7.01 m short by 0.0 m3 = AWP x gap 0.0 m3: its truncation, not ours)
+  V [m3]                             ours   21566.0373  course   21566.0373  diff    +0.0000      (tol 64.69811192595232) PASS
   LCB [m from AP]                    ours      83.1680  course      83.1680  diff    +0.0000 m    (tol 0.1) PASS
-  KB [m]                             ours       3.8464  course       3.8464  diff    +0.0000 m    (tol 0.02) PASS
-  BM [m]                             ours       9.5996  course       9.5996  diff    +0.0000 m    (tol 0.05) PASS
-  AWP [m2]                           ours    3924.2741  course    3924.2741  diff    +0.0000      (tol 19.621370672322257) PASS
-  LCF [m from AP]                    ours      76.9427  course      76.9427  diff    +0.0000 m    (tol 0.15) PASS
-  BM_L [m]                           ours     345.7043  course     345.7043  diff    +0.0000 m    (tol 3.457043237126714) PASS
- T = 5.69 m -> grid waterline 5.6593 m (course V at 5.69 m short by 108.9 m3 = AWP x gap 108.9 m3: its truncation, not ours)
-  V [m3]                             ours   16530.9116  course   16530.9116  diff    +0.0000      (tol 49.592734741365746) PASS
-  LCB [m from AP]                    ours      84.4057  course      84.4057  diff    +0.0000 m    (tol 0.1) PASS
-  KB [m]                             ours       3.0749  course       3.0749  diff    +0.0000 m    (tol 0.02) PASS
-  BM [m]                             ours      10.8387  course      10.8387  diff    +0.0000 m    (tol 0.05) PASS
-  AWP [m2]                           ours    3545.0011  course    3545.0011  diff    +0.0000      (tol 17.72500560145306) PASS
-  LCF [m from AP]                    ours      81.6163  course      81.6163  diff    +0.0000 m    (tol 0.15) PASS
-  BM_L [m]                           ours     352.3226  course     352.3226  diff    +0.0000 m    (tol 3.523226248797844) PASS
- T = 9.00 m -> grid waterline 8.9741 m (course V at 9.00 m short by 111.5 m3 = AWP x gap 111.5 m3: its truncation, not ours)
-  V [m3]                             ours   29702.1816  course   29702.1816  diff    +0.0000      (tol 89.10654471365554) PASS
-  LCB [m from AP]                    ours      81.1148  course      81.1148  diff    +0.0000 m    (tol 0.1) PASS
-  KB [m]                             ours       4.9808  course       4.9808  diff    +0.0000 m    (tol 0.02) PASS
-  BM [m]                             ours       8.0262  course       8.0262  diff    +0.0000 m    (tol 0.05) PASS
-  AWP [m2]                           ours    4300.9275  course    4300.9275  diff    +0.0000      (tol 21.504637308779845) PASS
-  LCF [m from AP]                    ours      76.0148  course      76.0148  diff    +0.0000 m    (tol 0.15) PASS
-  BM_L [m]                           ours     321.9492  course     321.9492  diff    +0.0000 m    (tol 3.219492314810618) PASS
+  KB [m]                             ours       3.8390  course       3.8390  diff    +0.0000 m    (tol 0.02) PASS
+  BM [m]                             ours       9.6197  course       9.6197  diff    +0.0000 m    (tol 0.05) PASS
+  AWP [m2]                           ours    3923.7185  course    3923.7185  diff    +0.0000      (tol 19.61859265994362) PASS
+  LCF [m from AP]                    ours      76.9365  course      76.9365  diff    +0.0000 m    (tol 0.15) PASS
+  BM_L [m]                           ours     346.4093  course     346.4093  diff    +0.0000 m    (tol 3.464093221120565) PASS
+ T = 5.69 m -> grid waterline 5.6480 m (course V at 5.69 m short by 149.2 m3 = AWP x gap 149.2 m3: its truncation, not ours)
+  V [m3]                             ours   16491.2969  course   16491.2969  diff    +0.0000      (tol 49.473890845354376) PASS
+  LCB [m from AP]                    ours      84.4073  course      84.4073  diff    +0.0000 m    (tol 0.1) PASS
+  KB [m]                             ours       3.0689  course       3.0689  diff    +0.0000 m    (tol 0.02) PASS
+  BM [m]                             ours      10.8604  course      10.8604  diff    +0.0000 m    (tol 0.05) PASS
+  AWP [m2]                           ours    3544.1760  course    3544.1760  diff    +0.0000      (tol 17.720879806618665) PASS
+  LCF [m from AP]                    ours      81.6141  course      81.6141  diff    +0.0000 m    (tol 0.15) PASS
+  BM_L [m]                           ours     352.9944  course     352.9944  diff    +0.0000 m    (tol 3.5299435057725828) PASS
+ T = 9.00 m -> grid waterline 8.9893 m (course V at 9.00 m short by 46.0 m3 = AWP x gap 45.9 m3: its truncation, not ours)
+  V [m3]                             ours   29740.0433  course   29740.0433  diff    +0.0000      (tol 89.22012983431013) PASS
+  LCB [m from AP]                    ours      81.0847  course      81.0847  diff    +0.0000 m    (tol 0.1) PASS
+  KB [m]                             ours       4.9864  course       4.9864  diff    +0.0000 m    (tol 0.02) PASS
+  BM [m]                             ours       7.9402  course       7.9402  diff    +0.0000 m    (tol 0.05) PASS
+  AWP [m2]                           ours    4275.4567  course    4275.4567  diff    +0.0000      (tol 21.37728351412202) PASS
+  LCF [m from AP]                    ours      75.7525  course      75.7525  diff    +0.0000 m    (tol 0.15) PASS
+  BM_L [m]                           ours     316.4670  course     316.4670  diff    +0.0000 m    (tol 3.164669901484268) PASS
 
 2. Heeled integration at 0.01 deg against upright (same waterline T)
-  V [m3]                             ours   21618.8953  course   21616.7888  diff    +2.1065      (tol 43.23357762209747) PASS
-  LCB [m]                            ours      83.1674  course      83.1680  diff    -0.0006 m    (tol 0.05) PASS
-  KB [m]                             ours       3.8467  course       3.8464  diff    +0.0003 m    (tol 0.02) PASS
+  V [m3]                             ours   21576.9798  course   21566.0373  diff   +10.9425      (tol 43.13207461730154) PASS
+  LCB [m]                            ours      83.1649  course      83.1680  diff    -0.0032 m    (tol 0.05) PASS
+  KB [m]                             ours       3.8406  course       3.8390  diff    +0.0016 m    (tol 0.02) PASS
 
 3. Small angles, departure condition of the course Stage 4 (W, KG, LCG)
-  GZ(1 deg)/sin(1 deg) = GM [m]      ours       0.8697  course       0.8664  diff    +0.0033 m    (tol 0.03) PASS
-  GZ(1 deg) vs wall-sided [m]        ours       0.0152  course       0.0151  diff    +0.0000 m    (tol 0.024) PASS
-  GZ(2 deg) vs wall-sided [m]        ours       0.0303  course       0.0304  diff    -0.0002 m    (tol 0.028) PASS
-  GZ(5 deg) vs wall-sided [m]        ours       0.0753  course       0.0787  diff    -0.0034 m    (tol 0.04) PASS
-  GZ(10 deg) vs wall-sided [m]       ours       0.1462  course       0.1764  diff    -0.0301 m    (tol 0.06) PASS
-  (KM ours at the trimmed waterline 13.587 m; course Stage 4 KM 13.446 m at even keel T 7.02; deck-edge angle 17.6 deg)
+  GZ(1 deg)/sin(1 deg) = GM [m]      ours       0.6262  course       0.6267  diff    -0.0005 m    (tol 0.03) PASS
+  GZ(1 deg) vs wall-sided [m]        ours       0.0109  course       0.0110  diff    -0.0000 m    (tol 0.024) PASS
+  GZ(2 deg) vs wall-sided [m]        ours       0.0218  course       0.0221  diff    -0.0003 m    (tol 0.028) PASS
+  GZ(5 deg) vs wall-sided [m]        ours       0.0540  course       0.0578  diff    -0.0038 m    (tol 0.04) PASS
+  GZ(10 deg) vs wall-sided [m]       ours       0.1027  course       0.1348  diff    -0.0321 m    (tol 0.06) PASS
+  (KM ours at the trimmed waterline 13.588 m; course Stage 4 KM 13.459 m at even keel T 7.01; deck-edge angle 19.8 deg)
 
 4. Equilibrium trim: course Stage 4 conditions, W and LCG
-  dep0     W   22264 t  LCG  81.57 m | ours T_A  7.37 T_F  6.55 trim +0.82 T_mid  6.96 | course T_A  7.41 T_F  6.51 trim +0.90
-  dep0: trim [m]                     ours       0.8158  course       0.8951  diff    -0.0793 m    (tol 0.2395080089977571) PASS
-  dep0: Delta at equilibrium [t]     ours   22263.6319  course   22263.6185  diff    +0.0133 t    (tol 1.0) PASS
-  arr0     W   21925 t  LCG  82.27 m | ours T_A  7.16 T_F  6.64 trim +0.52 T_mid  6.90 | course T_A  7.18 T_F  6.62 trim +0.56
-  arr0: trim [m]                     ours       0.5153  course       0.5611  diff    -0.0457 m    (tol 0.20610771689323773) PASS
-  arr0: Delta at equilibrium [t]     ours   21924.7580  course   21924.7319  diff    +0.0261 t    (tol 1.0) PASS
-  bal_dep  W   17140 t  LCG  82.43 m | ours T_A  6.12 T_F  5.16 trim +0.97 T_mid  5.64 | course T_A  6.16 T_F  5.12 trim +1.04
-  bal_dep: trim [m]                  ours       0.9681  course       1.0352  diff    -0.0672 m    (tol 0.2535222497203222) PASS
-  bal_dep: Delta at equilibrium [t]  ours   17140.3057  course   17140.2093  diff    +0.0964 t    (tol 1.0) PASS
-  bal_arr  W   16801 t  LCG  83.35 m | ours T_A  5.84 T_F  5.30 trim +0.54 T_mid  5.57 | course T_A  5.85 T_F  5.29 trim +0.56
-  bal_arr: trim [m]                  ours       0.5444  course       0.5647  diff    -0.0204 m    (tol 0.2064737500732707) PASS
-  bal_arr: Delta at equilibrium [t]  ours   16801.3274  course   16801.3227  diff    +0.0048 t    (tol 1.0) PASS
+  dep0     W   22212 t  LCG  81.41 m | ours T_A  7.39 T_F  6.49 trim +0.90 T_mid  6.94 | course T_A  7.43 T_F  6.45 trim +0.98
+  dep0: trim [m]                     ours       0.8984  course       0.9811  diff    -0.0827 m    (tol 0.24811486900351026) PASS
+  dep0: Delta at equilibrium [t]     ours   22212.0909  course   22212.0737  diff    +0.0172 t    (tol 1.0) PASS
+  arr0     W   21873 t  LCG  82.10 m | ours T_A  7.18 T_F  6.58 trim +0.60 T_mid  6.88 | course T_A  7.20 T_F  6.56 trim +0.65
+  arr0: trim [m]                     ours       0.5983  course       0.6484  diff    -0.0501 m    (tol 0.2148445655448115) PASS
+  arr0: Delta at equilibrium [t]     ours   21873.4506  course   21873.4425  diff    +0.0082 t    (tol 1.0) PASS
+  bal_dep  W   18368 t  LCG  82.43 m | ours T_A  6.41 T_F  5.53 trim +0.87 T_mid  5.97 | course T_A  6.44 T_F  5.50 trim +0.93
+  bal_dep: trim [m]                  ours       0.8717  course       0.9326  diff    -0.0608 m    (tol 0.2432561559423964) PASS
+  bal_dep: Delta at equilibrium [t]  ours   18368.2661  course   18368.2653  diff    +0.0008 t    (tol 1.0) PASS
+  bal_arr  W   18030 t  LCG  83.29 m | ours T_A  6.14 T_F  5.67 trim +0.48 T_mid  5.90 | course T_A  6.16 T_F  5.65 trim +0.50
+  bal_arr: trim [m]                  ours       0.4765  course       0.5026  diff    -0.0260 m    (tol 0.20025699969883803) PASS
+  bal_arr: Delta at equilibrium [t]  ours   18029.6639  course   18029.6340  diff    +0.0298 t    (tol 1.0) PASS
 
 RESULT: ALL PASS
 
@@ -65,10 +65,10 @@ sp07_tanks.py
 ======================================================================================================================
 STU-SP07.1 CONSUMABLES (t), Group 8 D6 ship; N = 2 round voyages between LNG bunkerings, fuel on board 2.3 voyages, 4.75 days at sea per voyage
   item                                        /voyage   N voy.  reserve  depart.  arrival  m3 need
-  LNG (main engine gas mode + bow thruster)     116.9    233.7     35.1    268.8     26.9    621.2
+  LNG (main engine gas mode + bow thruster)     116.8    233.5     35.0    268.5     26.9    620.6
   MGO (pilot fuel + gensets)                     18.9     37.7      5.7     43.4      4.3     53.1
-  HFO back-up (ULSFO, diesel mode)              141.8    141.8      0.0    141.8    141.8    155.2
-  Lubricating oil                                 5.4     10.9      1.6     12.5      1.2     14.4
+  HFO back-up (ULSFO, diesel mode)              141.6    141.6      0.0    141.6    141.6    155.0
+  Lubricating oil                                 5.4     10.8      1.6     12.5      1.2     14.4
   Fresh water                                    19.8     39.7      6.0     45.6      4.6     47.5
   Provisions                                      1.5      2.9      0.4      3.4      0.3      0.0
   Crew and effects                                2.8      2.8      0.0      2.8      2.8      0.0
@@ -88,217 +88,213 @@ STU-SP07.1 CONSUMABLES (t), Group 8 D6 ship; N = 2 round voyages between LNG bun
 
 STU-SP07.2 TANKS (capacity at the net factor; x from the AP, y + starboard, z above the keel)
   tank             group       V m3  mass t     LCG    TCG    VCG   i_T m4   FSM tm   extent x / z
-  DB 6 P           ballast    104.2   106.8   93.35  -5.29   0.42   1591.4   1631.2   87.1-100.2 / 0.0-0.8
-  DB 6 S           ballast    104.2   106.8   93.35   5.29   0.42   1591.4   1631.2   87.1-100.2 / 0.0-0.8
-  DB 5 P           ballast     81.6    83.6  106.50  -4.14   0.42    865.1    886.7   100.2-113.3 / 0.0-0.8
-  DB 5 S           ballast     81.6    83.6  106.50   4.14   0.42    865.1    886.7   100.2-113.3 / 0.0-0.8
-  DB 7 P           ballast    123.3   126.4   80.57  -6.10   0.41   2289.5   2346.7   74.0-87.1 / 0.0-0.8
-  DB 7 S           ballast    123.3   126.4   80.57   6.10   0.41   2289.5   2346.7   74.0-87.1 / 0.0-0.8
-  DB 4 P           ballast     61.2    62.8  119.44  -3.16   0.43    425.4    436.1   113.3-126.4 / 0.0-0.8
-  DB 4 S           ballast     61.2    62.8  119.44   3.16   0.43    425.4    436.1   113.3-126.4 / 0.0-0.8
-  DB 8 P           ballast    119.9   122.9   67.51  -6.01   0.41   2192.7   2247.5   60.9-74.0 / 0.0-0.8
-  DB 8 S           ballast    119.9   122.9   67.51   6.01   0.41   2192.7   2247.5   60.9-74.0 / 0.0-0.8
-  DB 3 P           ballast     40.8    41.8  132.39  -2.14   0.45    154.9    158.8   126.4-139.5 / 0.0-0.8
-  DB 3 S           ballast     40.8    41.8  132.39   2.14   0.45    154.9    158.8   126.4-139.5 / 0.0-0.8
-  DB 9 P           ballast    101.9   104.4   54.70  -5.16   0.42   1536.3   1574.8   47.8-60.9 / 0.0-0.8
-  DB 9 S           ballast    101.9   104.4   54.70   5.16   0.42   1536.3   1574.8   47.8-60.9 / 0.0-0.8
-  DB 10 P          ballast     68.1    69.8   41.84  -3.49   0.43    571.0    585.3   34.7-47.8 / 0.0-0.8
-  DB 10 S          ballast     68.1    69.8   41.84   3.49   0.43    571.0    585.3   34.7-47.8 / 0.0-0.8
-  DB 2 P           ballast     22.7    23.2  145.37  -1.26   0.46     36.2     37.1   139.5-152.6 / 0.0-0.8
-  DB 2 S           ballast     22.7    23.2  145.37   1.26   0.46     36.2     37.1   139.5-152.6 / 0.0-0.8
-  DB 1 P           ballast     10.7    11.0  158.20  -0.62   0.47      4.7      4.8   152.6-165.7 / 0.0-0.8
-  DB 1 S           ballast     10.7    11.0  158.20   0.62   0.47      4.7      4.8   152.6-165.7 / 0.0-0.8
-  DB 11 P          ballast     36.8    37.7   28.90  -1.96   0.44    106.8    109.5   21.6-34.7 / 0.0-0.8
-  DB 11 S          ballast     36.8    37.7   28.90   1.96   0.44    106.8    109.5   21.6-34.7 / 0.0-0.8
-  LOW 6 P          ballast    138.2   141.7   93.70 -11.96   3.43      9.9     10.2   87.1-100.2 / 0.8-6.1
-  LOW 6 S          ballast    138.2   141.7   93.70  11.96   3.43      9.9     10.2   87.1-100.2 / 0.8-6.1
-  LOW 5 P          ballast    138.2   141.7  106.75 -10.91   3.43      9.9     10.2   100.2-113.3 / 0.8-6.1
-  LOW 5 S          ballast    138.2   141.7  106.75  10.91   3.43      9.9     10.2   100.2-113.3 / 0.8-6.1
-  LOW 7 P          ballast    139.9   143.4   80.57 -12.43   3.43     10.1     10.3   74.0-87.1 / 0.8-6.1
-  LOW 7 S          ballast    139.9   143.4   80.57  12.43   3.43     10.1     10.3   74.0-87.1 / 0.8-6.1
-  LOW 4 P          ballast    138.2   141.7  119.80  -9.31   3.43      9.9     10.2   113.3-126.4 / 0.8-6.1
-  LOW 4 S          ballast    138.2   141.7  119.80   9.31   3.43      9.9     10.2   113.3-126.4 / 0.8-6.1
-  LOW 8 P          ballast    138.2   141.7   67.45 -12.41   3.43      9.9     10.2   60.9-74.0 / 0.8-6.1
-  LOW 8 S          ballast    138.2   141.7   67.45  12.41   3.43      9.9     10.2   60.9-74.0 / 0.8-6.1
-  LOW 3 P          ballast    139.9   143.4  132.93  -7.02   3.43     10.1     10.3   126.4-139.5 / 0.8-6.1
-  LOW 3 S          ballast    139.9   143.4  132.93   7.02   3.43     10.1     10.3   126.4-139.5 / 0.8-6.1
-  LOW 9 P          ballast    138.2   141.7   54.40 -12.06   3.43      9.9     10.2   47.8-60.9 / 0.8-6.1
-  LOW 9 S          ballast    138.2   141.7   54.40  12.06   3.43      9.9     10.2   47.8-60.9 / 0.8-6.1
-  LOW 10 P         ballast    139.9   143.4   41.27 -10.73   3.43     10.1     10.3   34.7-47.8 / 0.8-6.1
-  LOW 10 S         ballast    139.9   143.4   41.27  10.73   3.43     10.1     10.3   34.7-47.8 / 0.8-6.1
-  LOW 2 P          ballast    138.2   141.7  146.05  -4.34   3.43      9.9     10.2   139.5-152.6 / 0.8-6.1
-  LOW 2 S          ballast    138.2   141.7  146.05   4.34   3.43      9.9     10.2   139.5-152.6 / 0.8-6.1
-  LOW 1 P          ballast    135.3   138.7  159.03  -1.97   3.48      9.9     10.2   152.6-165.7 / 0.8-6.1
-  LOW 1 S          ballast    135.3   138.7  159.03   1.97   3.48      9.9     10.2   152.6-165.7 / 0.8-6.1
-  LOW 11 P         ballast    138.2   141.7   28.14  -7.52   3.43      9.9     10.2   21.6-34.7 / 0.8-6.1
-  LOW 11 S         ballast    138.2   141.7   28.14   7.52   3.43      9.9     10.2   21.6-34.7 / 0.8-6.1
-  HIGH 6 P         ballast    138.2   141.7   93.70 -12.49   8.69      9.9     10.2   87.1-100.2 / 6.1-11.3
-  HIGH 6 S         ballast    138.2   141.7   93.70  12.49   8.69      9.9     10.2   87.1-100.2 / 6.1-11.3
-  HIGH 5 P         ballast    138.2   141.7  106.75 -12.45   8.69      9.9     10.2   100.2-113.3 / 6.1-11.3
-  HIGH 5 S         ballast    138.2   141.7  106.75  12.45   8.69      9.9     10.2   100.2-113.3 / 6.1-11.3
-  HIGH 7 P         ballast    139.9   143.4   80.57 -12.49   8.69     10.1     10.3   74.0-87.1 / 6.1-11.3
-  HIGH 7 S         ballast    139.9   143.4   80.57  12.49   8.69     10.1     10.3   74.0-87.1 / 6.1-11.3
-  HIGH 4 P         ballast    138.2   141.7  119.80 -12.07   8.69      9.9     10.2   113.3-126.4 / 6.1-11.3
-  HIGH 4 S         ballast    138.2   141.7  119.80  12.07   8.69      9.9     10.2   113.3-126.4 / 6.1-11.3
-  HIGH 8 P         ballast    138.2   141.7   67.45 -12.49   8.69      9.9     10.2   60.9-74.0 / 6.1-11.3
-  HIGH 8 S         ballast    138.2   141.7   67.45  12.49   8.69      9.9     10.2   60.9-74.0 / 6.1-11.3
-  HIGH 3 P         ballast    139.9   143.4  132.93 -10.77   8.69     10.1     10.3   126.4-139.5 / 6.1-11.3
-  HIGH 3 S         ballast    139.9   143.4  132.93  10.77   8.69     10.1     10.3   126.4-139.5 / 6.1-11.3
-  HIGH 9 P         ballast    138.2   141.7   54.40 -12.49   8.69      9.9     10.2   47.8-60.9 / 6.1-11.3
-  HIGH 9 S         ballast    138.2   141.7   54.40  12.49   8.69      9.9     10.2   47.8-60.9 / 6.1-11.3
-  HIGH 10 P        ballast    139.9   143.4   41.27 -12.49   8.69     10.1     10.3   34.7-47.8 / 6.1-11.3
-  HIGH 10 S        ballast    139.9   143.4   41.27  12.49   8.69     10.1     10.3   34.7-47.8 / 6.1-11.3
-  HIGH 2 P         ballast    138.2   141.7  146.05  -8.24   8.69      9.9     10.2   139.5-152.6 / 6.1-11.3
-  HIGH 2 S         ballast    138.2   141.7  146.05   8.24   8.69      9.9     10.2   139.5-152.6 / 6.1-11.3
-  HIGH 1 P         ballast    138.2   141.7  159.10  -4.72   8.69      9.9     10.2   152.6-165.7 / 6.1-11.3
-  HIGH 1 S         ballast    138.2   141.7  159.10   4.72   8.69      9.9     10.2   152.6-165.7 / 6.1-11.3
-  HIGH 11 P        ballast    138.2   141.7   28.14 -12.47   8.69      9.9     10.2   21.6-34.7 / 6.1-11.3
-  HIGH 11 S        ballast    138.2   141.7   28.14  12.47   8.69      9.9     10.2   21.6-34.7 / 6.1-11.3
-  AP               ballast    247.6   253.8    0.13   0.00   7.92   9745.6   9989.3   -4.7-4.0 / 0.0-8.7
-  FP               ballast    320.9   328.9  174.45   0.00   3.66    126.5    129.7   165.7-187.1 / 0.0-7.0
-  FW P             FW          25.8    25.8  166.48  -2.21   9.57     34.3     34.3   165.7-167.3 / 7.0-11.3
-  FW S             FW          25.8    25.8  166.48   2.21   9.57     34.3     34.3   165.7-167.3 / 7.0-11.3
-  MGO P            MGO         28.2    24.0   20.36 -10.34   6.60      5.3      4.5   19.2-21.6 / 4.5-8.7
-  MGO S            MGO         28.2    24.0   20.36  10.34   6.60      5.3      4.5   19.2-21.6 / 4.5-8.7
-  HFO back-up P    HFO         78.9    74.9   15.73  -9.03   6.60     14.9     14.1   12.4-19.2 / 4.5-8.7
-  HFO back-up S    HFO         78.9    74.9   15.73   9.03   6.60     14.9     14.1   12.4-19.2 / 4.5-8.7
-  LO storage       LO          14.5    13.1   18.29   0.00   0.41     14.9     13.4   14.9-21.6 / 0.0-0.8
-  Sludge           sludge       4.2     4.0   13.70   0.00   0.45      5.0      4.7   12.6-14.9 / 0.0-0.8
-  Bilge water      bilge       10.5    10.5    7.56   0.00   1.79      2.7      2.7   6.0-8.8 / 0.8-2.8
-  Sewage holding   sewage       5.5     5.5    9.52   0.00   1.79      2.0      2.0   8.8-10.1 / 0.8-2.8
-  LNG Type C       LNG        630.5   283.7   15.05   0.00  15.93   2578.3   1160.2   11.4-18.7 / 12.3-19.5
-  totals: ballast 8207 m3 / 8412 t;  FW 52 m3 / 52 t;  MGO 56 m3 / 48 t;  HFO 158 m3 / 150 t;  LO 15 m3 / 13 t;  sludge 4 m3 / 4 t;  bilge 10 m3 / 10 t;  sewage 6 m3 / 6 t;  LNG 631 m3 / 284 t
-  check: cargo-space ballast 7829 t here vs 7877 t course Stage 4 (-0.6 %: integrated on the hull vs the course's 15-point mean breadth)
-  check: MGO     capacity    56.5 m3 vs needed    53.1 m3  OK
-  check: HFO     capacity   157.7 m3 vs needed   155.2 m3  OK
-  check: LO      capacity    14.5 m3 vs needed    14.4 m3  OK
-  check: FW      capacity    51.5 m3 vs needed    47.5 m3  OK
-  check: sludge  capacity     4.2 m3 vs needed     4.0 m3  OK
-  check: sewage  capacity     5.5 m3 vs needed     5.5 m3  OK
-  check: bilge   capacity    10.5 m3 vs needed    10.0 m3  OK
+  DB 6 P           ballast    185.5   190.1   93.40  -5.56   0.71   1889.7   1937.0   87.1-100.2 / 0.0-1.4
+  DB 6 S           ballast    185.5   190.1   93.40   5.56   0.71   1889.7   1937.0   87.1-100.2 / 0.0-1.4
+  DB 5 P           ballast    149.5   153.3  106.53  -4.50   0.72   1144.7   1173.4   100.2-113.3 / 0.0-1.4
+  DB 5 S           ballast    149.5   153.3  106.53   4.50   0.72   1144.7   1173.4   100.2-113.3 / 0.0-1.4
+  DB 7 P           ballast    215.1   220.5   80.57  -6.29   0.69   2533.3   2596.6   74.0-87.1 / 0.0-1.4
+  DB 7 S           ballast    215.1   220.5   80.57   6.29   0.69   2533.3   2596.6   74.0-87.1 / 0.0-1.4
+  DB 4 P           ballast    115.8   118.7  119.47  -3.54   0.74    616.8    632.2   113.3-126.4 / 0.0-1.4
+  DB 4 S           ballast    115.8   118.7  119.47   3.54   0.74    616.8    632.2   113.3-126.4 / 0.0-1.4
+  DB 8 P           ballast    209.9   215.1   67.50  -6.22   0.70   2453.5   2514.8   60.9-74.0 / 0.0-1.4
+  DB 8 S           ballast    209.9   215.1   67.50   6.22   0.70   2453.5   2514.8   60.9-74.0 / 0.0-1.4
+  DB 3 P           ballast     80.7    82.8  132.45  -2.51   0.76    252.0    258.3   126.4-139.5 / 0.0-1.4
+  DB 3 S           ballast     80.7    82.8  132.45   2.51   0.76    252.0    258.3   126.4-139.5 / 0.0-1.4
+  DB 9 P           ballast    183.0   187.6   54.66  -5.48   0.71   1895.4   1942.7   47.8-60.9 / 0.0-1.4
+  DB 9 S           ballast    183.0   187.6   54.66   5.48   0.71   1895.4   1942.7   47.8-60.9 / 0.0-1.4
+  DB 10 P          ballast    128.4   131.6   41.79  -3.91   0.74    852.6    873.9   34.7-47.8 / 0.0-1.4
+  DB 10 S          ballast    128.4   131.6   41.79   3.91   0.74    852.6    873.9   34.7-47.8 / 0.0-1.4
+  DB 2 P           ballast     47.5    48.7  145.42  -1.57   0.79     67.9     69.6   139.5-152.6 / 0.0-1.4
+  DB 2 S           ballast     47.5    48.7  145.42   1.57   0.79     67.9     69.6   139.5-152.6 / 0.0-1.4
+  DB 1 P           ballast     23.7    24.3  158.27  -0.82   0.81     10.9     11.2   152.6-165.7 / 0.0-1.4
+  DB 1 S           ballast     23.7    24.3  158.27   0.82   0.81     10.9     11.2   152.6-165.7 / 0.0-1.4
+  DB 11 P          ballast     70.8    72.5   28.88  -2.24   0.75    170.0    174.3   21.6-34.7 / 0.0-1.4
+  DB 11 S          ballast     70.8    72.5   28.88   2.24   0.75    170.0    174.3   21.6-34.7 / 0.0-1.4
+  LOW 6 P          ballast    138.2   141.7   93.70 -12.14   3.99      9.9     10.2   87.1-100.2 / 1.4-6.6
+  LOW 6 S          ballast    138.2   141.7   93.70  12.14   3.99      9.9     10.2   87.1-100.2 / 1.4-6.6
+  LOW 5 P          ballast    138.2   141.7  106.75 -11.28   3.99      9.9     10.2   100.2-113.3 / 1.4-6.6
+  LOW 5 S          ballast    138.2   141.7  106.75  11.28   3.99      9.9     10.2   100.2-113.3 / 1.4-6.6
+  LOW 7 P          ballast    139.9   143.4   80.57 -12.47   3.99     10.1     10.3   74.0-87.1 / 1.4-6.6
+  LOW 7 S          ballast    139.9   143.4   80.57  12.47   3.99     10.1     10.3   74.0-87.1 / 1.4-6.6
+  LOW 4 P          ballast    138.2   141.7  119.80  -9.78   3.99      9.9     10.2   113.3-126.4 / 1.4-6.6
+  LOW 4 S          ballast    138.2   141.7  119.80   9.78   3.99      9.9     10.2   113.3-126.4 / 1.4-6.6
+  LOW 8 P          ballast    138.2   141.7   67.45 -12.46   3.99      9.9     10.2   60.9-74.0 / 1.4-6.6
+  LOW 8 S          ballast    138.2   141.7   67.45  12.46   3.99      9.9     10.2   60.9-74.0 / 1.4-6.6
+  LOW 3 P          ballast    139.9   143.4  132.93  -7.51   3.99     10.1     10.3   126.4-139.5 / 1.4-6.6
+  LOW 3 S          ballast    139.9   143.4  132.93   7.51   3.99     10.1     10.3   126.4-139.5 / 1.4-6.6
+  LOW 9 P          ballast    138.2   141.7   54.40 -12.25   3.99      9.9     10.2   47.8-60.9 / 1.4-6.6
+  LOW 9 S          ballast    138.2   141.7   54.40  12.25   3.99      9.9     10.2   47.8-60.9 / 1.4-6.6
+  LOW 10 P         ballast    139.9   143.4   41.27 -11.25   3.99     10.1     10.3   34.7-47.8 / 1.4-6.6
+  LOW 10 S         ballast    139.9   143.4   41.27  11.25   3.99     10.1     10.3   34.7-47.8 / 1.4-6.6
+  LOW 2 P          ballast    138.2   141.7  146.05  -4.73   3.99      9.9     10.2   139.5-152.6 / 1.4-6.6
+  LOW 2 S          ballast    138.2   141.7  146.05   4.73   3.99      9.9     10.2   139.5-152.6 / 1.4-6.6
+  LOW 1 P          ballast    137.6   141.0  159.08  -2.13   4.00      9.9     10.2   152.6-165.7 / 1.4-6.6
+  LOW 1 S          ballast    137.6   141.0  159.08   2.13   4.00      9.9     10.2   152.6-165.7 / 1.4-6.6
+  LOW 11 P         ballast    138.2   141.7   28.14  -8.42   3.99      9.9     10.2   21.6-34.7 / 1.4-6.6
+  LOW 11 S         ballast    138.2   141.7   28.14   8.42   3.99      9.9     10.2   21.6-34.7 / 1.4-6.6
+  HIGH 6 P         ballast    138.2   141.7   93.70 -12.49   9.25      9.9     10.2   87.1-100.2 / 6.6-11.9
+  HIGH 6 S         ballast    138.2   141.7   93.70  12.49   9.25      9.9     10.2   87.1-100.2 / 6.6-11.9
+  HIGH 5 P         ballast    138.2   141.7  106.75 -12.47   9.25      9.9     10.2   100.2-113.3 / 6.6-11.9
+  HIGH 5 S         ballast    138.2   141.7  106.75  12.47   9.25      9.9     10.2   100.2-113.3 / 6.6-11.9
+  HIGH 7 P         ballast    139.9   143.4   80.57 -12.49   9.25     10.1     10.3   74.0-87.1 / 6.6-11.9
+  HIGH 7 S         ballast    139.9   143.4   80.57  12.49   9.25     10.1     10.3   74.0-87.1 / 6.6-11.9
+  HIGH 4 P         ballast    138.2   141.7  119.80 -12.17   9.25      9.9     10.2   113.3-126.4 / 6.6-11.9
+  HIGH 4 S         ballast    138.2   141.7  119.80  12.17   9.25      9.9     10.2   113.3-126.4 / 6.6-11.9
+  HIGH 8 P         ballast    138.2   141.7   67.45 -12.49   9.25      9.9     10.2   60.9-74.0 / 6.6-11.9
+  HIGH 8 S         ballast    138.2   141.7   67.45  12.49   9.25      9.9     10.2   60.9-74.0 / 6.6-11.9
+  HIGH 3 P         ballast    139.9   143.4  132.93 -10.96   9.25     10.1     10.3   126.4-139.5 / 6.6-11.9
+  HIGH 3 S         ballast    139.9   143.4  132.93  10.96   9.25     10.1     10.3   126.4-139.5 / 6.6-11.9
+  HIGH 9 P         ballast    138.2   141.7   54.40 -12.49   9.25      9.9     10.2   47.8-60.9 / 6.6-11.9
+  HIGH 9 S         ballast    138.2   141.7   54.40  12.49   9.25      9.9     10.2   47.8-60.9 / 6.6-11.9
+  HIGH 10 P        ballast    139.9   143.4   41.27 -12.49   9.25     10.1     10.3   34.7-47.8 / 6.6-11.9
+  HIGH 10 S        ballast    139.9   143.4   41.27  12.49   9.25     10.1     10.3   34.7-47.8 / 6.6-11.9
+  HIGH 2 P         ballast    138.2   141.7  146.05  -8.51   9.25      9.9     10.2   139.5-152.6 / 6.6-11.9
+  HIGH 2 S         ballast    138.2   141.7  146.05   8.51   9.25      9.9     10.2   139.5-152.6 / 6.6-11.9
+  HIGH 1 P         ballast    138.2   141.7  159.10  -4.99   9.25      9.9     10.2   152.6-165.7 / 6.6-11.9
+  HIGH 1 S         ballast    138.2   141.7  159.10   4.99   9.25      9.9     10.2   152.6-165.7 / 6.6-11.9
+  HIGH 11 P        ballast    138.2   141.7   28.14 -12.49   9.25      9.9     10.2   21.6-34.7 / 6.6-11.9
+  HIGH 11 S        ballast    138.2   141.7   28.14  12.49   9.25      9.9     10.2   21.6-34.7 / 6.6-11.9
+  AP               ballast    241.2   247.2    0.18   0.00   7.91   8988.8   9213.5   -4.7-4.0 / 0.0-8.7
+  FP               ballast    320.5   328.6  174.45   0.00   3.66    126.5    129.6   165.7-187.1 / 0.0-7.0
+  FW P             FW          26.3    26.3  166.40  -2.22   9.90     31.2     31.2   165.7-167.1 / 7.0-11.9
+  FW S             FW          26.3    26.3  166.40   2.22   9.90     31.2     31.2   165.7-167.1 / 7.0-11.9
+  MGO P            MGO         27.7    23.5   20.52 -10.58   6.88      4.6      3.9   19.5-21.6 / 4.5-9.3
+  MGO S            MGO         27.7    23.5   20.52  10.58   6.88      4.6      3.9   19.5-21.6 / 4.5-9.3
+  HFO back-up P    HFO         78.8    74.9   16.43  -9.59   6.88     13.1     12.4   13.5-19.5 / 4.5-9.3
+  HFO back-up S    HFO         78.8    74.9   16.43   9.59   6.88     13.1     12.4   13.5-19.5 / 4.5-9.3
+  LO storage       LO          14.4    13.0   19.66   0.00   0.68      8.5      7.6   17.8-21.6 / 0.0-1.4
+  Sludge           sludge       4.1     3.9   17.06   0.00   0.70      2.5      2.4   16.5-17.8 / 0.0-1.4
+  Bilge water      bilge       10.4    10.4    7.98   0.00   2.04      4.0      4.0   6.0-9.6 / 1.4-2.8
+  Sewage holding   sewage       5.6     5.6   10.47   0.00   2.07      3.1      3.1   9.6-11.2 / 1.4-2.8
+  LNG Type C       LNG        629.9   283.4   15.05   0.00  16.48   2577.0   1159.7   11.4-18.7 / 12.9-20.1
+  totals: ballast 9482 m3 / 9719 t;  FW 53 m3 / 53 t;  MGO 55 m3 / 47 t;  HFO 158 m3 / 150 t;  LO 14 m3 / 13 t;  sludge 4 m3 / 4 t;  bilge 10 m3 / 10 t;  sewage 6 m3 / 6 t;  LNG 630 m3 / 283 t
+  check: cargo-space ballast 9143 t here vs 9156 t course Stage 4 (-0.1 %: integrated on the hull vs the course's 15-point mean breadth)
+  check: MGO     capacity    55.4 m3 vs needed    53.1 m3  OK
+  check: HFO     capacity   157.6 m3 vs needed   155.0 m3  OK
+  check: LO      capacity    14.4 m3 vs needed    14.4 m3  OK
+  check: FW      capacity    52.7 m3 vs needed    47.5 m3  OK
+  check: sludge  capacity     4.1 m3 vs needed     4.0 m3  OK
+  check: sewage  capacity     5.6 m3 vs needed     5.5 m3  OK
+  check: bilge   capacity    10.4 m3 vs needed    10.0 m3  OK
 
 wrote sp07_consumables.csv, sp07_tanks.csv, sp07_tank_plan.png
 
 ======================================================================================================================
 sp07_conditions.py
 ======================================================================================================================
-STU-SP07.3 LOADING CONDITIONS, Group 8 D6 ship (L 180.8 m, design T 7.03 m); free trim, KM at the trimmed waterline, FSC per IS Code 2008 Part B 3.3
+STU-SP07.3 LOADING CONDITIONS, Group 8 D6 ship (L 180.8 m, design T 7.01 m); free trim, KM at the trimmed waterline, FSC per IS Code 2008 Part B 3.3
   condition                                                  Delta   T_A   T_F T_mid   trim     KM     KG   FSC     GM
-  LS lightship                                                8745  4.28  2.06  3.17  +2.22  18.18   9.31  0.00   8.87
-  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %           22279  7.38  6.55  6.96  +0.83  13.59  12.78  0.06   0.75
-  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %            21954  7.18  6.64  6.91  +0.54  13.56  12.76  0.06   0.74
-  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %   23284  7.46  7.02  7.24  +0.44  13.46  13.08  0.05   0.32
-  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %   22959  7.26  7.10  7.18  +0.16  13.43  13.07  0.06   0.30
-  BAL-D ballast, dep. 100 %                                  16801  6.78  4.11  5.45  +2.66  14.67   7.43  0.08   7.16
-  BAL-A ballast, arr. 10 %                                   16476  6.54  4.22  5.38  +2.32  14.61   7.30  0.08   7.23
+  LS lightship                                                8694  4.31  1.98  3.15  +2.33  18.25   9.64  0.00   8.61
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %           22227  7.40  6.49  6.94  +0.91  13.59  13.02  0.06   0.51
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %            21902  7.20  6.58  6.89  +0.62  13.57  13.00  0.06   0.52
+  LT-D light containers, full stacks: 1412 TEU x 9.21 t, dep. 100 %   22227  7.40  6.48  6.94  +0.92  13.59  13.09  0.06   0.45
+  LT-A light containers, full stacks: 1412 TEU x 9.21 t, arr. 10 %   21902  7.20  6.57  6.89  +0.63  13.57  13.07  0.06   0.45
+  BAL-D ballast, dep. 100 %                                  18052  7.02  4.53  5.78  +2.50  14.43   7.31  0.07   7.05
+  BAL-A ballast, arr. 10 %                                   17727  6.81  4.63  5.72  +2.18  14.39   7.18  0.07   7.13
   (trim + by the stern; GM corrected for free surface; T_A, T_F at the perpendiculars)
 
   HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %: weights
-     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
-     containers in the hold                         4190.0 t  LCG   80.18  VCG   6.86
-     containers on deck                             8810.0 t  LCG   89.18  VCG  19.10
-     consumable                                      533.2 t  LCG   30.56  VCG  11.86  FSM    1160 t m
-     MGO: free surface (largest pair)                                                   FSM       9 t m
-     HFO: free surface (largest pair)                                                   FSM      28 t m
-     LO: free surface (largest pair)                                                    FSM      13 t m
-     FW: free surface (largest pair)                                                    FSM      69 t m
+     lightship                                      8694.2 t  LCG   77.27  VCG   9.64
+     containers in the hold                         4470.0 t  LCG   80.57  VCG   7.31
+     containers on deck                             8530.0 t  LCG   89.18  VCG  19.51
+     consumable                                      532.8 t  LCG   30.80  VCG  12.28  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       8 t m
+     HFO: free surface (largest pair)                                                   FSM      25 t m
+     LO: free surface (largest pair)                                                    FSM       8 t m
+     FW: free surface (largest pair)                                                    FSM      62 t m
 
   HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %: weights
-     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
-     containers in the hold                         4190.0 t  LCG   80.18  VCG   6.86
-     containers on deck                             8810.0 t  LCG   89.18  VCG  19.10
-     consumable                                      208.3 t  LCG   21.08  VCG   8.47  FSM    1160 t m
-     MGO: free surface (largest pair)                                                   FSM       9 t m
-     HFO: free surface (largest pair)                                                   FSM      28 t m
-     LO: free surface (largest pair)                                                    FSM      13 t m
-     FW: free surface (largest pair)                                                    FSM      69 t m
-     sludge: free surface (largest pair)                                                FSM       5 t m
-     sewage: free surface (largest pair)                                                FSM       2 t m
-     bilge: free surface (largest pair)                                                 FSM       3 t m
+     lightship                                      8694.2 t  LCG   77.27  VCG   9.64
+     containers in the hold                         4470.0 t  LCG   80.57  VCG   7.31
+     containers on deck                             8530.0 t  LCG   89.18  VCG  19.51
+     consumable                                      208.1 t  LCG   21.64  VCG   8.80  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       8 t m
+     HFO: free surface (largest pair)                                                   FSM      25 t m
+     LO: free surface (largest pair)                                                    FSM       8 t m
+     FW: free surface (largest pair)                                                    FSM      62 t m
+     sludge: free surface (largest pair)                                                FSM       2 t m
+     sewage: free surface (largest pair)                                                FSM       3 t m
+     bilge: free surface (largest pair)                                                 FSM       4 t m
 
-  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %: weights
-     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
-     containers in the hold                         3921.8 t  LCG   80.39  VCG   7.41
-     containers on deck                             9078.2 t  LCG   89.18  VCG  20.65
-     consumable                                      533.2 t  LCG   30.56  VCG  11.86  FSM    1160 t m
-     MGO: free surface (largest pair)                                                   FSM       9 t m
-     HFO: free surface (largest pair)                                                   FSM      28 t m
-     LO: free surface (largest pair)                                                    FSM      13 t m
-     FW: free surface (largest pair)                                                    FSM      69 t m
-     ballast                                        1005.1 t  LCG   89.26  VCG   0.42
+  LT-D light containers, full stacks: 1412 TEU x 9.21 t, dep. 100 %: weights
+     lightship                                      8694.2 t  LCG   77.27  VCG   9.64
+     containers in the hold                         4713.9 t  LCG   80.91  VCG   7.83
+     containers on deck                             8286.1 t  LCG   89.18  VCG  19.75
+     consumable                                      532.8 t  LCG   30.80  VCG  12.28  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       8 t m
+     HFO: free surface (largest pair)                                                   FSM      25 t m
+     LO: free surface (largest pair)                                                    FSM       8 t m
+     FW: free surface (largest pair)                                                    FSM      62 t m
 
-  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %: weights
-     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
-     containers in the hold                         3921.8 t  LCG   80.39  VCG   7.41
-     containers on deck                             9078.2 t  LCG   89.18  VCG  20.65
-     consumable                                      208.3 t  LCG   21.08  VCG   8.47  FSM    1160 t m
-     MGO: free surface (largest pair)                                                   FSM       9 t m
-     HFO: free surface (largest pair)                                                   FSM      28 t m
-     LO: free surface (largest pair)                                                    FSM      13 t m
-     FW: free surface (largest pair)                                                    FSM      69 t m
-     sludge: free surface (largest pair)                                                FSM       5 t m
-     sewage: free surface (largest pair)                                                FSM       2 t m
-     bilge: free surface (largest pair)                                                 FSM       3 t m
-     ballast                                        1005.1 t  LCG   89.26  VCG   0.42
+  LT-A light containers, full stacks: 1412 TEU x 9.21 t, arr. 10 %: weights
+     lightship                                      8694.2 t  LCG   77.27  VCG   9.64
+     containers in the hold                         4713.9 t  LCG   80.91  VCG   7.83
+     containers on deck                             8286.1 t  LCG   89.18  VCG  19.75
+     consumable                                      208.1 t  LCG   21.64  VCG   8.80  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       8 t m
+     HFO: free surface (largest pair)                                                   FSM      25 t m
+     LO: free surface (largest pair)                                                    FSM       8 t m
+     FW: free surface (largest pair)                                                    FSM      62 t m
+     sludge: free surface (largest pair)                                                FSM       2 t m
+     sewage: free surface (largest pair)                                                FSM       3 t m
+     bilge: free surface (largest pair)                                                 FSM       4 t m
 
   BAL-D ballast, dep. 100 %: weights
-     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
-     consumable                                      533.2 t  LCG   30.56  VCG  11.86  FSM    1160 t m
-     MGO: free surface (largest pair)                                                   FSM       9 t m
-     HFO: free surface (largest pair)                                                   FSM      28 t m
-     LO: free surface (largest pair)                                                    FSM      13 t m
-     FW: free surface (largest pair)                                                    FSM      69 t m
-     ballast                                        7522.3 t  LCG   83.20  VCG   4.94
+     lightship                                      8694.2 t  LCG   77.27  VCG   9.64
+     consumable                                      532.8 t  LCG   30.80  VCG  12.28  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       8 t m
+     HFO: free surface (largest pair)                                                   FSM      25 t m
+     LO: free surface (largest pair)                                                    FSM       8 t m
+     FW: free surface (largest pair)                                                    FSM      62 t m
+     ballast                                        8825.0 t  LCG   83.40  VCG   4.72
 
   BAL-A ballast, arr. 10 %: weights
-     lightship                                      8745.3 t  LCG   77.62  VCG   9.31
-     consumable                                      208.3 t  LCG   21.08  VCG   8.47  FSM    1160 t m
-     MGO: free surface (largest pair)                                                   FSM       9 t m
-     HFO: free surface (largest pair)                                                   FSM      28 t m
-     LO: free surface (largest pair)                                                    FSM      13 t m
-     FW: free surface (largest pair)                                                    FSM      69 t m
-     sludge: free surface (largest pair)                                                FSM       5 t m
-     sewage: free surface (largest pair)                                                FSM       2 t m
-     bilge: free surface (largest pair)                                                 FSM       3 t m
-     ballast                                        7522.3 t  LCG   83.20  VCG   4.94
+     lightship                                      8694.2 t  LCG   77.27  VCG   9.64
+     consumable                                      208.1 t  LCG   21.64  VCG   8.80  FSM    1160 t m
+     MGO: free surface (largest pair)                                                   FSM       8 t m
+     HFO: free surface (largest pair)                                                   FSM      25 t m
+     LO: free surface (largest pair)                                                    FSM       8 t m
+     FW: free surface (largest pair)                                                    FSM      62 t m
+     sludge: free surface (largest pair)                                                FSM       2 t m
+     sewage: free surface (largest pair)                                                FSM       3 t m
+     bilge: free surface (largest pair)                                                 FSM       4 t m
+     ballast                                        8825.0 t  LCG   83.40  VCG   4.72
 
-STU-SP07.4 BALLAST PLAN: criteria T_A >= 6.5 m (propeller tip top 5.90 m above the keel), guidance (MARPOL I 18.2, tankers) T_mid >= 5.62 m and trim <= 2.71 m, GM >= 0.15 m
-  seagoing ballast (decision g): 63 tanks full, 7522 t of 8412 t capacity; empty: LOW 1, HIGH 1, FP
-   BAL-D ballast, dep. 100 %  T_A 6.78 (tips immersed +0.88 m = 0.16 D)  T_F 4.11 (T_F/L 0.023)  T_mid 5.45  trim +2.66  GM 7.16
-     T_A >= 6.5 m (decision a): OK;  trim <= 0.015 L = 2.71 m (guidance): OK;  T_mid >= 2.0 + 0.02 L = 5.62 m (guidance, tankers): NOT MET;  GM >= 0.15 m (IS Code A 2.2.4): OK
-   BAL-A ballast, arr. 10 %   T_A 6.54 (tips immersed +0.64 m = 0.11 D)  T_F 4.22 (T_F/L 0.023)  T_mid 5.38  trim +2.32  GM 7.23
-     T_A >= 6.5 m (decision a): OK;  trim <= 0.015 L = 2.71 m (guidance): OK;  T_mid >= 2.0 + 0.02 L = 5.62 m (guidance, tankers): NOT MET;  GM >= 0.15 m (IS Code A 2.2.4): OK
-  LT-D  GM >= 0.30 m needs 1005 t in DB 4, DB 5, DB 6, DB 7, DB 8 (double bottom, full)
-  LT-A  GM >= 0.30 m needs 1005 t in DB 4, DB 5, DB 6, DB 7, DB 8 (double bottom, full)
+STU-SP07.4 BALLAST PLAN: criteria T_A >= 6.5 m (propeller tip top 5.89 m above the keel), guidance (MARPOL I 18.2, tankers) T_mid >= 5.62 m and trim <= 2.71 m, GM >= 0.15 m
+  seagoing ballast (decision g): 63 tanks full, 8825 t of 9719 t capacity; empty: LOW 1, HIGH 1, FP
+   BAL-D ballast, dep. 100 %  T_A 7.02 (tips immersed +1.14 m = 0.20 D)  T_F 4.53 (T_F/L 0.025)  T_mid 5.78  trim +2.50  GM 7.05
+     T_A >= 6.5 m (decision a): OK;  trim <= 0.015 L = 2.71 m (guidance): OK;  T_mid >= 2.0 + 0.02 L = 5.62 m (guidance, tankers): OK;  GM >= 0.15 m (IS Code A 2.2.4): OK
+   BAL-A ballast, arr. 10 %   T_A 6.81 (tips immersed +0.92 m = 0.16 D)  T_F 4.63 (T_F/L 0.026)  T_mid 5.72  trim +2.18  GM 7.13
+     T_A >= 6.5 m (decision a): OK;  trim <= 0.015 L = 2.71 m (guidance): OK;  T_mid >= 2.0 + 0.02 L = 5.62 m (guidance, tankers): OK;  GM >= 0.15 m (IS Code A 2.2.4): OK
   bridge visibility (SOLAS V/22.1.1): bridge forward, no deck cargo forward of it in any condition: met by the arrangement (D8 draws the sight line)
 
   heel in port (heeling pair LOW 7 P/S, half its water moved across):
-   HOM-D homogeneous 1300 TEU x 1 corrects up to 6.1 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
-   HOM-A homogeneous 1300 TEU x 1 corrects up to 6.3 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
-   LT-D light containers, full st corrects up to 13.4 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
-   LT-A light containers, full st corrects up to 14.3 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
-   BAL-D ballast, dep. 100 %      corrects up to 0.8 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
-   BAL-A ballast, arr. 10 %       corrects up to 0.9 deg (1782 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   HOM-D homogeneous 1300 TEU x 1 corrects up to 9.0 deg (1789 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   HOM-A homogeneous 1300 TEU x 1 corrects up to 9.0 deg (1789 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   LT-D light containers, full st corrects up to 10.2 deg (1789 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   LT-A light containers, full st corrects up to 10.3 deg (1789 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   BAL-D ballast, dep. 100 %      corrects up to 0.8 deg (1789 t m); slack-pair FSM 21 t m = 0.001 m of GM
+   BAL-A ballast, arr. 10 %       corrects up to 0.8 deg (1789 t m); slack-pair FSM 21 t m = 0.001 m of GM
 
 ======================================================================================================================
 sp07_strength.py
 ======================================================================================================================
 STU-SP07.5 HULL GIRDER: still-water shear force and bending moment (kN, kN m; BM > 0 hogging)
-  scantling draught 7.73 m (freeboard T_max): C_W 0.841, C_B 0.646
-  UR S11A: C 0.875 (moments) / 0.862 (shear); f_Bow 1.206 (A_DK 546, A_WL 276 m2, z_f 6.20 m); f_NL-Hog 0.641, f_NL-Sag 1.738
-           M_W-Hog +778,076  M_W-Sag -2,110,314 kN m;  F_W hog aft +17,158 fore -16,099, sag aft -34,760 fore +39,030, mid +1,763 kN
-  UR S11: C 9.449, W_min 11.260 m3;  175 N/mm2 x W_min = 1,970,415 kN m;  shear area 0.612 m2 -> 51,751 kN
-  ALLOWABLE still water, midship region (0.35-0.6 L): hogging up to +1,192,339 kN m (121,543 t m)
-  SAGGING: 175 W_min = 1,970,415 < |M_W-Sag| = 2,110,314 kN m: W_min cannot carry the S11A sagging wave alone. With W = W_min the still-water moment must stay HOGGING by at least 139,899 kN m (14,261 t m) midships; or W >= |M_W-Sag| / 175 = 12.06 m3 (+7 % on W_min) for a zero sagging allowance (D8 midship section)
+  scantling draught 8.26 m (freeboard T_max): C_W 0.855, C_B 0.659
+  UR S11A: C 0.881 (moments) / 0.868 (shear); f_Bow 1.114 (A_DK 546, A_WL 295 m2, z_f 6.22 m); f_NL-Hog 0.664, f_NL-Sag 1.667
+           M_W-Hog +826,238  M_W-Sag -2,072,818 kN m;  F_W hog aft +17,965 fore -17,101, sag aft -34,442 fore +38,612, mid +1,806 kN
+  UR S11: C 9.449, W_min 11.368 m3;  175 N/mm2 x W_min = 1,989,314 kN m;  shear area 0.642 m2 -> 54,283 kN
+  ALLOWABLE still water, midship region (0.35-0.6 L): hogging up to +1,163,076 kN m (118,560 t m)
+  SAGGING: 175 W_min = 1,989,314 < |M_W-Sag| = 2,072,818 kN m: W_min cannot carry the S11A sagging wave alone. With W = W_min the still-water moment must stay HOGGING by at least 83,504 kN m (8,512 t m) midships; or W >= |M_W-Sag| / 175 = 11.84 m3 (+4 % on W_min) for a zero sagging allowance (D8 midship section)
 
   condition                                                      BM max at x/L      allow.   use   |SF| max at x/L   allow.   use  closure SF / BM
-  LS lightship                                                 +973,730   0.44  +1,192,339   82%    +20,243   0.15  +34,594   59%  -0.0% / -0.0%  sag margin +525 MN m
-  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %             +843,182   0.45  +1,192,339   71%    +17,150   0.15  +34,594   50%  -0.0% / -0.1%  sag margin +478 MN m
-  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %              +800,430   0.45  +1,192,339   67%    +15,709   0.16  +34,594   45%  -0.0% / -0.1%  sag margin +471 MN m
-  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %     +761,487   0.44  +1,192,339   64%    +16,471   0.15  +34,594   48%  -0.0% / -0.1%  sag margin +474 MN m
-  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %     +719,105   0.45  +1,192,339   60%    +15,024   0.16  +34,594   43%  +0.0% / -0.1%  sag margin +466 MN m
-  BAL-D ballast, dep. 100 %                                  +1,027,590   0.42  +1,192,339   86%    +22,430   0.15  +34,594   65%  -0.0% / -0.0%  sag margin +491 MN m
-  BAL-A ballast, arr. 10 %                                     +976,120   0.42  +1,192,339   82%    +20,751   0.15  +34,594   60%  -0.0% / -0.1%  sag margin +480 MN m
+  LS lightship                                                 +967,805   0.44  +1,163,076   83%    +20,197   0.15  +36,318   56%  -0.0% / -0.0%  sag margin +542 MN m
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %             +840,799   0.45  +1,163,076   72%    +17,176   0.16  +36,318   47%  -0.0% / -0.1%  sag margin +498 MN m
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %              +798,054   0.45  +1,163,076   69%    +15,768   0.17  +36,318   43%  -0.0% / -0.1%  sag margin +492 MN m
+  LT-D light containers, full stacks: 1412 TEU x 9.21 t, dep. 100 %     +844,533   0.45  +1,163,076   73%    +17,229   0.16  +36,318   47%  -0.0% / -0.1%  sag margin +498 MN m
+  LT-A light containers, full stacks: 1412 TEU x 9.21 t, arr. 10 %     +801,813   0.45  +1,163,076   69%    +15,834   0.17  +36,318   44%  -0.0% / -0.1%  sag margin +491 MN m
+  BAL-D ballast, dep. 100 %                                    +952,614   0.42  +1,163,076   82%    +20,977   0.15  +36,318   58%  -0.0% / -0.1%  sag margin +503 MN m
+  BAL-A ballast, arr. 10 %                                     +904,430   0.42  +1,163,076   78%    +19,378   0.15  +36,318   53%  -0.0% / -0.1%  sag margin +493 MN m
   (weight curve vs condition weight: largest difference 0.0 t; buoyancy 0.0 t)
 
 wrote sp07_strength.csv, sp07_strength.png
@@ -308,83 +304,83 @@ sp07_gz.py
 ======================================================================================================================
 STU-SP07.6 INTACT STABILITY, IS Code 2008 Part A 2.2 and 2.3 (hull to the deck only; GZ - FSC sin phi)
 
-  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %:  Delta 22279 t, T_mid 6.96 m, KG 12.78 m, GM 0.75 m;  deck edge 18.7 deg, down-flooding 38.4 deg;  GZ max 0.250 m at 20 deg, GZ(30) -0.158 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad        0.063  OK
-     2.2 area 0-38 deg >= 0.090 m rad       -0.014  FAILS
-     2.2 area 30-38 deg >= 0.030 m rad      -0.077  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.158  FAILS
-     2.2 max GZ at >= 25 deg                20.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.750  OK
-     2.3 weather: A 3657 m2, Z 13.81 m, lw1 0.116 m, lw2 0.175 m; phi0 9.2 deg (limit 15.0); roll T 24.0 s, X1 0.80, X2 0.96, r 1.23, s 0.035, phi1 17.4 deg; phi2 24.1 deg; area b 0.0077 vs a 0.0536 m rad  FAILS
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %:  Delta 22227 t, T_mid 6.94 m, KG 13.02 m, GM 0.51 m;  deck edge 21.0 deg, down-flooding 41.2 deg;  GZ max 0.191 m at 22 deg, GZ(30) -0.070 m   -> FAIL
+     2.2 area 0-30 deg >= 0.055 m rad        0.050  FAILS
+     2.2 area 0-40 deg >= 0.090 m rad       -0.032  FAILS
+     2.2 area 30-40 deg >= 0.030 m rad      -0.082  FAILS
+     2.2 GZ >= 0.20 m at >= 30 deg          -0.070  FAILS
+     2.2 max GZ at >= 25 deg                22.000  FAILS
+     2.2 GM0 >= 0.15 m                       0.510  OK
+     2.3 weather: A 3339 m2, Z 12.83 m, lw1 0.099 m, lw2 0.148 m; phi0 12.3 deg (limit 16.0); roll T 29.2 s, X1 0.80, X2 0.96, r 1.26, s 0.035, phi1 17.6 deg; phi2 25.2 deg; area b 0.0032 vs a 0.0393 m rad  FAILS
 
-  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %:  Delta 21954 t, T_mid 6.91 m, KG 12.76 m, GM 0.74 m;  deck edge 19.0 deg, down-flooding 39.6 deg;  GZ max 0.265 m at 21 deg, GZ(30) -0.108 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad        0.069  OK
-     2.2 area 0-40 deg >= 0.090 m rad       -0.019  FAILS
-     2.2 area 30-40 deg >= 0.030 m rad      -0.088  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.108  FAILS
-     2.2 max GZ at >= 25 deg                21.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.737  OK
-     2.3 weather: A 3668 m2, Z 13.81 m, lw1 0.119 m, lw2 0.178 m; phi0 9.5 deg (limit 15.2); roll T 24.3 s, X1 0.80, X2 0.96, r 1.24, s 0.035, phi1 17.5 deg; phi2 25.0 deg; area b 0.0096 vs a 0.0539 m rad  FAILS
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %:  Delta 21902 t, T_mid 6.89 m, KG 13.00 m, GM 0.52 m;  deck edge 21.3 deg, down-flooding 42.4 deg;  GZ max 0.207 m at 23 deg, GZ(30) -0.027 m   -> FAIL
+     2.2 area 0-30 deg >= 0.055 m rad        0.055  FAILS
+     2.2 area 0-40 deg >= 0.090 m rad       -0.018  FAILS
+     2.2 area 30-40 deg >= 0.030 m rad      -0.073  FAILS
+     2.2 GZ >= 0.20 m at >= 30 deg          -0.027  FAILS
+     2.2 max GZ at >= 25 deg                23.000  FAILS
+     2.2 GM0 >= 0.15 m                       0.515  OK
+     2.3 weather: A 3349 m2, Z 12.83 m, lw1 0.101 m, lw2 0.151 m; phi0 12.3 deg (limit 16.0); roll T 29.1 s, X1 0.80, X2 0.96, r 1.26, s 0.035, phi1 17.6 deg; phi2 26.2 deg; area b 0.0049 vs a 0.0400 m rad  FAILS
 
-  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %:  Delta 23284 t, T_mid 7.24 m, KG 13.08 m, GM 0.32 m;  deck edge 17.5 deg, down-flooding 37.4 deg;  GZ max 0.102 m at 18 deg, GZ(30) -0.450 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad       -0.004  FAILS
-     2.2 area 0-37 deg >= 0.090 m rad       -0.106  FAILS
-     2.2 area 30-37 deg >= 0.030 m rad      -0.103  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.450  FAILS
-     2.2 max GZ at >= 25 deg                18.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.322  OK
-     2.3 weather: A 3605 m2, Z 13.82 m, lw1 0.110 m, lw2 0.165 m; phi0 nan deg (limit 14.0); roll T 36.3 s, X1 0.80, X2 0.97, r 1.21, s 0.035, phi1 17.4 deg; phi2 0.0 deg; area b nan vs a nan m rad  FAILS
+  LT-D light containers, full stacks: 1412 TEU x 9.21 t, dep. 100 %:  Delta 22227 t, T_mid 6.94 m, KG 13.09 m, GM 0.45 m;  deck edge 21.0 deg, down-flooding 41.2 deg;  GZ max 0.167 m at 22 deg, GZ(30) -0.103 m   -> FAIL
+     2.2 area 0-30 deg >= 0.055 m rad        0.041  FAILS
+     2.2 area 0-40 deg >= 0.090 m rad       -0.048  FAILS
+     2.2 area 30-40 deg >= 0.030 m rad      -0.089  FAILS
+     2.2 GZ >= 0.20 m at >= 30 deg          -0.103  FAILS
+     2.2 max GZ at >= 25 deg                22.000  FAILS
+     2.2 GM0 >= 0.15 m                       0.446  OK
+     2.3 weather: A 3339 m2, Z 12.83 m, lw1 0.099 m, lw2 0.148 m; phi0 14.4 deg (limit 16.0); roll T 31.2 s, X1 0.80, X2 0.96, r 1.26, s 0.035, phi1 17.7 deg; phi2 24.1 deg; area b 0.0008 vs a 0.0361 m rad  FAILS
 
-  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %:  Delta 22959 t, T_mid 7.18 m, KG 13.07 m, GM 0.30 m;  deck edge 17.8 deg, down-flooding 38.6 deg;  GZ max 0.110 m at 19 deg, GZ(30) -0.401 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad        0.003  FAILS
-     2.2 area 0-39 deg >= 0.090 m rad       -0.117  FAILS
-     2.2 area 30-39 deg >= 0.030 m rad      -0.120  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.401  FAILS
-     2.2 max GZ at >= 25 deg                19.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.305  OK
-     2.3 weather: A 3616 m2, Z 13.82 m, lw1 0.112 m, lw2 0.168 m; phi0 nan deg (limit 14.2); roll T 37.4 s, X1 0.80, X2 0.96, r 1.22, s 0.035, phi1 17.4 deg; phi2 0.0 deg; area b nan vs a nan m rad  FAILS
+  LT-A light containers, full stacks: 1412 TEU x 9.21 t, arr. 10 %:  Delta 21902 t, T_mid 6.89 m, KG 13.07 m, GM 0.45 m;  deck edge 21.3 deg, down-flooding 42.4 deg;  GZ max 0.182 m at 23 deg, GZ(30) -0.060 m   -> FAIL
+     2.2 area 0-30 deg >= 0.055 m rad        0.046  FAILS
+     2.2 area 0-40 deg >= 0.090 m rad       -0.034  FAILS
+     2.2 area 30-40 deg >= 0.030 m rad      -0.080  FAILS
+     2.2 GZ >= 0.20 m at >= 30 deg          -0.060  FAILS
+     2.2 max GZ at >= 25 deg                23.000  FAILS
+     2.2 GM0 >= 0.15 m                       0.450  OK
+     2.3 weather: A 3349 m2, Z 12.83 m, lw1 0.101 m, lw2 0.151 m; phi0 14.2 deg (limit 16.0); roll T 31.1 s, X1 0.80, X2 0.96, r 1.27, s 0.035, phi1 17.7 deg; phi2 25.2 deg; area b 0.0019 vs a 0.0373 m rad  FAILS
 
-  BAL-D ballast, dep. 100 %:  Delta 16801 t, T_mid 5.45 m, KG 7.43 m, GM 7.16 m;  deck edge 25.3 deg, down-flooding 45.4 deg;  GZ max 3.298 m at 34 deg, GZ(30) 3.234 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.932  OK
+  BAL-D ballast, dep. 100 %:  Delta 18052 t, T_mid 5.78 m, KG 7.31 m, GM 7.05 m;  deck edge 26.1 deg, down-flooding 46.1 deg;  GZ max 3.374 m at 36 deg, GZ(30) 3.255 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.918  OK
      2.2 area 0-40 deg >= 0.090 m rad        1.502  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.570  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           3.298  OK
-     2.2 max GZ at >= 25 deg                34.000  OK
-     2.2 GM0 >= 0.15 m                       7.161  OK
-     2.3 weather: A 1846 m2, Z 8.85 m, lw1 0.050 m, lw2 0.075 m; phi0 0.4 deg (limit 16.0); roll T 8.3 s, X1 0.80, X2 0.95, r 0.95, s 0.091, phi1 24.4 deg; phi2 45.4 deg; area b 1.7341 vs a 0.6452 m rad  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.584  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           3.374  OK
+     2.2 max GZ at >= 25 deg                36.000  OK
+     2.2 GM0 >= 0.15 m                       7.049  OK
+     2.3 weather: A 1880 m2, Z 9.02 m, lw1 0.048 m, lw2 0.072 m; phi0 0.4 deg (limit 16.0); roll T 8.2 s, X1 0.80, X2 0.96, r 0.89, s 0.091, phi1 23.8 deg; phi2 46.1 deg; area b 1.7876 vs a 0.5997 m rad  OK
 
-  BAL-A ballast, arr. 10 %:  Delta 16476 t, T_mid 5.38 m, KG 7.30 m, GM 7.23 m;  deck edge 25.6 deg, down-flooding 46.8 deg;  GZ max 3.404 m at 35 deg, GZ(30) 3.324 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.950  OK
-     2.2 area 0-40 deg >= 0.090 m rad        1.539  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.589  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           3.404  OK
-     2.2 max GZ at >= 25 deg                35.000  OK
-     2.2 GM0 >= 0.15 m                       7.232  OK
-     2.3 weather: A 1858 m2, Z 8.85 m, lw1 0.051 m, lw2 0.077 m; phi0 0.5 deg (limit 16.0); roll T 8.3 s, X1 0.80, X2 0.95, r 0.94, s 0.091, phi1 24.3 deg; phi2 46.8 deg; area b 1.8545 vs a 0.6486 m rad  OK
+  BAL-A ballast, arr. 10 %:  Delta 17727 t, T_mid 5.72 m, KG 7.18 m, GM 7.13 m;  deck edge 26.4 deg, down-flooding 47.4 deg;  GZ max 3.482 m at 36 deg, GZ(30) 3.340 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.936  OK
+     2.2 area 0-40 deg >= 0.090 m rad        1.538  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.602  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           3.482  OK
+     2.2 max GZ at >= 25 deg                36.000  OK
+     2.2 GM0 >= 0.15 m                       7.133  OK
+     2.3 weather: A 1892 m2, Z 9.02 m, lw1 0.049 m, lw2 0.074 m; phi0 0.4 deg (limit 16.0); roll T 8.2 s, X1 0.80, X2 0.96, r 0.88, s 0.091, phi1 23.7 deg; phi2 47.4 deg; area b 1.9078 vs a 0.6055 m rad  OK
 
   DECK-CARGO LIMIT for IS Code Part A 2.2 + 2.3 (hold full first, 10 t/TEU, dep. and arr.):
-   hull to deck (decision d)                          no ballast         (   0 t):  618 TEU on deck ->  1104 TEU = 11,040 t cargo (85 % of the 1300 TEU x 10 t design); T_mid 6.42 m, GM 2.43 m
+   hull to deck (decision d)                          no ballast         (   0 t):  689 TEU on deck ->  1201 TEU = 12,010 t cargo (92 % of the 1300 TEU x 10 t design); T_mid 6.67 m, GM 1.57 m
 
-  LIM-D limit 1104 TEU x 10 t (618 on deck), dep. 100 %:  Delta 20319 t, T_mid 6.42 m, KG 11.40 m, GM 2.43 m;  deck edge 21.0 deg, down-flooding 40.6 deg;  GZ max 0.923 m at 25 deg, GZ(30) 0.797 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.299  OK
-     2.2 area 0-40 deg >= 0.090 m rad        0.382  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.084  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           0.797  OK
+  LIM-D limit 1201 TEU x 10 t (689 on deck), dep. 100 %:  Delta 21237 t, T_mid 6.67 m, KG 12.12 m, GM 1.57 m;  deck edge 22.2 deg, down-flooding 42.3 deg;  GZ max 0.619 m at 25 deg, GZ(30) 0.499 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.194  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.225  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.031  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.499  OK
      2.2 max GZ at >= 25 deg                25.000  OK
-     2.2 GM0 >= 0.15 m                       2.434  OK
-     2.3 weather: A 2815 m2, Z 11.18 m, lw1 0.080 m, lw2 0.119 m; phi0 1.9 deg (limit 16.0); roll T 13.7 s, X1 0.80, X2 0.96, r 1.20, s 0.055, phi1 21.5 deg; phi2 39.7 deg; area b 0.3021 vs a 0.1822 m rad  OK
+     2.2 GM0 >= 0.15 m                       1.573  OK
+     2.3 weather: A 2997 m2, Z 11.74 m, lw1 0.085 m, lw2 0.128 m; phi0 3.2 deg (limit 16.0); roll T 16.8 s, X1 0.80, X2 0.96, r 1.22, s 0.042, phi1 18.9 deg; phi2 36.0 deg; area b 0.1529 vs a 0.0978 m rad  OK
 
-  LIM-A limit 1104 TEU x 10 t (618 on deck), arr. 10 %:  Delta 19994 t, T_mid 6.36 m, KG 11.36 m, GM 2.44 m;  deck edge 21.3 deg, down-flooding 41.9 deg;  GZ max 0.965 m at 25 deg, GZ(30) 0.856 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.307  OK
-     2.2 area 0-40 deg >= 0.090 m rad        0.403  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.095  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           0.856  OK
+  LIM-A limit 1201 TEU x 10 t (689 on deck), arr. 10 %:  Delta 20912 t, T_mid 6.61 m, KG 12.08 m, GM 1.59 m;  deck edge 22.5 deg, down-flooding 43.5 deg;  GZ max 0.650 m at 25 deg, GZ(30) 0.548 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.200  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.242  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.041  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.548  OK
      2.2 max GZ at >= 25 deg                25.000  OK
-     2.2 GM0 >= 0.15 m                       2.437  OK
-     2.3 weather: A 2826 m2, Z 11.18 m, lw1 0.081 m, lw2 0.122 m; phi0 2.0 deg (limit 16.0); roll T 13.7 s, X1 0.80, X2 0.96, r 1.20, s 0.055, phi1 21.5 deg; phi2 40.5 deg; area b 0.3207 vs a 0.1834 m rad  OK
-   hull to deck (decision d)                          all DB pairs full  (1581 t):  605 TEU on deck ->  1091 TEU = 10,910 t cargo (84 % of the 1300 TEU x 10 t design); T_mid 6.79 m, GM 3.11 m
-   sensitivity: + weathertight coamings, forecastle   no ballast         (   0 t):  632 TEU on deck ->  1118 TEU = 11,180 t cargo (86 % of the 1300 TEU x 10 t design); T_mid 6.46 m, GM 2.35 m
-   sensitivity: + weathertight coamings, forecastle   all DB pairs full  (1581 t):  758 TEU on deck ->  1244 TEU = 12,440 t cargo (96 % of the 1300 TEU x 10 t design); T_mid 7.21 m, GM 2.15 m
+     2.2 GM0 >= 0.15 m                       1.593  OK
+     2.3 weather: A 3008 m2, Z 11.74 m, lw1 0.087 m, lw2 0.130 m; phi0 3.2 deg (limit 16.0); roll T 16.8 s, X1 0.80, X2 0.96, r 1.23, s 0.042, phi1 19.0 deg; phi2 36.7 deg; area b 0.1643 vs a 0.0998 m rad  OK
+   hull to deck (decision d)                          all DB pairs full  (2891 t):  667 TEU on deck ->  1179 TEU = 11,790 t cargo (91 % of the 1300 TEU x 10 t design); T_mid 7.35 m, GM 2.75 m
+   sensitivity: + weathertight coamings, forecastle   no ballast         (   0 t):  703 TEU on deck ->  1215 TEU = 12,150 t cargo (93 % of the 1300 TEU x 10 t design); T_mid 6.70 m, GM 1.47 m
+   sensitivity: + weathertight coamings, forecastle   all DB pairs full  (2891 t):  818 TEU on deck ->  1330 TEU = 13,300 t cargo (102 % of the 1300 TEU x 10 t design); T_mid 7.75 m, GM 1.79 m
 
 wrote sp07_gz.csv, sp07_gz.png
 
@@ -392,10 +388,10 @@ wrote sp07_gz.csv, sp07_gz.png
 sp07_bwm.py
 ======================================================================================================================
 STU-SP07.7 BALLAST WATER: BWM Convention D-2, treatment system and pump capacity
-  ballast tanks: 8,412 t (8,207 m3) in 68 tanks; port stays (voyage model): Lisbon 18.0 h, Ponta Delgada 17.9 h, Praia da Vitoria 12.1 h
-  service: LT condition DB ballast, shortest stay         1,005 t =    981 m3 in 60% of 12.1 h (Praia da Vitoria) ->   135 m3/h
-  design: seagoing ballast out while loading at Lisbon    7,522 t =  7,339 m3 in 60% of 18.0 h (Lisbon) ->   680 m3/h
-  PUMPS: 2 x 350 m3/h (total 700 m3/h); one pump alone moves the service case in 2.8 h
-  BWMS: filter + UV, rated 700 m3/h (treats at uptake and at discharge); power about 70 kW (ASSUMED 0.1 kW per m3/h, to be checked with a maker) in port, on the gensets (4 x 900 kW)
-  full exchange of all 8,412 t with both pumps: 11.7 h
+  ballast tanks: 9,719 t (9,482 m3) in 68 tanks; port stays (voyage model): Lisbon 18.0 h, Ponta Delgada 17.9 h, Praia da Vitoria 12.1 h
+  service: LT condition DB ballast, shortest stay             0 t =      0 m3 in 60% of 12.1 h (Praia da Vitoria) ->     0 m3/h
+  design: seagoing ballast out while loading at Lisbon    8,825 t =  8,610 m3 in 60% of 18.0 h (Lisbon) ->   797 m3/h
+  PUMPS: 2 x 400 m3/h (total 800 m3/h); one pump alone moves the service case in 0.0 h
+  BWMS: filter + UV, rated 800 m3/h (treats at uptake and at discharge); power about 80 kW (ASSUMED 0.1 kW per m3/h, to be checked with a maker) in port, on the gensets (4 x 900 kW)
+  full exchange of all 9,719 t with both pumps: 11.9 h
   APPLICABILITY: likely outside the Convention (Art. 3.2(b)/(d), flag dispensation); D-2 system fitted for trade, dry-docking and resale abroad (decision e)

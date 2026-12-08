@@ -39,7 +39,7 @@ from stage1 import L_AP, L_ER, L_FP                         # noqa: E402
 from main import design                                     # noqa: E402
 from sp07_hull import Hull                                  # noqa: E402
 
-X_D6 = dict(s_H=0.322, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)   # outputs/program/optimize_13_dp080.txt
+X_D6 = dict(s_H=0.344, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)   # G8 8 Dec: h_DB = B/20 run, outputs/program/report_15_hdb_b20.txt (was 0.322)
 _trapz = getattr(np, "trapezoid", None) or np.trapz
 
 # ---- SP07 inputs (G8, 7 Dec 2026). Tag: [GIVEN] brief / program, [RULE] with its source, [ASSUMED] ours -------------

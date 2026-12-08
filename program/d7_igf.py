@@ -154,7 +154,7 @@ def report(c, title):
 if __name__ == "__main__":
     self_test()
     from main import design
-    x = dict(s_H=0.322, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)       # the free D6 run (optimize_08_free.txt)
+    x = dict(s_H=0.344, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)       # D6 run with h_DB = B/20 (report_15_hdb_b20.txt; was 0.322)
     I.TANK_SIDE_IGF = False                                                # the course layout, TANK_SIDE 1.0 m
     r = design(x)
     report(check(r), f"IGF 5.3, course tank layout (TANK_SIDE {I.TANK_SIDE} m), D6 ship x = {x}")

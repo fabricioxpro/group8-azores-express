@@ -25,7 +25,7 @@ import inputs as I                                           # noqa: E402
 import power                                                 # noqa: E402
 from main import design                                      # noqa: E402
 
-X_D6 = dict(s_H=0.322, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)   # outputs/program/optimize_10_free_tank_igf.txt
+X_D6 = dict(s_H=0.344, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)   # G8 8 Dec: h_DB = B/20 run, outputs/program/report_15_hdb_b20.txt (was 0.322)
 RHO = 1025.0
 KN = 0.514444
 

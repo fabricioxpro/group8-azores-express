@@ -41,6 +41,9 @@ def run(verbose=True):
 
     # 3. whole rows and tiers
     n_R = floor((B0 - 2 * I.w_DH) / 2.54) + I.add_row
+    if I.H_DB_SOLAS:                    # G8 (8 Dec 2026, course correction): SOLAS II-1/9.2 h = B/20, 0.76 to 2.0 m
+        B_r = 2 * I.w_DH + 2 * I.g_BC + n_R * I.b_c + I.g_BF * (n_R - 1)
+        I.h_DB = min(2.0, max(0.76, B_r / 20))
     n_T = floor((D0 + I.h_CO - I.h_DB - I.c_HC) / (I.h_c + I.gap)) + I.add_tier
 
     # 4. bays: the smallest even number that holds N_H

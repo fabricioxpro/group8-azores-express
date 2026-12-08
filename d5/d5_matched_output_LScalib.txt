@@ -1,0 +1,31 @@
+STU-D5.1 VALIDATION ON MATCHING BASES (d5/d5_validation_matched.py)
+Our ship x = {'s_H': 0.478, 'add_row': 0, 'add_tier': 1, 'n_bunker': 2, 'LCB': -4.0}: 1343 TEU (662 hold + 681 deck), L_BP 180.8 x B 27.08 x D 14.79 m, T 7.91 m, C_B 0.641, Delta 25,593 t, light ship 9,721 t, MCR 10,470 kW at 18.0 kn, price 51.96 MEUR = 57.1 MUSD
+Model settings: h_DB 1.35 m (SOLAS B/20: True), light ship calibration LS_CALIB 1.12
+
+A. OUR SHIP AGAINST THE REFERENCE SHIPS (fit y = a TEU^b on the D2 ships at our TEU, unless stated)
+  quantity                     basis                               n  reference       ours    error scatter
+  L_BP [m]                     TEU fit                            12    151.035    180.800   +19.7%    3.3%  OUTSIDE
+  B [m]                        TEU fit                            13     26.469     27.082    +2.3%    3.1%  inside the scatter
+  D [m]                        TEU fit                            12     13.491     14.789    +9.6%    8.9%  inside the reference range
+  T design [m]                 TEU fit of the design draughts      6      8.403      7.913    -5.8%    3.5%  OUTSIDE
+  light ship / (L B D) [t/m3]  mean of 5 ships (2 D2 + 3 single src)  5      0.137      0.134    -2.3%   15.4%  inside the scatter
+  MCR at 18 kn [kW]            TEU fit, P ~ V^3 to 18 kn           6  9,072.747 10,470.331   +15.4%   11.9%  OUTSIDE
+  gensets per reefer [kWe]     mean of D2 ships with both          4     11.535     12.000    +4.0%          inside the reference range
+  price [MUSD]                 LNG DF 2,000 TEU (2021) x (TEU ratio)^0.6  1     49.374     57.097   +15.6%          OUTSIDE  (conventional 1,800 TEU: 32.5-34.0 MUSD; D2 HFO ships 25-34)
+  Not compared: DWT (ours is a design DWT at 10 t/TEU, the reference ships quote the summer DWT at 14 t/TEU);
+  the summer draught (the scantling draught is not a design choice of D6).
+
+B. MODEL ERROR: the program's methods run at each reference ship's L_BP, B, D, draught and speed
+  power  R01 Containerships Nord        19.00 kn: ship  10,080 kW, model  11,156 kW  +10.7%  (MCR, speed basis not stated)
+  power  R02 Tropic Hope                20.00 kn: ship  14,280 kW, model  12,509 kW  -12.4%  (MCR, service speed basis not stated)
+  power  R03 Sabre Trader (now CNC Venu 18.50 kn: ship  10,035 kW, model  10,392 kW   +3.6%  (90% MCR (RINA))
+  power  R04 KMTC Tokyo                 19.90 kn: ship  10,764 kW, model  13,769 kW  +27.9%  (78.2% MCR (RINA))
+  power  R10 Seaboard Legend            18.00 kn: ship   8,200 kW, model   8,109 kW   -1.1%  (MCR at max speed (Baird))
+  power  R11 San Vicente Express        20.14 kn: ship  13,560 kW, model  14,231 kW   +4.9%  (max power, speed basis not stated)
+  light ship R01 Containerships Nord (LNG)  ship  9,066 t, model  8,127 t  -10.4%
+  light ship R02 Tropic Hope                ship  7,220 t, model  6,783 t   -6.1%
+  light ship Vera Rambow                    ship  7,155 t, model  7,408 t   +3.5%
+  light ship Elbblue (ex Wes Amelie)        ship  4,935 t, model  5,733 t  +16.2%
+  light ship Raquel S                       ship  8,099 t, model  7,914 t   -2.3%
+  power: n 6, mean +5.6%, mean |error| 10.1%
+  light ship (with LS_CALIB 1.12): n 5, mean +0.2%, mean |error| 7.7%

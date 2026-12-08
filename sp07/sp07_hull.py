@@ -26,6 +26,7 @@ and appendages), the same factor as the course Stage 3 and Stage 4 (stage4.at_dr
 """
 import numpy as np
 
+DZ_MAX = 0.07             # m, largest step between the waterlines of the integration (G8, 8 Dec 2026)
 RHO_DISP = 1.030          # t/m3: sea water 1.025 x 1.005 shell and appendages (course Stage 3)
 _trapz = getattr(np, "trapezoid", None) or np.trapz
 
@@ -40,8 +41,14 @@ class Hull:
         keep = z < self.D - 1e-9
         yD = np.array([np.interp(self.D, z, y[i]) for i in range(len(x))])   # half-breadth at the deck
         self.x = x
-        self.z = np.append(z[keep], self.D)                                 # waterlines up to the deck
-        self.b = np.column_stack([y[:, keep], yD])                          # half-breadths (stations, waterlines)
+        z0 = np.append(z[keep], self.D)                                     # waterlines up to the deck
+        b0 = np.column_stack([y[:, keep], yD])                              # half-breadths (stations, waterlines)
+        # G8 (8 Dec 2026): above the draught make_hull spaces its waterlines wider (0.11 m on the deeper hull); extra
+        # waterlines, linear between those of make_hull, keep every step <= DZ_MAX so a heeled water plane that cuts a
+        # strip is integrated as finely as the upright one (no change where the steps are already <= DZ_MAX)
+        n = np.maximum(1, np.ceil(np.diff(z0) / DZ_MAX - 1e-9).astype(int))
+        self.z = np.concatenate([np.linspace(z0[k], z0[k + 1], n[k] + 1)[:-1] for k in range(len(n))] + [z0[-1:]])
+        self.b = np.array([np.interp(self.z, z0, b0[i]) for i in range(len(x))])
         # upright cumulative integrals from the keel: area and vertical moment of each section up to z_j
         w, zz = 2 * self.b, self.z
         dz = np.diff(zz)

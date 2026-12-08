@@ -110,6 +110,10 @@ def choose(rows):
     feasible = [q for q in rows if q["feasible"]]
     if not feasible:
         return None, None
+    pick = [q for q in feasible if q["x"] == getattr(I, "D6_IS_X", None)]   # G8 (8 Dec 2026, decision i): the
+    if pick:                                        # choice of ../sp07/sp07_d6_is.py, this rule + the IS Code check
+        same_hull = [q for q in feasible if hull_of(q["x"]) == hull_of(pick[0]["x"])]
+        return least_mcr(same_hull), pick[0]
     lightest = least_mcr(feasible)
     same_hull = [q for q in feasible if hull_of(q["x"]) == hull_of(lightest["x"])]
     return lightest, min(same_hull, key=lambda q: q["RFR"])

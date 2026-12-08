@@ -1,56 +1,56 @@
-Ship: L 180.80  B 27.082  D 11.326  T 7.025 m;  hull stations 1221, waterlines to the deck 173
+Ship: L 180.80  B 27.082  D 14.789  T 6.934 m;  hull stations 1221, waterlines to the deck 237
 
 1. Upright, even keel, against make_hull.hydrostatics
- T = 7.03 m -> grid waterline 7.0254 m (course V at 7.03 m short by 0.0 m3 = AWP x gap 0.0 m3: its truncation, not ours)
-  V [m3]                             ours   21616.7888  course   21616.7888  diff    +0.0000      (tol 64.8503664331462) PASS
-  LCB [m from AP]                    ours      83.1680  course      83.1680  diff    +0.0000 m    (tol 0.1) PASS
-  KB [m]                             ours       3.8464  course       3.8464  diff    +0.0000 m    (tol 0.02) PASS
-  BM [m]                             ours       9.5996  course       9.5996  diff    +0.0000 m    (tol 0.05) PASS
-  AWP [m2]                           ours    3924.2741  course    3924.2741  diff    +0.0000      (tol 19.621370672322257) PASS
-  LCF [m from AP]                    ours      76.9427  course      76.9427  diff    +0.0000 m    (tol 0.15) PASS
-  BM_L [m]                           ours     345.7043  course     345.7043  diff    +0.0000 m    (tol 3.457043237126714) PASS
- T = 5.69 m -> grid waterline 5.6593 m (course V at 5.69 m short by 108.9 m3 = AWP x gap 108.9 m3: its truncation, not ours)
-  V [m3]                             ours   16530.9116  course   16530.9116  diff    +0.0000      (tol 49.592734741365746) PASS
-  LCB [m from AP]                    ours      84.4057  course      84.4057  diff    +0.0000 m    (tol 0.1) PASS
-  KB [m]                             ours       3.0749  course       3.0749  diff    +0.0000 m    (tol 0.02) PASS
-  BM [m]                             ours      10.8387  course      10.8387  diff    +0.0000 m    (tol 0.05) PASS
-  AWP [m2]                           ours    3545.0011  course    3545.0011  diff    +0.0000      (tol 17.72500560145306) PASS
-  LCF [m from AP]                    ours      81.6163  course      81.6163  diff    +0.0000 m    (tol 0.15) PASS
-  BM_L [m]                           ours     352.3226  course     352.3226  diff    +0.0000 m    (tol 3.523226248797844) PASS
- T = 9.00 m -> grid waterline 8.9741 m (course V at 9.00 m short by 111.5 m3 = AWP x gap 111.5 m3: its truncation, not ours)
-  V [m3]                             ours   29702.1816  course   29702.1816  diff    +0.0000      (tol 89.10654471365554) PASS
-  LCB [m from AP]                    ours      81.1148  course      81.1148  diff    +0.0000 m    (tol 0.1) PASS
-  KB [m]                             ours       4.9808  course       4.9808  diff    +0.0000 m    (tol 0.02) PASS
-  BM [m]                             ours       8.0262  course       8.0262  diff    +0.0000 m    (tol 0.05) PASS
-  AWP [m2]                           ours    4300.9275  course    4300.9275  diff    +0.0000      (tol 21.504637308779845) PASS
-  LCF [m from AP]                    ours      76.0148  course      76.0148  diff    +0.0000 m    (tol 0.15) PASS
-  BM_L [m]                           ours     321.9492  course     321.9492  diff    +0.0000 m    (tol 3.219492314810618) PASS
+ T = 6.93 m -> grid waterline 6.9338 m (course V at 6.93 m short by 0.0 m3 = AWP x gap 0.0 m3: its truncation, not ours)
+  V [m3]                             ours   21286.1642  course   21286.1642  diff    +0.0000      (tol 63.85849250255536) PASS
+  LCB [m from AP]                    ours      86.7833  course      86.7833  diff    +0.0000 m    (tol 0.1) PASS
+  KB [m]                             ours       3.8174  course       3.8174  diff    +0.0000 m    (tol 0.02) PASS
+  BM [m]                             ours      10.0185  course      10.0185  diff    +0.0000 m    (tol 0.05) PASS
+  AWP [m2]                           ours    3997.6991  course    3997.6991  diff    +0.0000      (tol 19.98849550621712) PASS
+  LCF [m from AP]                    ours      78.8174  course      78.8174  diff    +0.0000 m    (tol 0.15) PASS
+  BM_L [m]                           ours     365.7962  course     365.7962  diff    +0.0000 m    (tol 3.657962185996221) PASS
+ T = 5.69 m -> grid waterline 5.6498 m (course V at 5.69 m short by 144.5 m3 = AWP x gap 144.6 m3: its truncation, not ours)
+  V [m3]                             ours   16429.4973  course   16429.4973  diff    +0.0000      (tol 49.28849199072488) PASS
+  LCB [m from AP]                    ours      88.3623  course      88.3623  diff    +0.0000 m    (tol 0.1) PASS
+  KB [m]                             ours       3.0824  course       3.0824  diff    +0.0000 m    (tol 0.02) PASS
+  BM [m]                             ours      11.1585  course      11.1585  diff    +0.0000 m    (tol 0.05) PASS
+  AWP [m2]                           ours    3586.2302  course    3586.2302  diff    +0.0000      (tol 17.931151232476804) PASS
+  LCF [m from AP]                    ours      84.2801  course      84.2801  diff    +0.0000 m    (tol 0.15) PASS
+  BM_L [m]                           ours     358.0734  course     358.0734  diff    +0.0000 m    (tol 3.5807341543133964) PASS
+ T = 9.00 m -> grid waterline 8.8977 m (course V at 9.00 m short by 436.8 m3 = AWP x gap 437.2 m3: its truncation, not ours)
+  V [m3]                             ours   29437.6744  course   29437.6744  diff    +0.0000      (tol 88.31302314332802) PASS
+  LCB [m from AP]                    ours      84.1627  course      84.1627  diff    +0.0000 m    (tol 0.1) PASS
+  KB [m]                             ours       4.9552  course       4.9552  diff    -0.0000 m    (tol 0.02) PASS
+  BM [m]                             ours       7.9604  course       7.9604  diff    +0.0000 m    (tol 0.05) PASS
+  AWP [m2]                           ours    4263.6884  course    4263.6884  diff    +0.0000      (tol 21.31844211114258) PASS
+  LCF [m from AP]                    ours      76.6828  course      76.6828  diff    +0.0000 m    (tol 0.15) PASS
+  BM_L [m]                           ours     315.3439  course     315.3439  diff    +0.0000 m    (tol 3.1534389867473194) PASS
 
 2. Heeled integration at 0.01 deg against upright (same waterline T)
-  V [m3]                             ours   21618.8953  course   21616.7888  diff    +2.1065      (tol 43.23357762209747) PASS
-  LCB [m]                            ours      83.1674  course      83.1680  diff    -0.0006 m    (tol 0.05) PASS
-  KB [m]                             ours       3.8467  course       3.8464  diff    +0.0003 m    (tol 0.02) PASS
+  V [m3]                             ours   21283.3327  course   21286.1642  diff    -2.8315      (tol 42.5723283350369) PASS
+  LCB [m]                            ours      86.7844  course      86.7833  diff    +0.0011 m    (tol 0.05) PASS
+  KB [m]                             ours       3.8170  course       3.8174  diff    -0.0004 m    (tol 0.02) PASS
 
 3. Small angles, departure condition of the course Stage 4 (W, KG, LCG)
-  GZ(1 deg)/sin(1 deg) = GM [m]      ours       0.8697  course       0.8664  diff    +0.0033 m    (tol 0.03) PASS
-  GZ(1 deg) vs wall-sided [m]        ours       0.0152  course       0.0151  diff    +0.0000 m    (tol 0.024) PASS
-  GZ(2 deg) vs wall-sided [m]        ours       0.0303  course       0.0304  diff    -0.0002 m    (tol 0.028) PASS
-  GZ(5 deg) vs wall-sided [m]        ours       0.0753  course       0.0787  diff    -0.0034 m    (tol 0.04) PASS
-  GZ(10 deg) vs wall-sided [m]       ours       0.1462  course       0.1764  diff    -0.0301 m    (tol 0.06) PASS
-  (KM ours at the trimmed waterline 13.587 m; course Stage 4 KM 13.446 m at even keel T 7.02; deck-edge angle 17.6 deg)
+  GZ(1 deg)/sin(1 deg) = GM [m]      ours       0.5873  course       0.5868  diff    +0.0005 m    (tol 0.03) PASS
+  GZ(1 deg) vs wall-sided [m]        ours       0.0102  course       0.0103  diff    -0.0000 m    (tol 0.024) PASS
+  GZ(2 deg) vs wall-sided [m]        ours       0.0206  course       0.0207  diff    -0.0001 m    (tol 0.028) PASS
+  GZ(5 deg) vs wall-sided [m]        ours       0.0522  course       0.0545  diff    -0.0023 m    (tol 0.04) PASS
+  GZ(10 deg) vs wall-sided [m]       ours       0.0961  course       0.1289  diff    -0.0329 m    (tol 0.06) PASS
+  (KM ours at the trimmed waterline 14.071 m; course Stage 4 KM 13.836 m at even keel T 6.93; deck-edge angle 30.1 deg)
 
 4. Equilibrium trim: course Stage 4 conditions, W and LCG
-  dep0     W   22264 t  LCG  81.57 m | ours T_A  7.37 T_F  6.55 trim +0.82 T_mid  6.96 | course T_A  7.41 T_F  6.51 trim +0.90
-  dep0: trim [m]                     ours       0.8158  course       0.8951  diff    -0.0793 m    (tol 0.2395080089977571) PASS
-  dep0: Delta at equilibrium [t]     ours   22263.6319  course   22263.6185  diff    +0.0133 t    (tol 1.0) PASS
-  arr0     W   21925 t  LCG  82.27 m | ours T_A  7.16 T_F  6.64 trim +0.52 T_mid  6.90 | course T_A  7.18 T_F  6.62 trim +0.56
-  arr0: trim [m]                     ours       0.5153  course       0.5611  diff    -0.0457 m    (tol 0.20610771689323773) PASS
-  arr0: Delta at equilibrium [t]     ours   21924.7580  course   21924.7319  diff    +0.0261 t    (tol 1.0) PASS
-  bal_dep  W   17140 t  LCG  82.43 m | ours T_A  6.12 T_F  5.16 trim +0.97 T_mid  5.64 | course T_A  6.16 T_F  5.12 trim +1.04
-  bal_dep: trim [m]                  ours       0.9681  course       1.0352  diff    -0.0672 m    (tol 0.2535222497203222) PASS
-  bal_dep: Delta at equilibrium [t]  ours   17140.3057  course   17140.2093  diff    +0.0964 t    (tol 1.0) PASS
-  bal_arr  W   16801 t  LCG  83.35 m | ours T_A  5.84 T_F  5.30 trim +0.54 T_mid  5.57 | course T_A  5.85 T_F  5.29 trim +0.56
-  bal_arr: trim [m]                  ours       0.5444  course       0.5647  diff    -0.0204 m    (tol 0.2064737500732707) PASS
-  bal_arr: Delta at equilibrium [t]  ours   16801.3274  course   16801.3227  diff    +0.0048 t    (tol 1.0) PASS
+  dep0     W   21925 t  LCG  81.80 m | ours T_A  7.95 T_F  5.57 trim +2.37 T_mid  6.76 | course T_A  8.06 T_F  5.48 trim +2.58
+  dep0: trim [m]                     ours       2.3747  course       2.5763  diff    -0.2016 m    (tol 0.4076283652015058) PASS
+  dep0: Delta at equilibrium [t]     ours   21925.2734  course   21925.3056  diff    -0.0322 t    (tol 1.0) PASS
+  arr0     W   21732 t  LCG  82.22 m | ours T_A  7.83 T_F  5.62 trim +2.21 T_mid  6.73 | course T_A  7.93 T_F  5.55 trim +2.38
+  arr0: trim [m]                     ours       2.2090  course       2.3819  diff    -0.1730 m    (tol 0.3881944651743533) PASS
+  arr0: Delta at equilibrium [t]     ours   21731.9001  course   21731.9264  diff    -0.0263 t    (tol 1.0) PASS
+  bal_dep  W   19791 t  LCG  85.01 m | ours T_A  6.94 T_F  5.72 trim +1.22 T_mid  6.33 | course T_A  6.99 T_F  5.67 trim +1.32
+  bal_dep: trim [m]                  ours       1.2172  course       1.3209  diff    -0.1036 m    (tol 0.28208601447306403) PASS
+  bal_dep: Delta at equilibrium [t]  ours   19790.6677  course   19790.6493  diff    +0.0185 t    (tol 1.0) PASS
+  bal_arr  W   19597 t  LCG  85.50 m | ours T_A  6.81 T_F  5.79 trim +1.02 T_mid  6.30 | course T_A  6.86 T_F  5.74 trim +1.12
+  bal_arr: trim [m]                  ours       1.0201  course       1.1157  diff    -0.0956 m    (tol 0.26156713089793476) PASS
+  bal_arr: Delta at equilibrium [t]  ours   19597.3893  course   19597.2701  diff    +0.1192 t    (tol 1.0) PASS
 
 RESULT: ALL PASS

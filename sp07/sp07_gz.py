@@ -17,9 +17,11 @@ IS CODE 2008 PART A 2.3 (severe wind and rolling, weather criterion)
     C = 0.373 + 0.023 B/d - 0.043 L_WL / 100;  X1 (B/d), X2 (C_B), k (bilge keels), s (T) from tables 2.3.4-1 to -4
     area b (lw2 crossing .. phi2 = min(50 deg, phi_f, phi_c)) >= area a (phi0 - phi1 .. lw2 crossing)
     k = 1.0: no credit for bilge keels (ASSUMED, conservative)
-DECISION (h) 7 Dec 2026: the D6 ship is kept and the IS Code failure of the loaded conditions is reported as the SP07
-finding, with the deck-cargo limit it implies (deck_limit: the most deck TEU at 10 t, hold full first, that pass 2.2 and
-2.3 at departure and arrival) and, as a sensitivity, the same with buoyant weathertight hatch coamings and forecastle.
+DECISION (i) 8 Dec 2026 (replaces h): the first D6 ship failed 2.2 and 2.3 in every loaded condition; the ship is now the
+D6 choice with this check as a constraint (sp07_d6_is.py). The loaded conditions carry the double-bottom ballast they
+need (sp07_conditions: GM >= 0.30 m, then ballast_for_is if IS_BALLAST). The deck-cargo limit is still printed: the
+most deck TEU at 10 t that pass 2.2 and 2.3 with no ballast and with the double bottom full, and the same with
+weathertight hatch coamings and forecastle counted as buoyant (sensitivity).
 Deck containers in the windage: the full stack profile (5 tiers, the bays and tiers of the course capacity model) in
 every loaded condition (decision d: wind on 5 deck tiers); none in ballast.
 """
@@ -308,7 +310,8 @@ def plot(res, path, title):
     for c, a in res:
         tag = c["name"].split()[0]
         col, ls = sty.get(tag, ("k", ":"))
-        short = {"HOM": "homogeneous 1,300 TEU x 10 t", "LT": "light containers 1,611 TEU x 8.07 t",
+        short = {"HOM": "homogeneous 1,300 TEU x 10 t",
+                 "LT": "light containers " + c["name"].split(": ")[-1].split(",")[0],      # slots x t/TEU of this ship
                  "BAL": "ballast", "LIM": "deck limit " + c["name"].split("limit ")[-1].split(",")[0]}[tag[:-2]]
         lab = f"{tag} {short}: {'PASS' if a['ok'] else 'FAIL'}"
         axx = bx if tag.startswith("BAL") else ax
@@ -349,7 +352,7 @@ def main():
         a = assess(ship, hull, H, c, deck_cargo=not c["name"].startswith("BAL"))
         res.append((c, a))
         print_one(c, a)
-    # decision (h) 7 Dec 2026: the D6 ship is kept; the deck-cargo limit it implies
+    # the deck-cargo limit (kept from decision h as information; decision i)
     L = ship["L"]
     pairs = C.pair_names(tk)
     db = [n for p in pairs if p.startswith("DB") for n in pairs[p]]

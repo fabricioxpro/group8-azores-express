@@ -1,15 +1,15 @@
 condition,Delta,KG,GM,phi_deck,phi_f,GZ_max,phi_GZmax,GZ30,A30,A40,A30_40,weather_b,weather_a,pass
-"HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %",22279,12.781,0.75,18.7,38.4,0.25,20.0,-0.158,0.0627,-0.0138,-0.0765,0.0077,0.0536,False
-"HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %",21954,12.762,0.737,19.0,39.6,0.265,21.0,-0.108,0.0693,-0.0188,-0.0881,0.0096,0.0539,False
-"LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %",23284,13.084,0.322,17.5,37.4,0.102,18.0,-0.45,-0.0037,-0.1063,-0.1026,nan,nan,False
-"LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %",22959,13.071,0.305,17.8,38.6,0.11,19.0,-0.401,0.0028,-0.1168,-0.1197,nan,nan,False
-"BAL-D ballast, dep. 100 %",16801,7.434,7.161,25.3,45.4,3.298,34.0,3.234,0.9321,1.5022,0.5702,1.7341,0.6452,True
-"BAL-A ballast, arr. 10 %",16476,7.304,7.232,25.6,46.8,3.404,35.0,3.324,0.9502,1.5393,0.5891,1.8545,0.6486,True
-"LIM-D limit 1104 TEU x 10 t (618 on deck), dep. 100 %",20319,11.403,2.434,21.0,40.6,0.923,25.0,0.797,0.2986,0.3823,0.0838,0.3021,0.1822,True
-"LIM-A limit 1104 TEU x 10 t (618 on deck), arr. 10 %",19994,11.36,2.437,21.3,41.9,0.965,25.0,0.856,0.3071,0.4025,0.0954,0.3207,0.1834,True
+"HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %",23133,12.872,0.926,31.8,52.1,0.411,32.0,0.397,0.1123,0.1739,0.0615,0.0825,0.0594,True
+"HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %",22954,12.842,0.966,31.9,52.8,0.425,33.0,0.409,0.1159,0.1805,0.0646,0.0883,0.0609,True
+"LT-D light containers, full stacks: 1401 TEU x 9.28 t, dep. 100 %",23523,12.92,0.827,31.4,51.4,0.377,32.0,0.365,0.1019,0.156,0.0541,0.0674,0.0544,True
+"LT-A light containers, full stacks: 1401 TEU x 9.28 t, arr. 10 %",23344,12.892,0.867,31.5,52.0,0.391,32.0,0.377,0.1054,0.1626,0.0573,0.0728,0.0562,True
+"BAL-D ballast, dep. 100 %",19630,8.385,6.074,35.7,57.7,3.305,43.0,2.762,0.768,1.3011,0.5331,1.7959,0.517,True
+"BAL-A ballast, arr. 10 %",19450,8.309,6.167,35.8,58.4,3.359,44.0,2.795,0.7771,1.3169,0.5398,1.8207,0.5224,True
+"LIM-D limit 1250 TEU x 10 t (572 on deck), dep. 100 %",21434,13.162,0.966,33.7,54.0,0.329,30.0,0.329,0.1055,0.1536,0.048,0.0646,0.0637,True
+"LIM-A limit 1250 TEU x 10 t (572 on deck), arr. 10 %",21254,13.133,1.008,33.9,54.6,0.339,30.0,0.339,0.109,0.1596,0.0506,0.0693,0.0654,True
 
 deck-cargo limit: hull,ballast,ballast t,deck TEU,total TEU,found
-hull to deck (decision d),no ballast,0,618,1104,True
-hull to deck (decision d),all DB pairs full,1581,605,1091,True
-"sensitivity: + weathertight coamings, forecastle",no ballast,0,632,1118,True
-"sensitivity: + weathertight coamings, forecastle",all DB pairs full,1581,758,1244,True
+hull to deck (decision d),no ballast,0,572,1250,True
+hull to deck (decision d),all DB pairs full,2856,720,1398,True
+"sensitivity: + weathertight coamings, forecastle",no ballast,0,595,1273,True
+"sensitivity: + weathertight coamings, forecastle",all DB pairs full,2856,720,1398,True

@@ -32,6 +32,8 @@ def light_ship(L, B, D, T, C_B, P, n_B, tank=0.0):
     if getattr(I, "ME_MASS", None):                    # G8 (STU-D3.2, 6 Dec 2026): the main engine from the maker,
         a, b = I.ME_MASS                               # a + b x cylinders, in place of Watson's first term
         machinery = a + b * ceil(MCR / I.KW_PER_CYL - 1e-9) + 0.69 * MCR ** 0.70
+    k = getattr(I, "LS_CALIB", 1.0)                    # G8 (STU-D5.1, 8 Dec 2026): light ship calibrated on 5 ships with
+    steel, deckhouse, outfit, machinery = steel * k, deckhouse * k, outfit * k, machinery * k   # a known light ship
     groups = steel + deckhouse + outfit + machinery + tank                # + the LNG tank
     return dict(steel=steel, deckhouse=deckhouse, outfit=outfit, machinery=machinery, tank=tank,
                 reserve=groups * I.R_frac, LWT=groups * (1 + I.R_frac))

@@ -1,19 +1,19 @@
 STU-SP07.5 HULL GIRDER: still-water shear force and bending moment (kN, kN m; BM > 0 hogging)
-  scantling draught 7.73 m (freeboard T_max): C_W 0.841, C_B 0.646
-  UR S11A: C 0.875 (moments) / 0.862 (shear); f_Bow 1.206 (A_DK 546, A_WL 276 m2, z_f 6.20 m); f_NL-Hog 0.641, f_NL-Sag 1.738
-           M_W-Hog +778,076  M_W-Sag -2,110,314 kN m;  F_W hog aft +17,158 fore -16,099, sag aft -34,760 fore +39,030, mid +1,763 kN
-  UR S11: C 9.449, W_min 11.260 m3;  175 N/mm2 x W_min = 1,970,415 kN m;  shear area 0.612 m2 -> 51,751 kN
-  ALLOWABLE still water, midship region (0.35-0.6 L): hogging up to +1,192,339 kN m (121,543 t m)
-  SAGGING: 175 W_min = 1,970,415 < |M_W-Sag| = 2,110,314 kN m: W_min cannot carry the S11A sagging wave alone. With W = W_min the still-water moment must stay HOGGING by at least 139,899 kN m (14,261 t m) midships; or W >= |M_W-Sag| / 175 = 12.06 m3 (+7 % on W_min) for a zero sagging allowance (D8 midship section)
+  scantling draught 10.43 m (freeboard T_max): C_W 0.893, C_B 0.706
+  UR S11A: C 0.897 (moments) / 0.884 (shear); f_Bow 0.777 (A_DK 585, A_WL 389 m2, z_f 6.96 m); f_NL-Hog 0.766, f_NL-Sag 1.457
+           M_W-Hog +1,012,381  M_W-Sag -1,925,665 kN m;  F_W hog aft +20,887 fore -20,974, sag aft -32,970 fore +36,766, mid +1,921 kN
+  UR S11: C 9.449, W_min 11.761 m3;  175 N/mm2 x W_min = 2,058,218 kN m;  shear area 0.799 m2 -> 67,575 kN
+  ALLOWABLE still water, midship region (0.35-0.6 L): hogging up to +1,045,837 kN m (106,609 t m)
+  sagging up to -132,553 kN m
 
   condition                                                      BM max at x/L      allow.   use   |SF| max at x/L   allow.   use  closure SF / BM
-  LS lightship                                                 +973,730   0.44  +1,192,339   82%    +20,243   0.15  +34,594   59%  -0.0% / -0.0%  sag margin +525 MN m
-  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %             +843,182   0.45  +1,192,339   71%    +17,150   0.15  +34,594   50%  -0.0% / -0.1%  sag margin +478 MN m
-  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %              +800,430   0.45  +1,192,339   67%    +15,709   0.16  +34,594   45%  -0.0% / -0.1%  sag margin +471 MN m
-  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %     +761,487   0.44  +1,192,339   64%    +16,471   0.15  +34,594   48%  -0.0% / -0.1%  sag margin +474 MN m
-  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %     +719,105   0.45  +1,192,339   60%    +15,024   0.16  +34,594   43%  +0.0% / -0.1%  sag margin +466 MN m
-  BAL-D ballast, dep. 100 %                                  +1,027,590   0.42  +1,192,339   86%    +22,430   0.15  +34,594   65%  -0.0% / -0.0%  sag margin +491 MN m
-  BAL-A ballast, arr. 10 %                                     +976,120   0.42  +1,192,339   82%    +20,751   0.15  +34,594   60%  -0.0% / -0.1%  sag margin +480 MN m
-  (weight curve vs condition weight: largest difference 0.0 t; buoyancy 0.0 t)
+  LS lightship                                                 +977,916   0.45  +1,045,837   94%    +19,328   0.16  +46,688   41%  -0.0% / -0.0%  sag margin +598 MN m
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %             +668,328   0.40  +1,045,837   64%    +15,109   0.15  +46,688   32%  -0.0% / -0.2%  sag margin +574 MN m
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %              +643,149   0.40  +1,045,837   61%    +14,357   0.16  +46,688   31%  -0.0% / -0.2%  sag margin +572 MN m
+  LT-D light containers, full stacks: 1401 TEU x 9.28 t, dep. 100 %     +623,727   0.44  +1,045,837   60%    +14,416   0.15  +46,688   31%  -0.0% / -0.2%  sag margin +574 MN m
+  LT-A light containers, full stacks: 1401 TEU x 9.28 t, arr. 10 %     +599,210   0.45  +1,045,837   57%    +13,649   0.16  +46,688   29%  -0.0% / -0.2%  sag margin +572 MN m
+  BAL-D ballast, dep. 100 %                                    +939,211   0.44  +1,045,837   90%    +18,604   0.16  +46,688   40%  -0.0% / -0.1%  sag margin +579 MN m
+  BAL-A ballast, arr. 10 %                                     +912,372   0.44  +1,045,837   87%    +17,825   0.16  +46,688   38%  -0.0% / -0.1%  sag margin +578 MN m
+  (weight curve vs condition weight: largest difference 0.0 t; buoyancy 0.1 t)
 
 wrote sp07_strength.csv, sp07_strength.png

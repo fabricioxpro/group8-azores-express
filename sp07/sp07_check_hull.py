@@ -22,7 +22,7 @@ from main import design                                # noqa: E402
 from make_hull import hydrostatics                     # noqa: E402
 from sp07_hull import Hull, RHO_DISP                   # noqa: E402
 
-X_D6 = dict(s_H=0.322, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)
+X_D6 = dict(s_H=0.5, add_row=0, add_tier=1, n_bunker=1, LCB=-2.0)   # D6 with h_DB = B/20 and the IS Code check (sp07_d6_is.py, decision i)
 fails = []
 
 

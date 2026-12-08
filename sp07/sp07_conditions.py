@@ -8,7 +8,8 @@ THE CONDITIONS (scope sheet SP07.3; Key decisions 7 Dec 2026)
     LS          lightship: the course groups (stage4.light_ship_kg: steel, outfit, machinery, deckhouse, LNG tank, reserve)
     HOM-D/A     homogeneous cargo, 1,300 TEU x 10 t (N_H in the hold, N_D on deck, stowed bottom-up as Stage 4),
                 departure 100 % / arrival 10 % consumables
-    LT-D/A      light containers, full deck stacks: every slot (hold + deck) at 13,000 t / slots = 8.07 t/TEU (decision b)
+    LT-D/A      light containers, full deck stacks: every slot (hold + deck) at 13,000 t / slots (decision b; 8.07 t/TEU on the first
+                D6 ship, 9.28 t/TEU on the ship of decision i)
     BAL-D/A     no containers, the ballast plan of SP07.4
 Consumables are in their SP07 tanks (sp07_tanks.py), at the tank centroid also when slack (conservative for KG). The waste
 tanks (sludge, sewage, bilge) are empty at departure and hold one voyage's production at arrival. The LNG heel (5 % of the
@@ -158,7 +159,8 @@ def solve(name, items, H, L, guess=None):
 
 
 # ==== SP07.4 THE BALLAST PLAN =========================================================================================
-BALLAST_EMPTY = ("LOW 1", "HIGH 1", "FP")   # decision (g) 7 Dec 2026: AP + every pair except the hold 1 wings
+BALLAST_EMPTY = ("HIGH 1", "FP")   # decision (g) 7 Dec 2026, revised (i) 8 Dec 2026: AP + every pair except HIGH 1 (LOW 1 filled: trim <= 0.015 L on the deeper ship)
+IS_BALLAST = True     # decision (i), 8 Dec 2026: loaded conditions take the ballast that IS Code 2.2 and 2.3 need
 GM_LOADED = I.GM_MIN                        # m, 0.30: the course / D6 criterion for the loaded conditions
 
 
@@ -229,6 +231,12 @@ def build(ship, hull, H, tk, rows):
     for tag, cargo, lab in (("HOM", hom, f"homogeneous {n_hom} TEU x {t_hom:.2f} t"),
                             ("LT", lt, f"light containers, full stacks: {n_lt} TEU x {t_lt:.2f} t")):
         bal = loaded_ballast(ship, hull, H, tk, rows, cargo)
+        if IS_BALLAST:                              # decision (i): more ballast until IS Code 2.2 and 2.3 pass
+            import sp07_gz as GZ
+            from freeboard import freeboard
+            T_max = freeboard(ship["L"], ship["B"], ship["D"], ship["T"], ship["C_B"], hull["h"]["CWP"])["T_max"]
+            more = GZ.ballast_for_is(ship, hull, H, tk, rows, cargo, bal, T_max)[0]
+            bal = more if more is not None else bal
         for s, share, w in (("D", 1.0, "dep. 100 %"), ("A", I.ARRIVAL, f"arr. {100 * I.ARRIVAL:.0f} %")):
             c = solve(f"{tag}-{s} {lab}, {w}", ls + cargo + consumable_items(ship, hull, tk, rows, share)
                       + ballast_items(tk, bal), H, L)

@@ -4,7 +4,8 @@ G8 (7 Dec 2026). Run from this folder:  python sp07_tanks.py
 Prints the consumables table (SP07.1) and the tank table (SP07.2); writes sp07_consumables.csv, sp07_tanks.csv and the
 tank and capacity plan sp07_tank_plan.png next to itself.
 
-THE SHIP is the D6 choice (x as sp02), closed by the course program (main.design). The consumables are the program's own
+THE SHIP is the D6 choice with the IS Code check (X_D6, decision i: sp07_d6_is.py), closed by the course program
+(main.design). The consumables are the program's own
 (deadweight.py on this ship): SP07 splits them per round voyage and between bunkerings and puts each in a tank.
 
 THE TANKS are integrated from the hull of make_hull (sp07_hull.Hull: half-breadths up to the deck D), each as a region
@@ -39,13 +40,13 @@ from stage1 import L_AP, L_ER, L_FP                         # noqa: E402
 from main import design                                     # noqa: E402
 from sp07_hull import Hull                                  # noqa: E402
 
-X_D6 = dict(s_H=0.322, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)   # outputs/program/optimize_13_dp080.txt
+X_D6 = dict(s_H=0.5, add_row=0, add_tier=1, n_bunker=1, LCB=-2.0)   # D6 with h_DB = B/20 and the IS Code check (sp07_d6_is.py, decision i)
 _trapz = getattr(np, "trapezoid", None) or np.trapz
 
 # ---- SP07 inputs (G8, 7 Dec 2026). Tag: [GIVEN] brief / program, [RULE] with its source, [ASSUMED] ours -------------
 NET_PEAK = 0.85        # [ASSUMED] peaks: stern tube and rudder trunk aft, bow thruster tunnel forward, framing
 NET_ER = 0.95          # [ASSUMED] engine-room tanks: framing (structural tanks, close to the course TANK_NET)
-Z_STEER = 8.7          # [ASSUMED] m, steering-gear flat = top of the aft peak tank (D - 2.6 m)
+Z_STEER = 8.7          # [ASSUMED] m, steering-gear flat = top of the aft peak tank (about 1.7 m above the design draught)
 Z_FP_TOP = 7.0         # [ASSUMED] m, top of the fore peak tank (about the design draught); FW tanks above it
 ER_WING = 3.0          # [ASSUMED] m, breadth of the engine-room wing tanks (MGO, HFO) from the shell
 ER_WING_Z = (4.5, I.h_DB + 7.9)   # [ASSUMED] m, the ER wings from 4.5 m (the hull is a narrow skeg below) to 8.7 m

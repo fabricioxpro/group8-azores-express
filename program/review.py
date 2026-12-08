@@ -23,7 +23,7 @@ import stage4
 from deadweight import volumes
 import electric
 
-X_A = dict(s_H=0.322, add_row=1, add_tier=0, n_bunker=2, LCB=-4.0)   # the D6 choice; used only when
+X_A = dict(s_H=0.5, add_row=0, add_tier=1, n_bunker=1, LCB=-2.0)     # the D6 choice (decision i); used only when
                                                                         # baseline_A.json is missing
 RHO = 1.030                                                # t/m3 of hull volume, as Stage 3 counts the displacement
 

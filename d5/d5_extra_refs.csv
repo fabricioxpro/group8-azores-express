@@ -1,0 +1,7 @@
+ship,IMO,year,TEU,gear,Lpp,B,D,T_summer,DWT_summer,LS,MCR_kW,V_kn,fuel,price_MUSD,price_year,use,source,tag
+Vera Rambow,9432220,2008,1421,gearless,155.4,26.8,14.0,9.62,17888,7155,,19.5,HFO,,,light ship,ships.jobmarineman.com/vera-rambow-9432220 (Light Displacement field),single source
+Elbblue (ex Wes Amelie),9504059,2011,1036,gearless,142.37,23.4,11.75,8.0,13200,4935,,,LNG DF (converted 2017),,,light ship,ships.jobmarineman.com (Light Displacement field; page now redirects),single source
+Raquel S,9515591,2009,1577,check gear,160.0,27.66,14.0,9.51,21442,8099,,,HFO,,,light ship,ships.jobmarineman.com/raquel-s-9515591,single source
+Stephania K / Monica / Pepi Star,,2022,1800,gearless,,,,,22262,,,,HFO (LNG-ready),34.0,2022,price,Euroseas 21 Mar 2022 release + SEC 20-F (USD 102 M for 3; 103.8 M in Sept 2023 6-K),confirmed
+Euroseas 1800 TEU (Nantong CIMC Sinopacific),,2026,1800,gearless,,,,,,,,,HFO,32.5,2026,price,Euroseas release 30 Apr 2026 (GlobeNewswire 6-K),confirmed
+CMA CGM Mermaid class,,2021,2000,gearless,,29.6,,,,,12000,,LNG DF,62.7,2021,price (LNG),HD Hyundai Mipo Korea Exchange filing via LNG Prime (USD 627 M for 10); The Loadstar 23 Nov 2021,confirmed

@@ -157,3 +157,24 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 sp02/sp02_output.txt. The trial/top speeds of the generated datasheet (course definitions: design draught,
                 90 % and 100 % MCR) differ from SP02's (D1 definitions: trial at the ballast draught): kept; the hand-in
                 datasheet uses the D1/SP02 definitions and says so
+19  2026-12-08  STU-D3.4,   inputs.py,       (1) Course correction of 8 Dec: h_DB = B/20 by SOLAS II-1/9.2   Lecturer's e-mail of
+                STU-D5.1,   stage1.py,       (0.76-2.0 m), set in Stage 1 from the rows (H_DB_SOLAS; 1.35 m  8 Dec; SP07 finding
+                STU-D6.1,   stage3.py,       at 9 rows). (2) The D6 choice with the IS Code 2008 Part A 2.2  3 (IS failure); D5
+                STU-D7.2    optimize.py,     and 2.3 check as one more constraint (D6_IS_X, optimize.choose; validation on
+                            review.py,       ../sp07/sp07_d6_is.py). (3) LS_CALIB hook in Stage 3, left at   matching bases
+                            d7_igf.py,       1.0 (light ship x 1.12 from 5 ships kept as a sensitivity).
+                            ../sp07, ../sp02, (4) d5/d5_validation_matched.py: STU-D5.1 on matching bases.
+                            ../d5
+                With B/20 the old D6 hull (D 11.88 m) is rejected or fails IS with 5,400 t of ballast; the course rule
+                alone gives x = (0.344, 1, 0, 2, -4 %): D 11.88 m, 1,412 TEU (the lecturer's 11.88 m / 1,456 TEU at n 1).
+                Moved: D6 ship x = s_H 0.322, add_row 1, add_tier 0, n 2, LCB -4 % -> s_H 0.50, add_row 0, add_tier 1,
+                n 1, LCB -2 %. L 180.8 and B 27.08 m kept; D 11.33 -> 14.79 m (5 hold tiers, 3 on deck); T 7.03 -> 6.93 m;
+                1,611 -> 1,401 TEU slots; MCR 9,623 -> 9,690 kW; RFR 511.2 -> 515.0 EUR/TEU (+0.7 %).
+                SP07 on the new ship: hull checks ALL PASS; HOM and LT need 1,200 / 1,590 t in the double bottom and
+                then PASS 2.2 and 2.3 (GM 0.83-0.97 m, GZ max 0.38-0.43 m at 32-33 deg); seagoing ballast 10,696 t
+                (LOW 1 filled): every criterion and guidance met; SF/BM within the allowable (BAL-D hogging 90 %).
+                D5 against the D2 ships (TEU basis): B +1 %, D +9 %, L B T -2 %, MCR +7 %, light ship/(L B D) -14 %,
+                gensets per reefer +4 %, price +4 % against the LNG benchmark: inside; L +18 % and T -18 % outside
+                (explained in D5: the shortest 9-row hull that meets GM and IS at 1,300 TEU x 10 t).
+                TO RUN: python report.py (D6 and D1-D10 on the new ship), sp02_propulsion.py, cd sp07;
+                python sp07_stability.py, cd d5; python d5_validation_matched.py. D8 drawings on the new ship.

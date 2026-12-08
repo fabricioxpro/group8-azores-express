@@ -1,81 +1,81 @@
 STU-SP07.6 INTACT STABILITY, IS Code 2008 Part A 2.2 and 2.3 (hull to the deck only; GZ - FSC sin phi)
 
-  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %:  Delta 22279 t, T_mid 6.96 m, KG 12.78 m, GM 0.75 m;  deck edge 18.7 deg, down-flooding 38.4 deg;  GZ max 0.250 m at 20 deg, GZ(30) -0.158 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad        0.063  OK
-     2.2 area 0-38 deg >= 0.090 m rad       -0.014  FAILS
-     2.2 area 30-38 deg >= 0.030 m rad      -0.077  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.158  FAILS
-     2.2 max GZ at >= 25 deg                20.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.750  OK
-     2.3 weather: A 3657 m2, Z 13.81 m, lw1 0.116 m, lw2 0.175 m; phi0 9.2 deg (limit 15.0); roll T 24.0 s, X1 0.80, X2 0.96, r 1.23, s 0.035, phi1 17.4 deg; phi2 24.1 deg; area b 0.0077 vs a 0.0536 m rad  FAILS
+  HOM-D homogeneous 1300 TEU x 10.00 t, dep. 100 %:  Delta 23133 t, T_mid 7.08 m, KG 12.87 m, GM 0.93 m;  deck edge 31.8 deg, down-flooding 52.1 deg;  GZ max 0.411 m at 32 deg, GZ(30) 0.397 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.112  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.174  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.062  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.411  OK
+     2.2 max GZ at >= 25 deg                32.000  OK
+     2.2 GM0 >= 0.15 m                       0.926  OK
+     2.3 weather: A 3443 m2, Z 12.93 m, lw1 0.099 m, lw2 0.148 m; phi0 6.1 deg (limit 16.0); roll T 21.5 s, X1 0.80, X2 0.97, r 1.22, s 0.035, phi1 17.5 deg; phi2 40.9 deg; area b 0.0825 vs a 0.0594 m rad  OK
 
-  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %:  Delta 21954 t, T_mid 6.91 m, KG 12.76 m, GM 0.74 m;  deck edge 19.0 deg, down-flooding 39.6 deg;  GZ max 0.265 m at 21 deg, GZ(30) -0.108 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad        0.069  OK
-     2.2 area 0-40 deg >= 0.090 m rad       -0.019  FAILS
-     2.2 area 30-40 deg >= 0.030 m rad      -0.088  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.108  FAILS
-     2.2 max GZ at >= 25 deg                21.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.737  OK
-     2.3 weather: A 3668 m2, Z 13.81 m, lw1 0.119 m, lw2 0.178 m; phi0 9.5 deg (limit 15.2); roll T 24.3 s, X1 0.80, X2 0.96, r 1.24, s 0.035, phi1 17.5 deg; phi2 25.0 deg; area b 0.0096 vs a 0.0539 m rad  FAILS
+  HOM-A homogeneous 1300 TEU x 10.00 t, arr. 10 %:  Delta 22954 t, T_mid 7.05 m, KG 12.84 m, GM 0.97 m;  deck edge 31.9 deg, down-flooding 52.8 deg;  GZ max 0.425 m at 33 deg, GZ(30) 0.409 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.116  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.180  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.065  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.425  OK
+     2.2 max GZ at >= 25 deg                33.000  OK
+     2.2 GM0 >= 0.15 m                       0.966  OK
+     2.3 weather: A 3449 m2, Z 12.94 m, lw1 0.100 m, lw2 0.150 m; phi0 6.0 deg (limit 16.0); roll T 21.1 s, X1 0.80, X2 0.97, r 1.22, s 0.035, phi1 17.5 deg; phi2 41.2 deg; area b 0.0883 vs a 0.0609 m rad  OK
 
-  LT-D light containers, full stacks: 1611 TEU x 8.07 t, dep. 100 %:  Delta 23284 t, T_mid 7.24 m, KG 13.08 m, GM 0.32 m;  deck edge 17.5 deg, down-flooding 37.4 deg;  GZ max 0.102 m at 18 deg, GZ(30) -0.450 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad       -0.004  FAILS
-     2.2 area 0-37 deg >= 0.090 m rad       -0.106  FAILS
-     2.2 area 30-37 deg >= 0.030 m rad      -0.103  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.450  FAILS
-     2.2 max GZ at >= 25 deg                18.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.322  OK
-     2.3 weather: A 3605 m2, Z 13.82 m, lw1 0.110 m, lw2 0.165 m; phi0 nan deg (limit 14.0); roll T 36.3 s, X1 0.80, X2 0.97, r 1.21, s 0.035, phi1 17.4 deg; phi2 0.0 deg; area b nan vs a nan m rad  FAILS
+  LT-D light containers, full stacks: 1401 TEU x 9.28 t, dep. 100 %:  Delta 23523 t, T_mid 7.17 m, KG 12.92 m, GM 0.83 m;  deck edge 31.4 deg, down-flooding 51.4 deg;  GZ max 0.377 m at 32 deg, GZ(30) 0.365 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.102  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.156  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.054  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.377  OK
+     2.2 max GZ at >= 25 deg                32.000  OK
+     2.2 GM0 >= 0.15 m                       0.827  OK
+     2.3 weather: A 3427 m2, Z 12.94 m, lw1 0.097 m, lw2 0.145 m; phi0 6.7 deg (limit 16.0); roll T 22.7 s, X1 0.80, X2 0.97, r 1.21, s 0.035, phi1 17.4 deg; phi2 39.9 deg; area b 0.0674 vs a 0.0544 m rad  OK
 
-  LT-A light containers, full stacks: 1611 TEU x 8.07 t, arr. 10 %:  Delta 22959 t, T_mid 7.18 m, KG 13.07 m, GM 0.30 m;  deck edge 17.8 deg, down-flooding 38.6 deg;  GZ max 0.110 m at 19 deg, GZ(30) -0.401 m   -> FAIL
-     2.2 area 0-30 deg >= 0.055 m rad        0.003  FAILS
-     2.2 area 0-39 deg >= 0.090 m rad       -0.117  FAILS
-     2.2 area 30-39 deg >= 0.030 m rad      -0.120  FAILS
-     2.2 GZ >= 0.20 m at >= 30 deg          -0.401  FAILS
-     2.2 max GZ at >= 25 deg                19.000  FAILS
-     2.2 GM0 >= 0.15 m                       0.305  OK
-     2.3 weather: A 3616 m2, Z 13.82 m, lw1 0.112 m, lw2 0.168 m; phi0 nan deg (limit 14.2); roll T 37.4 s, X1 0.80, X2 0.96, r 1.22, s 0.035, phi1 17.4 deg; phi2 0.0 deg; area b nan vs a nan m rad  FAILS
+  LT-A light containers, full stacks: 1401 TEU x 9.28 t, arr. 10 %:  Delta 23344 t, T_mid 7.14 m, KG 12.89 m, GM 0.87 m;  deck edge 31.5 deg, down-flooding 52.0 deg;  GZ max 0.391 m at 32 deg, GZ(30) 0.377 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.105  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.163  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.057  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.391  OK
+     2.2 max GZ at >= 25 deg                32.000  OK
+     2.2 GM0 >= 0.15 m                       0.867  OK
+     2.3 weather: A 3432 m2, Z 12.94 m, lw1 0.098 m, lw2 0.147 m; phi0 6.5 deg (limit 16.0); roll T 22.2 s, X1 0.80, X2 0.97, r 1.21, s 0.035, phi1 17.4 deg; phi2 40.4 deg; area b 0.0728 vs a 0.0562 m rad  OK
 
-  BAL-D ballast, dep. 100 %:  Delta 16801 t, T_mid 5.45 m, KG 7.43 m, GM 7.16 m;  deck edge 25.3 deg, down-flooding 45.4 deg;  GZ max 3.298 m at 34 deg, GZ(30) 3.234 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.932  OK
-     2.2 area 0-40 deg >= 0.090 m rad        1.502  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.570  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           3.298  OK
-     2.2 max GZ at >= 25 deg                34.000  OK
-     2.2 GM0 >= 0.15 m                       7.161  OK
-     2.3 weather: A 1846 m2, Z 8.85 m, lw1 0.050 m, lw2 0.075 m; phi0 0.4 deg (limit 16.0); roll T 8.3 s, X1 0.80, X2 0.95, r 0.95, s 0.091, phi1 24.4 deg; phi2 45.4 deg; area b 1.7341 vs a 0.6452 m rad  OK
+  BAL-D ballast, dep. 100 %:  Delta 19630 t, T_mid 6.22 m, KG 8.39 m, GM 6.07 m;  deck edge 35.7 deg, down-flooding 57.7 deg;  GZ max 3.305 m at 43 deg, GZ(30) 2.762 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.768  OK
+     2.2 area 0-40 deg >= 0.090 m rad        1.301  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.533  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           3.305  OK
+     2.2 max GZ at >= 25 deg                43.000  OK
+     2.2 GM0 >= 0.15 m                       6.074  OK
+     2.3 weather: A 2291 m2, Z 9.87 m, lw1 0.059 m, lw2 0.089 m; phi0 0.6 deg (limit 16.0); roll T 8.7 s, X1 0.80, X2 0.96, r 0.94, s 0.088, phi1 24.1 deg; phi2 50.0 deg; area b 1.7959 vs a 0.5170 m rad  OK
 
-  BAL-A ballast, arr. 10 %:  Delta 16476 t, T_mid 5.38 m, KG 7.30 m, GM 7.23 m;  deck edge 25.6 deg, down-flooding 46.8 deg;  GZ max 3.404 m at 35 deg, GZ(30) 3.324 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.950  OK
-     2.2 area 0-40 deg >= 0.090 m rad        1.539  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.589  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           3.404  OK
-     2.2 max GZ at >= 25 deg                35.000  OK
-     2.2 GM0 >= 0.15 m                       7.232  OK
-     2.3 weather: A 1858 m2, Z 8.85 m, lw1 0.051 m, lw2 0.077 m; phi0 0.5 deg (limit 16.0); roll T 8.3 s, X1 0.80, X2 0.95, r 0.94, s 0.091, phi1 24.3 deg; phi2 46.8 deg; area b 1.8545 vs a 0.6486 m rad  OK
+  BAL-A ballast, arr. 10 %:  Delta 19450 t, T_mid 6.19 m, KG 8.31 m, GM 6.17 m;  deck edge 35.8 deg, down-flooding 58.4 deg;  GZ max 3.359 m at 44 deg, GZ(30) 2.795 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.777  OK
+     2.2 area 0-40 deg >= 0.090 m rad        1.317  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.540  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           3.359  OK
+     2.2 max GZ at >= 25 deg                44.000  OK
+     2.2 GM0 >= 0.15 m                       6.167  OK
+     2.3 weather: A 2297 m2, Z 9.87 m, lw1 0.060 m, lw2 0.090 m; phi0 0.6 deg (limit 16.0); roll T 8.7 s, X1 0.80, X2 0.96, r 0.94, s 0.088, phi1 24.0 deg; phi2 50.0 deg; area b 1.8207 vs a 0.5224 m rad  OK
 
   DECK-CARGO LIMIT for IS Code Part A 2.2 + 2.3 (hold full first, 10 t/TEU, dep. and arr.):
-   hull to deck (decision d)                          no ballast         (   0 t):  618 TEU on deck ->  1104 TEU = 11,040 t cargo (85 % of the 1300 TEU x 10 t design); T_mid 6.42 m, GM 2.43 m
+   hull to deck (decision d)                          no ballast         (   0 t):  572 TEU on deck ->  1250 TEU = 12,500 t cargo (96 % of the 1300 TEU x 10 t design); T_mid 6.63 m, GM 0.97 m
 
-  LIM-D limit 1104 TEU x 10 t (618 on deck), dep. 100 %:  Delta 20319 t, T_mid 6.42 m, KG 11.40 m, GM 2.43 m;  deck edge 21.0 deg, down-flooding 40.6 deg;  GZ max 0.923 m at 25 deg, GZ(30) 0.797 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.299  OK
-     2.2 area 0-40 deg >= 0.090 m rad        0.382  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.084  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           0.797  OK
-     2.2 max GZ at >= 25 deg                25.000  OK
-     2.2 GM0 >= 0.15 m                       2.434  OK
-     2.3 weather: A 2815 m2, Z 11.18 m, lw1 0.080 m, lw2 0.119 m; phi0 1.9 deg (limit 16.0); roll T 13.7 s, X1 0.80, X2 0.96, r 1.20, s 0.055, phi1 21.5 deg; phi2 39.7 deg; area b 0.3021 vs a 0.1822 m rad  OK
+  LIM-D limit 1250 TEU x 10 t (572 on deck), dep. 100 %:  Delta 21434 t, T_mid 6.63 m, KG 13.16 m, GM 0.97 m;  deck edge 33.7 deg, down-flooding 54.0 deg;  GZ max 0.329 m at 30 deg, GZ(30) 0.329 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.106  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.154  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.048  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.329  OK
+     2.2 max GZ at >= 25 deg                30.000  OK
+     2.2 GM0 >= 0.15 m                       0.966  OK
+     2.3 weather: A 3253 m2, Z 12.20 m, lw1 0.095 m, lw2 0.143 m; phi0 5.7 deg (limit 16.0); roll T 21.5 s, X1 0.80, X2 0.97, r 1.32, s 0.035, phi1 18.1 deg; phi2 39.7 deg; area b 0.0646 vs a 0.0637 m rad  OK
 
-  LIM-A limit 1104 TEU x 10 t (618 on deck), arr. 10 %:  Delta 19994 t, T_mid 6.36 m, KG 11.36 m, GM 2.44 m;  deck edge 21.3 deg, down-flooding 41.9 deg;  GZ max 0.965 m at 25 deg, GZ(30) 0.856 m   -> PASS
-     2.2 area 0-30 deg >= 0.055 m rad        0.307  OK
-     2.2 area 0-40 deg >= 0.090 m rad        0.403  OK
-     2.2 area 30-40 deg >= 0.030 m rad       0.095  OK
-     2.2 GZ >= 0.20 m at >= 30 deg           0.856  OK
-     2.2 max GZ at >= 25 deg                25.000  OK
-     2.2 GM0 >= 0.15 m                       2.437  OK
-     2.3 weather: A 2826 m2, Z 11.18 m, lw1 0.081 m, lw2 0.122 m; phi0 2.0 deg (limit 16.0); roll T 13.7 s, X1 0.80, X2 0.96, r 1.20, s 0.055, phi1 21.5 deg; phi2 40.5 deg; area b 0.3207 vs a 0.1834 m rad  OK
-   hull to deck (decision d)                          all DB pairs full  (1581 t):  605 TEU on deck ->  1091 TEU = 10,910 t cargo (84 % of the 1300 TEU x 10 t design); T_mid 6.79 m, GM 3.11 m
-   sensitivity: + weathertight coamings, forecastle   no ballast         (   0 t):  632 TEU on deck ->  1118 TEU = 11,180 t cargo (86 % of the 1300 TEU x 10 t design); T_mid 6.46 m, GM 2.35 m
-   sensitivity: + weathertight coamings, forecastle   all DB pairs full  (1581 t):  758 TEU on deck ->  1244 TEU = 12,440 t cargo (96 % of the 1300 TEU x 10 t design); T_mid 7.21 m, GM 2.15 m
+  LIM-A limit 1250 TEU x 10 t (572 on deck), arr. 10 %:  Delta 21254 t, T_mid 6.60 m, KG 13.13 m, GM 1.01 m;  deck edge 33.9 deg, down-flooding 54.6 deg;  GZ max 0.339 m at 30 deg, GZ(30) 0.339 m   -> PASS
+     2.2 area 0-30 deg >= 0.055 m rad        0.109  OK
+     2.2 area 0-40 deg >= 0.090 m rad        0.160  OK
+     2.2 area 30-40 deg >= 0.030 m rad       0.051  OK
+     2.2 GZ >= 0.20 m at >= 30 deg           0.339  OK
+     2.2 max GZ at >= 25 deg                30.000  OK
+     2.2 GM0 >= 0.15 m                       1.008  OK
+     2.3 weather: A 3258 m2, Z 12.20 m, lw1 0.096 m, lw2 0.144 m; phi0 5.5 deg (limit 16.0); roll T 21.0 s, X1 0.80, X2 0.97, r 1.32, s 0.035, phi1 18.1 deg; phi2 40.1 deg; area b 0.0693 vs a 0.0654 m rad  OK
+   hull to deck (decision d)                          all DB pairs full  (2856 t):  720 TEU on deck ->  1398 TEU = 13,980 t cargo (108 % of the 1300 TEU x 10 t design); T_mid 7.74 m, GM 0.99 m
+   sensitivity: + weathertight coamings, forecastle   no ballast         (   0 t):  595 TEU on deck ->  1273 TEU = 12,730 t cargo (98 % of the 1300 TEU x 10 t design); T_mid 6.69 m, GM 0.80 m
+   sensitivity: + weathertight coamings, forecastle   all DB pairs full  (2856 t):  720 TEU on deck ->  1398 TEU = 13,980 t cargo (108 % of the 1300 TEU x 10 t design); T_mid 7.74 m, GM 0.99 m
 
 wrote sp07_gz.csv, sp07_gz.png

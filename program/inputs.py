@@ -27,6 +27,9 @@ r_AP, r_ER, r_FP = 0.035, 0.156, 0.134       # the same three as fractions of L
 
 # ==== STAGE 1. C. FROM A REFERENCE SHIP (Design Manual I.3, I.5, III.1), metres =======================================
 w_DH, h_DB, h_CO, c_HC = 2.1, 0.8, 1.6, 0.49   # double hull, double bottom, coaming, margin under the hatch cover
+LS_CALIB = 1.0        # G8 (STU-D5.1, 8 Dec 2026): 1.12 = the mean of light ship / model on 5 ships, kept as a SENSITIVITY only
+#   (R01, R02, Vera Rambow, Elbblue, Raquel S: 0.96-1.27); the groups keep their centres. 1.0 = the course model
+H_DB_SOLAS = True      # G8 (8 Dec 2026, course correction): h_DB = B/20 (SOLAS II-1/9.2), set in Stage 1 from the rows
 t_cover = 0.6                                  # hatch cover
 n_l = 2                                        # deck bays over the engine room
 BRIDGE = "forward"                             # "forward", the deckhouse on the forecastle over the
@@ -484,6 +487,9 @@ operating_speed()
 # ==== OPTIMIZATION (optimize.py, STU-D6) ============================================================================
 LCB_RANGE = [-1.0, -2.0, -3.0, -4.0]   # % L, the LCB of the hull: a design variable
 TIE_MCR = 0.005                   # MCRs within 0.5 % of the least are tied: the most TEU is taken
+D6_IS_X = dict(s_H=0.5, add_row=0, add_tier=1, n_bunker=1, LCB=-2.0)   # G8 (8 Dec 2026, decision i): the D6
+# choice with h_DB = B/20 and the IS Code 2008 Part A 2.2 + 2.3 check of SP07 as one more constraint (../sp07/
+# sp07_d6_is.py, same rule as optimize.choose). optimize.choose takes it when it is feasible; None = the course rule
 # The grid: the shares and versions of main.py (S_H_MIN..S_H_MAX, N_SHARES, COMBOS) times the bunkering intervals.
 # The choice: the least installed power (MCR at the contract speed) among the feasible ships; for that hull, the
 # bunkering interval with the least RFR.

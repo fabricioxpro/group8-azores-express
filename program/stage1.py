@@ -41,6 +41,12 @@ def run(verbose=True):
 
     # 3. whole rows and tiers
     n_R = floor((B0 - 2 * I.w_DH) / 2.54) + I.add_row
+    # G8 STU-D3.1 (2026-12-08) [RULE] SOLAS II-1/9.2: the breadth follows from the rows alone, so it is found here,
+    # before the tiers, and the double bottom is set to B/20 (0.76 to 2.0 m). I.h_DB is overwritten on purpose: every
+    # later stage, economics.py and the G8 modules read I.h_DB of the ship just designed (call design(x) first).
+    B = 2 * I.w_DH + 2 * I.g_BC + n_R * I.b_c + I.g_BF * (n_R - 1)
+    if getattr(I, "H_DB_RULE", False):
+        I.h_DB = max(I.H_DB_MIN, min(I.H_DB_MAX, B / 20))
     n_T = floor((D0 + I.h_CO - I.h_DB - I.c_HC) / (I.h_c + I.gap)) + I.add_tier
 
     # 4. bays: the smallest even number that holds N_H
@@ -50,8 +56,8 @@ def run(verbose=True):
 
     # 5. the dimensions
     L = length(n_B)
-    B = 2 * I.w_DH + 2 * I.g_BC + n_R * I.b_c + I.g_BF * (n_R - 1)
-    D = n_T * (I.h_c + I.gap) + I.h_DB + I.c_HC - I.h_CO
+    # G8: B found in step 3 (same formula), for the double bottom rule
+    D =n_T * (I.h_c + I.gap) + I.h_DB + I.c_HC - I.h_CO
 
     # 6. ratio check: the manual's table, Panama row chosen by N_H
     if N_H < 1000:
@@ -74,11 +80,13 @@ def run(verbose=True):
         print(f"hold {N_H} + deck {N_D} = {I.N_TEU} TEU")
         print(f"first estimate  L0 {L0:.1f}  B0 {B0:.2f}  D0 {D0:.2f}  T0 {T0:.2f} m")
         print(f"rows {n_R}, tiers {n_T}, bays {n_B}  ->  L {L:.1f}  B {B:.2f}  D {D:.2f} m;  deck tiers {n_TD}")
+        print(f"double bottom h_DB {I.h_DB:.3f} m" + (" (SOLAS II-1/9.2, B/20)" if getattr(I, "H_DB_RULE", False)
+                                                     else " (fixed input)"))   # G8 STU-D3.1
         print("  " + ",  ".join(f"{k} {v:.2f} [{lo}-{hi}] {'ok' if lo <= v <= hi else 'OUT'}"
                                 for k, (v, lo, hi) in ratios.items()))
 
     return dict(N_H=N_H, N_D=N_D, L0=L0, B0=B0, D0=D0, T0=T0, n_R=n_R, n_T=n_T, n_B=n_B,
-                L=L, B=B, D=D, n_TD=n_TD, k_U=k_U, ratios=ratios)
+                L=L, B=B, D=D, n_TD=n_TD, k_U=k_U, ratios=ratios, h_DB=I.h_DB)   # G8: h_DB used
 
 
 if __name__ == "__main__":          # python stage1.py : Stage 1 alone

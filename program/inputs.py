@@ -27,6 +27,12 @@ r_AP, r_ER, r_FP = 0.035, 0.156, 0.134       # the same three as fractions of L
 
 # ==== STAGE 1. C. FROM A REFERENCE SHIP (Design Manual I.3, I.5, III.1), metres =======================================
 w_DH, h_DB, h_CO, c_HC = 2.1, 0.8, 1.6, 0.49   # double hull, double bottom, coaming, margin under the hatch cover
+# G8 STU-D3.1 / D7 (2026-12-08) [RULE] SOLAS II-1 Reg. 9.2: double bottom h = B/20, not less than 0.76 m, need not
+# exceed 2.0 m (lecturer's correction e-mail of 8 Dec for Baseline A). With H_DB_RULE = True, stage1.run() sets
+# h_DB = B/20 from each candidate's breadth (B is known there, from the rows) and overwrites the 0.8 above, so every
+# later stage reads the rule value of the ship just designed. False: the course's fixed 0.8 m (reproduces v5.1).
+H_DB_RULE = True
+H_DB_MIN, H_DB_MAX = 0.76, 2.0                 # m, SOLAS II-1/9.2 limits
 t_cover = 0.6                                  # hatch cover
 n_l = 2                                        # deck bays over the engine room
 BRIDGE = "forward"                             # "forward", the deckhouse on the forecastle over the

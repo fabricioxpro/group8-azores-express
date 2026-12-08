@@ -210,7 +210,10 @@ def datasheet(r, ev, best):
     trial, top = power.speeds(s, r["hull"])
     tr = stage4.trim(s, r["hull"], r["s4"]["dep"])
     return [("design variables x", json.dumps(best["x"]), ""), ("L_BP", s["L"], "m"), ("B", s["B"], "m"),
-            ("D", s["D"], "m"), ("T design", s["T"], "m"), ("summer draught", c["summer"]["T"], "m"),
+            ("D", s["D"], "m"),
+            ("double bottom h_DB" + (" (SOLAS II-1/9.2, B/20)" if getattr(I, "H_DB_RULE", False) else ""),
+             I.h_DB, "m"),                                   # G8 STU-D3.1 (8 Dec): the value of the ship designed last
+            ("T design", s["T"], "m"), ("summer draught", c["summer"]["T"], "m"),
             ("C_B", s["C_B"], "-"), ("LCB", s["LCB"], "% L"), ("displacement", s["Delta"], "t"),
             ("light ship", s["LWT"], "t"), ("deadweight (design)", s["DWT"], "t"),
             ("summer DWT", c["summer"]["DWT"], "t"),

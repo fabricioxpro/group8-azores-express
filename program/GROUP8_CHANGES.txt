@@ -157,3 +157,15 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 sp02/sp02_output.txt. The trial/top speeds of the generated datasheet (course definitions: design draught,
                 90 % and 100 % MCR) differ from SP02's (D1 definitions: trial at the ballast draught): kept; the hand-in
                 datasheet uses the D1/SP02 definitions and says so
+19  2026-12-08  STU-D3.1,   inputs.py,       Double bottom by rule: h_DB = B/20, 0.76 to 2.0 m (SOLAS    Lecturer's correction
+                D6, D7      stage1.py,       II-1 Reg. 9.2), set in stage1.run() from each candidate's    e-mail of 8 Dec for
+                            report.py        breadth (B moved before the tiers, same formula) and written  Baseline A (h_DB 0.8 m
+                                             to I.h_DB, so every stage and G8 module reads the value of   is below SOLAS). Group
+                                             the ship just designed. New: H_DB_RULE (False = the course's decision 8 Dec: formula,
+                                             fixed 0.8 m), H_DB_MIN, H_DB_MAX; stage1 returns h_DB; the   not a fixed 1.35 m, so
+                                             datasheet gives h_DB. Branch hdb-b20; old ship at tag        the D6 sweep applies the
+                                             pre-hdb-0.8                                                  rule to every breadth
+                Checked: H_DB_RULE = False gives the 0.8 m ship exactly (L 180.8, D 11.33 m, 1,611 TEU, STABLE). True,
+                same x: h_DB 1.354 m, D 11.88 m (lecturer: about 11.88), 20 bays, L 167.7 m, 1,474 TEU, REJECTED (hull):
+                the D6 sweep (report.py) has to choose a new x. 8 rows: B 22.05, h_DB 1.10; 10 rows: B 29.60, h_DB 1.48 m.
+                Not followed: a later B change in Stage 4 (Munro-Smith) keeps the Stage 1 h_DB (mm).

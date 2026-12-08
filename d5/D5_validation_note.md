@@ -85,6 +85,25 @@ Figure: `d5/d5_validation.png` (our ship on the D2 scatter, with the band of the
 
    - The design choice of D6 does not depend on the price level. The D6 tornado already varies LABOUR_COST and STEEL_PRICE.
 
+### Why the hull is long and shallow (checked 8 Dec 2026)
+
+- **The D6 hull is the course Baseline A hull.** `program/baseline_A.json` (course v5.1, 5 Dec 2026) has the same design vector (s_H 0.322, add_row 1, add_tier 0, n 2, LCB −4 %) and the same L × B × D (180.8 × 27.08 × 11.33 m, 22 bays × 9 rows × 4 + 5 tiers). Our program changes (`GROUP8_CHANGES.txt`) move T from 6.92 to 7.03 m and the TEU from 1,670 to 1,611; none of them changed D6's choice.
+- **No calculation error was found.** D6 takes the least MCR and, within 0.5 %, the most TEU. A long, shallow hull needs about 12 % less power at 18 kn. Given D2-like choices (x = 0.411, 1, 1, 2, −3 %), the same program closes at L 167.7 m, D 14.23 m, T 8.93 m, MCR 10,948 kW, 1,396 TEU: against the D2 fits L +9 %, B +2 %, D +1 %, T +6 %, MCR 0 %. The model reproduces the market when it is given market-like choices.
+- **What D6 does not check:** IS Code large-angle stability (Stage 4 checks GM only), the SOLAS double bottom (h_DB 0.8 m kept, clinic Q1; with B/20 = 1.35 m Stage 4 rejects this hull, change 7), and an engine-room length for our engine (17.6 m, the Design Manual's 596 TEU feeder). Decided 8 Dec 2026: D6 not re-run; these are stated as limitations.
+- **Against the D2 ships:**
+
+  | | D2 ships (D known, n = 8) | Ours |
+  |---|---|---|
+  | Depth D | 14.1–14.8 m (R10 12.5 m) | 11.33 m |
+  | Hold tiers that fit (program formula) | 5 (R10 4) | 4 |
+  | B/D | 1.66–2.00 | 2.39 |
+  | Deck ÷ hold TEU (n = 4) | 1.47–2.24 | 2.31 |
+  | Freeboard at design draught | 4.5–6.6 m | 4.30 m |
+  | Heel at which the deck edge immerses, atan(freeboard / (B/2)) | 20–28° | 18° |
+
+  The D2 ships carry a similar deck-heavy stowage in a hull 3 m deeper. At their summer draught (14 t/TEU) their freeboard is 3.7–4.8 m, like ours, but at the design draught they keep 1–2 m more. Our ship uses all of its freeboard at the design load of 1,300 TEU × 10 t, which is why its GZ curve peaks at 20° (SP07).
+- **The 5-tier alternative (not adopted):** x = (0.478, 0, 0, 2, −4 %) gives D 14.23 m, 1,317 TEU, MCR +1.5 %, RFR +0.3 %, and SP07 puts its deck edge at 30° and GZ peak at 31°. It still fails the IS area and weather criteria at GM 0.33 m, so it is a direction for future work, not a fix.
+
 ## STU-D5.3 Calibration of the hold utilisation k_U
 
 - **Program definition:** k_U = hold TEU / (n_B · n_R · n_T).

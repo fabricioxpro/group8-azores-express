@@ -1,27 +1,27 @@
 condition,item,W [t],KG [m],LCG [m from AP]
-departure,steel,5398.128932,7.534024,81.800329
-departure,outfit,1762.713216,12.194903,81.800329
-departure,machinery,703.840305,5.235508,12.8
-departure,deckhouse,376.017064,22.200604,174.8
-departure,LNG tank,333.148955,15.931734,15.05
-departure,reserve,171.476969,11.12772,77.620928
-departure,containers in the hold,4190.0,6.858964,80.181383
-departure,containers on deck,8810.0,19.098595,89.181444
-departure,LNG,268.796848,15.931734,15.05
-departure,gas oil (double bottom),43.396644,0.4,12.8
-departure,stores,64.34724,6.7956,143.360985
-departure,HFO back-up (double bottom),141.752375,0.4,12.8
-departure,TOTAL,22263.618547,12.720561,81.572947
-arrival,steel,5398.128932,7.534024,81.800329
-arrival,outfit,1762.713216,12.194903,81.800329
-arrival,machinery,703.840305,5.235508,12.8
-arrival,deckhouse,376.017064,22.200604,174.8
-arrival,LNG tank,333.148955,15.931734,15.05
-arrival,reserve,171.476969,11.12772,77.620928
-arrival,containers in the hold,4190.0,6.858964,80.181383
-arrival,containers on deck,8810.0,19.098595,89.181444
-arrival,LNG,26.879685,15.931734,15.05
-arrival,gas oil (double bottom),4.339664,0.4,12.8
-arrival,stores,6.434724,6.7956,143.360985
-arrival,HFO back-up (double bottom),141.752375,0.4,12.8
-arrival,TOTAL,21924.731889,12.722727,82.266265
+departure,steel,5361.06355,7.836408,81.548479
+departure,outfit,1762.713216,12.684356,81.548479
+departure,machinery,703.408623,5.44564,12.8
+departure,deckhouse,364.300984,22.441442,174.8
+departure,LNG tank,332.244233,16.484042,15.05
+departure,reserve,170.474612,11.523552,77.268617
+departure,containers in the hold,4470.0,7.310398,80.570126
+departure,containers on deck,8530.0,19.506373,89.181444
+departure,LNG,268.52979,16.484042,15.05
+departure,gas oil (double bottom),43.390815,0.67705,12.8
+departure,stores,64.336324,7.12806,143.383136
+departure,HFO back-up (double bottom),141.61154,0.67705,12.8
+departure,TOTAL,22212.073687,12.961179,81.410208
+arrival,steel,5361.06355,7.836408,81.548479
+arrival,outfit,1762.713216,12.684356,81.548479
+arrival,machinery,703.408623,5.44564,12.8
+arrival,deckhouse,364.300984,22.441442,174.8
+arrival,LNG tank,332.244233,16.484042,15.05
+arrival,reserve,170.474612,11.523552,77.268617
+arrival,containers in the hold,4470.0,7.310398,80.570126
+arrival,containers on deck,8530.0,19.506373,89.181444
+arrival,LNG,26.852979,16.484042,15.05
+arrival,gas oil (double bottom),4.339081,0.67705,12.8
+arrival,stores,6.433632,7.12806,143.383136
+arrival,HFO back-up (double bottom),141.61154,0.67705,12.8
+arrival,TOTAL,21873.442451,12.959628,82.101854

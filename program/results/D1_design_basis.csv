@@ -17,6 +17,9 @@ w_DH,2.1,Given or chosen,"double hull, double bottom, coaming, margin under the 
 h_DB,0.8,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
 h_CO,1.6,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
 c_HC,0.49,Given or chosen,"double hull, double bottom, coaming, margin under the hatch cover"
+H_DB_RULE,True,Given or chosen,
+H_DB_MIN,0.76,Given or chosen,"m, SOLAS II-1/9.2 limits"
+H_DB_MAX,2.0,Given or chosen,"m, SOLAS II-1/9.2 limits"
 t_cover,0.6,Given or chosen,hatch cover
 n_l,2,Given or chosen,deck bays over the engine room
 BRIDGE,'forward',Given or chosen,"""forward"", the deckhouse on the forecastle over the fore peak (the brief); ""aft"", over the engine room"

@@ -1,32 +1,32 @@
 quantity,value,unit
 L_BP,180.8,m
 B,27.082,m
-D,11.326,m
-T,7.025391,m
-C_B,0.628408,-
-C_P,0.637916,-
+D,11.8801,m
+T,7.011313,m
+C_B,0.628191,-
+C_P,0.637696,-
 C_M,0.985095,-
-C_WP,0.801457,-
-C_VP,0.784082,-
-LCB,-3.999993,% L
-displacement,22265.278712,t
-GT,14457.253495,-
-NT,5896.603196,-
+C_WP,0.801343,-
+C_VP,0.783923,-
+LCB,-3.999992,% L
+displacement,22213.000901,t
+GT,15260.763917,-
+NT,5641.962659,-
 bays,22,-
 rows in the hold,9,-
 tiers in the hold,4,-
-tiers on deck,5,-
-TEU in the hold,486,TEU
-TEU on deck,1125,TEU
-TEU capacity,1611,TEU
-LNG on board,268.796848,t
-LNG tank,663.69592,m3
-LNG tank empty,333.148955,t
+tiers on deck,4,-
+TEU in the hold,512,TEU
+TEU on deck,900,TEU
+TEU capacity,1412,TEU
+LNG on board,268.52979,t
+LNG tank,663.036519,m3
+LNG tank empty,332.244233,t
 deck bays under the tank,2,-
-TEU lost to the tank,110,TEU
+TEU lost to the tank,88,TEU
 bunkering every,2,round voyages
-tank volume: gas oil,53.09707,m3
+tank volume: gas oil,53.089938,m3
 tank volume: fresh water,47.46924,m3
-tank volume: lubricating oil,14.430277,m3
-tank volume: HFO back-up,155.181547,m3
-"tank volume: LNG (tank, lng_tank.py)",663.69592,m3
+tank volume: lubricating oil,14.417664,m3
+tank volume: HFO back-up,155.02737,m3
+"tank volume: LNG (tank, lng_tank.py)",663.036519,m3

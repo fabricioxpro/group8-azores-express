@@ -1,0 +1,60 @@
+STU-D5 VALIDATION NOTE, Group 8 Azores Express (d5/d5_validation.py)
+Our ship (group8_ship.json, 2026-12-07): 1611 TEU, L_BP 180.8 x B 27.08 x D 11.33 m, T 7.03 m, Delta 22,265 t, LS 8,745 t, DWT 13,518 t, MCR 9,623 kW at 18.0 kn, price 49.16 MEUR = 54.0 MUSD (FX 1.0989)
+Reference ships: D2, n = 12 (1000-1809 TEU, built 2015-2026)
+
+STU-D5.1  ERROR PER QUANTITY vs THE D2 SHIPS (fit y = a TEU^b at our TEU)
+quantity                        n       fit      ours   error  scatter          D2 range  verdict
+length L_BP                     5     159.0     180.8  +13.7%     2.3%    145.2-   164.0  OUTSIDE the scatter, outside the D2 range
+beam B                         12      27.5      27.1   -1.4%     3.2%     24.5-    28.4  inside the scatter
+depth D                         8      14.2      11.3  -20.2%     5.4%     12.5-    14.8  OUTSIDE the scatter, outside the D2 range
+draught T (summer/scantling)   10       9.5       7.0  -26.2%     7.9%      8.1-    10.5  OUTSIDE the scatter, outside the D2 range
+draught T (design)              6       8.5       7.0  -17.5%     3.5%      8.0-     8.8  OUTSIDE the scatter, outside the D2 range
+deadweight DWT (summer)        12  21,261.1  13,518.3  -36.4%    14.6% 12,265.0-24,420.0  OUTSIDE the scatter
+MCR at 18 kn                    7  10,830.1   9,623.2  -11.1%    20.9%  8,570.7-14,169.6  inside the scatter
+Admiralty C (DWT based)         7       411       344  -16.3%    21.7%      236-     506  lower C = more power
+
+Ship by ship (fewer than 4 D2 ships have the data: tagged To be checked)
+  light ship per TEU                 ours   5.4285  R02   6.2892 t/TEU   -13.7%
+  light ship / (L B D)               ours   0.1577  R02   0.1327 t/m3    +18.8%
+  light ship / displacement (design) ours   0.3928  R02   0.3564 -       +10.2%
+  displacement per TEU (design)      ours  13.8208  R02  17.6463 t/TEU   -21.7%
+  installed gensets: ours 4 x 900 = 3,600 kWe + PTO 2,000 kW, 300 reefer plugs -> 12.0 kWe/plug
+     R02 Tropic Hope          2,994 kWe + PTO 2,000 kW, 260 plugs -> 11.5 kWe/plug
+     R12 Nordleopard (Topaz 1 4,598 kWe, 350 plugs -> 13.1 kWe/plug
+     mean 12.3 kWe/plug -> ours -2.6%
+  newbuilding price: ours 54.0 MUSD (contract 2027, LNG dual-fuel, 33.5 kUSD/TEU)
+     R04 KMTC Tokyo            1809 TEU HFO               25.0 MUSD (2018, proxy: same yard, same size, same year)
+     R05 Langeness (Huanghai   1781 TEU HFO               28.0 MUSD (2021, estimate: same yard, same size, same year)
+     R07 Eco Maestro           1260 TEU methanol dual-fu  30.0 MUSD (2022, estimate: same owner, methanol DF 1,250 TEU)
+     R10 Seaboard Legend       1208 TEU HFO (methanol-re  34.0 MUSD (2026, proxy: same yard group, 1,200 TEU, 2026)
+     D2 mean 29.2 MUSD (range 25-34) -> ours +85%, +59% above the highest (2026, methanol-ready)
+     our price = cost 36.28 MEUR x 1.355 (overheads, margin); dual-fuel/LNG/cell-guide/shore extras GX 3.74 MEUR = 8% of the price; labour share 29% at 30 EUR/h, 40 h/t steel
+     capital is 12% of the yearly cost: a price at the D2 top (34 MUSD) would lower RFR by about 5% (linear estimate, Assumed)
+
+Nearest D2 ship: R01 Containerships Nord (LNG dual-fuel, WinGD 7RT-flex50DF, 2018)
+                                R01       ours    diff
+  TEU                       1,380.0    1,611.0  +16.7%
+  LOA / L_BP [m]              169.9      180.8   +6.4%
+  B [m]                        26.9       27.1   +0.7%
+  T summer [m]                  9.6        7.0  -26.8%
+  DWT [t]                  20,272.0   13,518.3  -33.3%
+  GT                       17,982.0   14,457.3  -19.6%
+  MCR [kW]                 10,080.0    9,623.2   -4.5%
+  speed [kn]                   19.0       18.0   -5.3%
+  reefer plugs                360.0      300.0  -16.7%
+  (R01: LOA, no L_BP published; our L_BP. R01 MCR is at 19.0 kn, ours at 18.0 kn.)
+
+Context (not a validation basis): Papanikolaou App. A.3 fits at our DWT 13,518 t give Delta +17 %, L +27 %, B +17 %, T -20 %, LS +53 % (program/results/D5_validation.csv): the same direction as the D2 comparison, larger because a DWT basis penalises a ship that carries many TEU per tonne of DWT.
+
+STU-D5.3  HOLD UTILISATION k_U
+(a) program definition hold / (n_B n_R n_T): ours 486 / (22 x 9 x 4) = 0.614; eq. (8) 0.5 C_B + 0.4 = 0.740 at the assumed C_B 0.68, 0.714 at our C_B 0.628
+(b) k_U* = hold TEU x 48.4 m3 per slot / hold box (L_cargo x (B - 2 w_DH) x (D - h_DB)); D2 ships' L_cargo = 0.675 L_BP (our share, Assumed)
+   G8  Azores Express (ours)     1611 TEU, hold  486 (30%), D 11.33 m, box   34,707 m3 -> k_U* 0.678
+   R02 Tropic Hope               1148 TEU, hold  464 (40%), D 14.80 m, box   28,775 m3 -> k_U* 0.780
+   R03 Sabre Trader              1774 TEU, hold  668 (38%), D 14.20 m, box   35,898 m3 -> k_U* 0.901
+   R04 KMTC Tokyo                1809 TEU, hold  558 (31%), D 14.30 m, box   34,576 m3 -> k_U* 0.781
+   R12 Nordleopard (Topaz 1700)  1730 TEU, hold  668 (39%), D 14.20 m, box   34,930 m3 -> k_U* 0.926
+   D2 mean k_U* 0.847 (range 0.780-0.926); ours 0.678 (-20%)
+(c) Stage 1 (N_H 419, 9 rows, 4 tiers): eq. (8) k_U 0.740 -> 16 bays; calibrated k_U 0.614 -> 20 bays; the closed ship has 22.
+    Stage 2 adds two bays while the hold is short and never removes any, so a k_U that is too HIGH only costs extra rounds, while one that is too LOW would fix a ship longer than needed.
+

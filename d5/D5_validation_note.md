@@ -93,9 +93,9 @@ Figure: `d5/d5_validation.png` (our ship on the D2 scatter, with the band of the
   - So eq. (8) **overestimates k_U by 20 %** on our lines.
 - **Comparison with the D2 ships.** The D2 ships' bay, row and tier counts are not published, so k_U* uses a continuous grid:
   - k_U* = hold TEU × v_slot / V_box, where v_slot = 6.55 × 2.54 × 2.909 = 48.4 m³ and V_box = L_cargo (B − 2 w_DH)(D − h_DB).
-  - The D2 ships' L_cargo is taken as 0.675 L_BP, our share (Assumed).
-  - Results: R02 0.780, R03 0.901, R04 0.781, R12 0.926; mean **0.847**. Ours is 0.678 (−20 %).
-  - The deeper D2 hulls stack more tiers in a box of the same size.
+  - Ours: L_cargo = 22 bays × 6.55 m = 144.1 m. D2 ships: L_cargo = L_BP − 36.7 m, the program's end allowances (aft peak 4.0, engine room 17.6, fore peak 15.1 m; Assumed).
+  - Results: R02 0.697, R03 0.783, R04 0.680, R12 0.808; mean **0.742**. Ours is 0.678 (−9 %), at the bottom of the D2 range: our hold packs about as well as the D2 holds.
+  - Correction, 8 Dec 2026: a first version gave the D2 ships L_cargo = 0.675 L_BP (the ratios that the program does not use) and so overstated their k_U* (mean 0.847, ours −20 %).
 - **Effect on D6: none.** Stage 1 with eq. (8) starts at 16 bays; with the calibrated 0.614 it starts at 20. Stage 2 adds two bays while the hold is short and never removes any, so both end at our 22 bays.
   - A k_U that is too high costs only extra rounds. One that is too low would fix a ship longer than needed.
 - **Decision (8 Dec 2026):** report the calibrated k_U = 0.61 here and leave `program/stage1.py` unchanged.
@@ -111,7 +111,7 @@ Figure: `d5/d5_validation.png` (our ship on the D2 scatter, with the band of the
 | DWT | below the D2 fit | explained by 10 t/TEU sizing |
 | Light ship | 1 reference ship only | To be checked |
 | Newbuilding price | +85 % | correction stated: RFR −4 to −5 % at D2 price levels |
-| k_U | eq. (8) 20 % high | calibrated to 0.61, no effect on D6 |
+| k_U | eq. (8) 20 % high; hold packing within 9 % of the D2 ships | calibrated to 0.61, no effect on D6 |
 
 ## Sources for the added D2 data
 

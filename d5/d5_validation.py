@@ -214,9 +214,12 @@ say(f"(a) program definition hold / (n_B n_R n_T): ours {s['hold']} / ({n_B} x {
     f"{s['C_B']:.3f}")
 
 slot = I.bay * 2.54 * (I.h_c + I.gap)                # m3 of hold box per TEU slot (bay x row pitch x tier pitch)
-cargo_share = 1 - I.r_AP - I.r_ER - I.r_FP           # our share of L_BP that is holds (ASSUMED for the D2 ships)
+# the D2 ships' cargo length = L_BP less the program's end allowances in metres (aft peak, engine room, fore peak;
+# inputs.py USE_RATIOS = False), the same basis as our ship (ASSUMED for the D2 ships). Corrected 8 Dec 2026: the
+# first version used the unused ratios r_AP + r_ER + r_FP (0.675 L) for the D2 ships against our real 0.797 L.
+ENDS = stage1_ends = I.L_AP_m + I.L_ER_m + I.L_FP_m
 def kU_star(L, B, D, hold, L_cargo=None):
-    L_cargo = L * cargo_share if L_cargo is None else L_cargo
+    L_cargo = L - ENDS if L_cargo is None else L_cargo
     box = L_cargo * (B - 2 * I.w_DH) * (D - I.h_DB)
     return hold * slot / box, box
 k_our, box_our = kU_star(s["L"], s["B"], s["D"], s["hold"], L_cargo=n_B * I.bay)
@@ -228,7 +231,7 @@ for _, r in ref.dropna(subset=["hold_TEU", "Lpp", "D"]).iterrows():
                       hold_share=r.hold_TEU / r.TEU, box_m3=box, kU_star=k))
 kdf = pd.DataFrame(krows)
 say(f"(b) k_U* = hold TEU x {slot:.1f} m3 per slot / hold box (L_cargo x (B - 2 w_DH) x (D - h_DB)); "
-    f"D2 ships' L_cargo = {cargo_share:.3f} L_BP (our share, Assumed)")
+    f"D2 ships' L_cargo = L_BP - {ENDS:.1f} m (the program's ends, Assumed); ours {n_B} bays x {I.bay:.2f} m")
 for _, r in kdf.iterrows():
     say(f"   {r.id:3s} {r.ship[:24]:24s} {r.TEU:5.0f} TEU, hold {r.hold_TEU:4.0f} ({r.hold_share:.0%}), "
         f"D {r.D:5.2f} m, box {r.box_m3:8,.0f} m3 -> k_U* {r.kU_star:.3f}")

@@ -50,13 +50,13 @@ Context (not a validation basis): Papanikolaou App. A.3 fits at our DWT 13,518 t
 
 STU-D5.3  HOLD UTILISATION k_U
 (a) program definition hold / (n_B n_R n_T): ours 486 / (22 x 9 x 4) = 0.614; eq. (8) 0.5 C_B + 0.4 = 0.740 at the assumed C_B 0.68, 0.714 at our C_B 0.628
-(b) k_U* = hold TEU x 48.4 m3 per slot / hold box (L_cargo x (B - 2 w_DH) x (D - h_DB)); D2 ships' L_cargo = 0.675 L_BP (our share, Assumed)
+(b) k_U* = hold TEU x 48.4 m3 per slot / hold box (L_cargo x (B - 2 w_DH) x (D - h_DB)); D2 ships' L_cargo = L_BP - 36.7 m (the program's ends, Assumed); ours 22 bays x 6.55 m
    G8  Azores Express (ours)     1611 TEU, hold  486 (30%), D 11.33 m, box   34,707 m3 -> k_U* 0.678
-   R02 Tropic Hope               1148 TEU, hold  464 (40%), D 14.80 m, box   28,775 m3 -> k_U* 0.780
-   R03 Sabre Trader              1774 TEU, hold  668 (38%), D 14.20 m, box   35,898 m3 -> k_U* 0.901
-   R04 KMTC Tokyo                1809 TEU, hold  558 (31%), D 14.30 m, box   34,576 m3 -> k_U* 0.781
-   R12 Nordleopard (Topaz 1700)  1730 TEU, hold  668 (39%), D 14.20 m, box   34,930 m3 -> k_U* 0.926
-   D2 mean k_U* 0.847 (range 0.780-0.926); ours 0.678 (-20%)
+   R02 Tropic Hope               1148 TEU, hold  464 (40%), D 14.80 m, box   32,200 m3 -> k_U* 0.697
+   R03 Sabre Trader              1774 TEU, hold  668 (38%), D 14.20 m, box   41,281 m3 -> k_U* 0.783
+   R04 KMTC Tokyo                1809 TEU, hold  558 (31%), D 14.30 m, box   39,729 m3 -> k_U* 0.680
+   R12 Nordleopard (Topaz 1700)  1730 TEU, hold  668 (39%), D 14.20 m, box   39,994 m3 -> k_U* 0.808
+   D2 mean k_U* 0.742 (range 0.680-0.808); ours 0.678 (-9%)
 (c) Stage 1 (N_H 419, 9 rows, 4 tiers): eq. (8) k_U 0.740 -> 16 bays; calibrated k_U 0.614 -> 20 bays; the closed ship has 22.
     Stage 2 adds two bays while the hold is short and never removes any, so a k_U that is too HIGH only costs extra rounds, while one that is too LOW would fix a ship longer than needed.
 

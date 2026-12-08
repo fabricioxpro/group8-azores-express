@@ -462,7 +462,9 @@ def d1(D, A, R):
     D.para(f"The ship makes {pw['trial speed'][0]:.2f} kn on trial and {pw['top speed'][0]:.2f} kn at full power. In "
            f"service it needs {pw['service power (sea margin)'][0]:,.0f} kW at {In['V']:.1f} kn with a sea margin of "
            f"{In['SEA_POWER']:.0%}; the week needs only {In['V_OP']:.2f} kn, {pw['power at V_OP'][0]:,.0f} kW or "
-           f"{pw['power at V_OP'][0] / MCR:.0%} of the MCR.")
+           f"{pw['power at V_OP'][0] / MCR:.0%} of the MCR for propulsion, "
+           f"{(pw['power at V_OP'][0] + s['el']['pto_shaft']) / MCR:.0%} with the shaft generator carrying the sea "
+           f"electric load ({s['el']['pto_shaft']:,.0f} kW at the shaft).")   # G8 (STU-SP02.7, 8 Dec 2026): + PTO
     D.gap("Discussion: the speed margins, and what the low load in service means for the engine (consumption and "
           "methane slip at part load)")
     D.h2("STU-D1.4 Round voyages between LNG bunkerings")
@@ -579,7 +581,9 @@ def d3(D, A, R):
                f"{In['ENGINE_LOAD']:.0%} MCR rating at the contract speed of {In['V']:.1f} kn; the calm-water curve "
                f"reaches it at the trial speed of {pw['trial speed'][0]:.2f} kn and the MCR at the top speed of "
                f"{pw['top speed'][0]:.2f} kn. At the operating speed of {In['V_OP']:.2f} kn the ship needs "
-               f"{pw['power at V_OP'][0]:,.0f} kW with the sea margin, {pw['power at V_OP'][0] / MCR:.0%} of the MCR.")
+               f"{pw['power at V_OP'][0]:,.0f} kW with the sea margin, {pw['power at V_OP'][0] / MCR:.0%} of the MCR "
+               f"for propulsion, {(pw['power at V_OP'][0] + s['el']['pto_shaft']) / MCR:.0%} with the shaft "
+               f"generator's {s['el']['pto_shaft']:,.0f} kW.")   # G8 (STU-SP02.7, 8 Dec 2026): + PTO
         D.gap("Discussion: the shape of the curve (where the wave resistance grows fastest) and the margins between "
               "the four speeds")
     else:
@@ -804,7 +808,9 @@ def d7(D, A, R):
            f"{ee['margin']:.1%}. The CII rating is {years[0]['rating']} in {years[0]['year']}"
            + (f" and falls to D from {first_d}" if first_d else "") + ".")
     D.gap(f"To complete: the consumption and methane slip as functions of the engine load (the program takes them "
-          f"fixed, while the engine runs at about {A['ship']['P_op'] / ee['MCR']:.0%} MCR in service); the measures "
+          f"fixed, while the engine runs at about {(A['ship']['P_op'] + A['ship']['el']['pto_shaft']) / ee['MCR']:.0%} "
+          f"MCR in service with the shaft generator, {A['ship']['P_op'] / ee['MCR']:.0%} for propulsion alone); the "
+          "measures "   # G8 (STU-SP02.7, 8 Dec 2026): + PTO
           "that keep the CII at C or better")
 
     D.h2("STU-D7.2 Intact stability")

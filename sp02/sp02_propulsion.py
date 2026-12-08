@@ -171,7 +171,7 @@ def field(n, cyl=None):
 def run():
     r = design(X_D6)
     s = r["ship"]
-    MCR = s["P"] / I.ENGINE_LOAD                                  # the course's MCR (eta0 0.60 assumed)
+    MCR = s["P"] / I.ENGINE_LOAD                                  # the course's MCR (eta0 = inputs.ETA0, 0.589 since change 16)
     T_d, T_b = s["T"], r["s4"]["bal_dep"]["T"]
     D, AE, Z = s["prop"]["Dp"], s["prop"]["AE"], I.Z_BLADES
     PROP.update(D=D, AE=AE)
@@ -249,7 +249,7 @@ def run():
     PROP["D"] = D
     V_trial, p_trial = speed_at_power(r, MCR, D, PD, AE, T_b)
     out["trial"] = (V_trial, p_trial)
-    # the MCR this propeller needs for 18.0 kn with the sea margin at ENGINE_LOAD (against the course's eta0 0.60)
+    # the MCR this propeller needs for 18.0 kn with the sea margin at ENGINE_LOAD (against the program's eta0 = inputs.ETA0)
     # operating speed V_OP: propulsion + PTO
     p_op, c_op = power_at(r, I.V_OP, D, PD, AE, None, I.SEA_POWER)
     out["op"] = p_op
@@ -278,7 +278,7 @@ def report(o):
           f"{o['T_b']:.2f} m); course MCR {o['MCR']:,.0f} kW (eta0 {I.ETA0} assumed); propeller D {o['D']:.2f} m "
           f"(DP_T {I.DP_T} x T), Z {I.Z_BLADES}, AE/A0 {o['AE']:.3f} (Keller, course)")
     print("\nSP02.1 RESISTANCE (course Holtrop-Mennen on our hull) and the course Baseline A (baseline_A.json)")
-    print("  V kn   Fn     RT kN  RF(1+k1)   RW    PE kW    w      t     etaR   PB kW (eta0 0.60) | Baseline A PE   PB")
+    print(f"  V kn   Fn     RT kN  RF(1+k1)   RW    PE kW    w      t     etaR   PB kW (eta0 {I.ETA0}) | Baseline A PE   PB")
     for q in o["curve"]:
         a = (f"{q['PE_A']:9,.0f} {q['PB_A']:7,.0f}" if q["PE_A"] else "        -       -")
         print(f"  {q['V']:4d}  {q['Fn']:.3f}  {q['RT']:6.1f}  {q['RF_k1']:7.1f}  {q['RW']:6.1f}  {q['PE']:7,.0f}  "
@@ -359,7 +359,7 @@ def figures(o):
     fig, ax = plt.subplots(figsize=(7, 4.5))
     V = [q["V"] for q in o["curve"]]
     ax.plot(V, [q["PE"] for q in o["curve"]], "C0-o", label="P_E, Group 8 ship")
-    ax.plot(V, [q["PB_course"] for q in o["curve"]], "C3-o", label="P_B calm (eta0 0.60), Group 8 ship")
+    ax.plot(V, [q["PB_course"] for q in o["curve"]], "C3-o", label=f"P_B calm (eta0 {I.ETA0}), Group 8 ship")
     VA = [q["V"] for q in o["curve"] if q["PE_A"]]
     ax.plot(VA, [q["PE_A"] for q in o["curve"] if q["PE_A"]], "C0--x", label="P_E, course Baseline A")
     ax.plot(VA, [q["PB_A"] for q in o["curve"] if q["PB_A"]], "C3--x", label="P_B, course Baseline A")
@@ -375,7 +375,7 @@ def figures(o):
 def write_csv(o):
     with open(os.path.join(HERE, "sp02_results.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["V kn", "Fn", "RT kN", "PE kW", "w", "t", "etaR", "PB calm kW (eta0 0.60)", "Baseline A PE kW",
+        w.writerow(["V kn", "Fn", "RT kN", "PE kW", "w", "t", "etaR", f"PB calm kW (eta0 {I.ETA0})", "Baseline A PE kW",
                     "Baseline A PB kW"])
         for q in o["curve"]:
             w.writerow([q["V"], round(q["Fn"], 4), round(q["RT"], 1), round(q["PE"]), round(q["w"], 3),

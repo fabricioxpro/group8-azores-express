@@ -148,3 +148,12 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 edge 17.5-19 deg, D 11.33 m, B/D 2.39; Stage 4 checks GM only). Decision h: ship kept; deck-cargo
                 limit 1,104 TEU x 10 t (85 %); 1,244 TEU with weathertight coamings and DB ballast. SF/BM within the
                 allowable (worst 86 %); W_min short of the S11A sagging wave (W >= 12.06 m3). Pumps 2 x 350 m3/h, UV.
+18  2026-12-08  STU-D3.3,   report_doc.py,   Text only. The draft report quoted the engine load in service as propulsion  The PTO carries the sea
+                D7.1,       ../sp02/sp02_    alone (~53 % MCR); it now also gives it with the shaft generator carrying    electric load (change 5),
+                SP02.7      propulsion.py    the sea electric load (P_op + el["pto_shaft"]) / MCR, about 72 %, as SP02.7  so the engine runs at
+                                             (three sentences: D3.3 speeds, D3.3 speed-power, D7.1). SP02 printout and    about 72 % MCR, not 53 %
+                                             CSV labels read eta0 from inputs.ETA0 (0.589) instead of the old "0.60"
+                Moved: nothing in the design (group8_ship.json values unchanged). Printouts outputs/program/report_14.txt,
+                sp02/sp02_output.txt. The trial/top speeds of the generated datasheet (course definitions: design draught,
+                90 % and 100 % MCR) differ from SP02's (D1 definitions: trial at the ballast draught): kept; the hand-in
+                datasheet uses the D1/SP02 definitions and says so

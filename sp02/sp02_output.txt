@@ -1,7 +1,7 @@
 SP02 PROPULSION MATCHING, D6 ship 180.8 x 27.08 x 11.33 m, T 7.03 m (ballast 5.69 m); course MCR 9,623 kW (eta0 0.589 assumed); propeller D 5.62 m (DP_T 0.8 x T), Z 4, AE/A0 0.604 (Keller, course)
 
 SP02.1 RESISTANCE (course Holtrop-Mennen on our hull) and the course Baseline A (baseline_A.json)
-  V kn   Fn     RT kN  RF(1+k1)   RW    PE kW    w      t     etaR   PB kW (eta0 0.60) | Baseline A PE   PB
+  V kn   Fn     RT kN  RF(1+k1)   RW    PE kW    w      t     etaR   PB kW (eta0 0.589) | Baseline A PE   PB
     10  0.121   170.3    134.4     0.3      876  0.302  0.170  1.010    1,230        |       870   1,203
     11  0.133   204.5    160.7     1.0    1,157  0.301  0.170  1.010    1,630        |     1,150   1,596
     12  0.146   242.4    189.2     2.4    1,496  0.300  0.170  1.010    2,114        |     1,486   2,070

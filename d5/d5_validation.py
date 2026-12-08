@@ -2,7 +2,8 @@
 
     cd d5 && python d5_validation.py      (a few seconds; Colab: run from the repo root with %cd d5)
 
-Writes d5_output.txt (the note's numbers), d5_validation.csv (STU-D5.1 table), d5_kU.csv (STU-D5.3) and
+Writes d5_output.txt (the note's numbers), d5_validation.csv (STU-D5.1 table), d5_kU.csv (STU-D5.3),
+d5_price_sensitivity.csv (STU-D5.2) and
 d5_validation.png (the ship on the D2 scatter).
 
 WHAT IT DOES
@@ -162,9 +163,21 @@ bc = eco["bc"]
 say(f"     our price = cost {bc['cost']/1e6:.2f} MEUR x {bc['price']/bc['cost']:.3f} (overheads, margin); "
     f"dual-fuel/LNG/cell-guide/shore extras GX {bc['GX']/1e6:.2f} MEUR = {bc['GX']/bc['price']:.0%} of the price; "
     f"labour share {bc['labour_share']:.0%} at {I.LABOUR_COST:.0f} EUR/h, {I.MH_PER_T:.0f} h/t steel")
-cap_share = eco["fin"]["capital_year"] / eco["annual"]
-say(f"     capital is {cap_share:.0%} of the yearly cost: a price at the D2 top ({p_hi:.0f} MUSD) would lower RFR by "
-    f"about {cap_share * (1 - p_hi / (PRICE_USD / 1e6)):.0%} (linear estimate, Assumed)")
+# STU-D5.2 price sensitivity (decision 8 Dec: report, no re-run). The yearly costs do not depend on the price in
+# economics.py, so the capital-recovery form there (RFR_crf = RFR) gives the change exactly:
+# dRFR = CRF x d(price) / TEU per year; the same shift applies to RFR_ship.
+fin, teu_year = eco["fin"], eco["voy"]["teu_year"]
+say(f"     STU-D5.2 price sensitivity (CRF {fin['crf']:.4f}, {teu_year:,.0f} TEU/year; RFR {fin['RFR']:.1f}, "
+    f"RFR_ship {fin['RFR_ship']:.1f} EUR/TEU):")
+sens = []
+for name, p_usd in [("D2 mean", p_mean), ("D2 top", p_hi)]:
+    p_eur = p_usd * 1e6 / I.FX
+    d_rfr = fin["crf"] * (p_eur - PRICE_EUR) / teu_year
+    sens.append(dict(case=name, price_MUSD=p_usd, price_MEUR=p_eur / 1e6, RFR=fin["RFR"] + d_rfr,
+                     RFR_ship=fin["RFR_ship"] + d_rfr, dRFR=d_rfr))
+    say(f"       price at the {name} {p_usd:.1f} MUSD = {p_eur/1e6:.1f} MEUR -> RFR {fin['RFR'] + d_rfr:.1f} "
+        f"({d_rfr / fin['RFR']:+.1%}), RFR_ship {fin['RFR_ship'] + d_rfr:.1f} ({d_rfr / fin['RFR_ship']:+.1%}) EUR/TEU")
+pd.DataFrame(sens).to_csv(os.path.join(HERE, "d5_price_sensitivity.csv"), index=False, float_format="%.3f")
 say()
 
 # ---- nearest ship R01
@@ -269,4 +282,4 @@ fig.suptitle("STU-D5.1  Group 8 ship against the D2 reference ships (band = fit 
 fig.savefig(os.path.join(HERE, "d5_validation.png"), dpi=200)
 
 open(os.path.join(HERE, "d5_output.txt"), "w").write("\n".join(OUT) + "\n")
-print("\nwrote d5_output.txt, d5_validation.csv, d5_kU.csv, d5_validation.png")
+print("\nwrote d5_output.txt, d5_validation.csv, d5_kU.csv, d5_price_sensitivity.csv, d5_validation.png")

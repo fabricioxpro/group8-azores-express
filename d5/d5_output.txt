@@ -29,7 +29,9 @@ Ship by ship (fewer than 4 D2 ships have the data: tagged To be checked)
      R10 Seaboard Legend       1208 TEU HFO (methanol-re  34.0 MUSD (2026, proxy: same yard group, 1,200 TEU, 2026)
      D2 mean 29.2 MUSD (range 25-34) -> ours +85%, +59% above the highest (2026, methanol-ready)
      our price = cost 36.28 MEUR x 1.355 (overheads, margin); dual-fuel/LNG/cell-guide/shore extras GX 3.74 MEUR = 8% of the price; labour share 29% at 30 EUR/h, 40 h/t steel
-     capital is 12% of the yearly cost: a price at the D2 top (34 MUSD) would lower RFR by about 5% (linear estimate, Assumed)
+     STU-D5.2 price sensitivity (CRF 0.0937, 87,229 TEU/year; RFR 511.2, RFR_ship 239.1 EUR/TEU):
+       price at the D2 mean 29.2 MUSD = 26.6 MEUR -> RFR 487.0 (-4.7%), RFR_ship 214.9 (-10.1%) EUR/TEU
+       price at the D2 top 34.0 MUSD = 30.9 MEUR -> RFR 491.7 (-3.8%), RFR_ship 219.6 (-8.2%) EUR/TEU
 
 Nearest D2 ship: R01 Containerships Nord (LNG dual-fuel, WinGD 7RT-flex50DF, 2018)
                                 R01       ours    diff

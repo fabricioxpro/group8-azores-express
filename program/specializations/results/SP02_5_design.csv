@@ -1,0 +1,24 @@
+quantity,value,unit
+design described,SP02 optimum,-
+engine,"MAN 51/60DF (course, 60 Hz)",-
+propeller diameter,5.5418,m
+largest the stern allows (DP_T x T),5.5471,m
+blades,5,-
+pitch ratio P/D (design),0.96,-
+blade area AE/A0,0.7583,-
+propeller speed at the engine's nominal speed,127.2877,rpm
+gear ratio engine / propeller,4.0381,-
+MCR needed by the SP02 optimum (service P_B / EM),10571.8415,kW
+Baseline A's MCR,9690.2066,kW
+cylinders,6,-
+"engine rating, diesel mode (MCR)",12660.0,kW
+"engine rating, gas mode",6000.0,kW
+engine speed,514.0,rpm
+service speed at CSR,19.018,kn
+trial speed at CSR,19.7239,kn
+"top speed at MCR, trial",19.7239,kn
+PTO shaft power at sea (Baseline A (electric.py)),1877.1385,kW
+"engine at V_OP with the PTO, CPP at nominal speed",7813.93,kW
+PTI shaft power from the gensets,1174.581,kW
+speed on the gensets through the PTI (service resistance),9.201,kn
+speed with the PTI at its rating,9.201,kn

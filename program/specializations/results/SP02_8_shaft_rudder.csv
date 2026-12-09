@@ -1,0 +1,9 @@
+quantity,value,unit,source
+power on the shafts (MCR),12660.0,kW,the described design
+propeller speed at MCR,127.2877,rpm,engine rpm / gear
+shaft steel tensile strength,600.0,N/mm2,ASSUMED
+"intermediate shaft, least diameter",418.4793,mm,"IACS UR M68.4, F 100, k 1.0"
+"propeller shaft, least diameter",510.5447,mm,"IACS UR M68.4, F 100, k 1.22"
+"rudder area, DNV guide",19.5684,m2,T L/100 (1 + 25 (B/L)^2)
+"rudder area, 1.5 % of L T",18.8046,m2,Wartsila encyclopedia
+rudder area / L T,0.0156,-,

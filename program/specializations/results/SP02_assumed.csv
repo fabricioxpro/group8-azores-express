@@ -1,0 +1,14 @@
+input,value,unit,why / source to replace it with
+SEA_MARGIN,0.15,-,"sea margin on the resistance: weather and fouling (Klein Woud and Stapersma 2002, eq. 11.1: 1.10-1.25; the Baseline's power uses 10 %)"
+ENGINE_MARGIN,0.9,-,engine margin: CSR / MCR (Klein Woud and Stapersma eq. 11.4: 0.80-0.90; the Baseline's ENGINE_LOAD)
+DESIGN_MARGIN,0.05,-,design margin on the predicted calm-water resistance: the uncertainty of Holtrop-Mennen at this stage of the design (ASSUMED; on trial and service alike)
+LRM,0.05,-,"light-running margin wanted, fixed pitch (Klein Woud and Stapersma 2002, eq. 11.5: 5-6 %)"
+RPM_LO,100,rpm,FIXED in this exercise: lowest propeller speed searched (the gearbox makes any ratio)
+RPM_HI,220,rpm,FIXED in this exercise: highest propeller speed searched
+N_ENGINE,514.0,rpm,"FIXED in this exercise: nominal engine speed, MAN 51/60DF at 60 Hz (500 rpm at 50 Hz)"
+KW_CYL_GAS,1000.0,kW,"FIXED in this exercise: kW per cylinder in gas mode (MAN 51/60DF: 1,000 gas / 1,050 diesel; check the project guide)"
+CYLINDERS,"6,7,8,9,12,14,16,18",-,FIXED in this exercise: cylinder numbers of the engine family (in-line and V)
+N_MIN,0.4,-,FIXED in this exercise: lowest engine speed / nominal (the envelope's left end)
+GAS_TORQUE,0.9,-,"gas-mode torque limit below 50 % speed, share of full torque, rising to 1.0 at 75 % (knock and air-fuel ratio; ASSUMED from Klein Woud and Stapersma ch. 7)"
+SHAFT_SIGMA_B,600.0,N/mm2,tensile strength of the shaft steel (carbon-manganese; IACS UR M68 allows at most 600 for propeller shafts)
+ETA_PTI,0.92,-,PTI: shaft kW / electric kW (motor and converter)

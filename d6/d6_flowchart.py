@@ -97,13 +97,16 @@ c.node("row", "process", "row(): store x, objectives (MCR, RFR, TEU, EEDI, price
 c.node("more", "decision", "more\\ncandidates?")
 c.node("any", "decision", "any\\nfeasible?")
 c.node("none", "terminator", "END: no feasible ship\\n(printed with the failing constraints)")
+c.node("isx", "decision", "D6_IS_X among\\nthe feasible?")
+c.node("ispk", "process", "take x* = D6_IS_X: the least-MCR feasible ship that passes\\nIS Code 2008 Part A 2.2 + 2.3 (G8, 9 Dec 2026)")
+c.node("isd", "data", "sp07/sp07_d6_is.py (run apart, about 45 min): SP07 large-angle\\ncheck on the feasible ships in MCR order -> D6_IS_X in inputs.py")
 c.node("ch", "process", "choose(): least MCR among the feasible;\\nties within 0.5 % (TIE_MCR) -> most TEU, then least RFR;\\n"
                         "for that hull, the bunkering interval with the least RFR")
 c.node("par", "process", "pareto(): MCR vs RFR, TEU lost vs bunkering calls, EEDI vs price\\n"
                          "epsilon(): least MCR with the EEDI margin >= each EPS_EEDI")
 c.node("tor", "predefined", "tornado(x*): each TORNADO_INPUT at -/+ 10 %,\\ndesign(x*) and evaluate() again")
 c.node("rep", "process", "report(): tables of the sweep, the choice, the trade-offs, the sensitivity")
-c.node("out", "data", "printout outputs/program/optimize_NN.txt\\n(report.py writes results/ and group8_ship.json)")
+c.node("out", "data", "printout outputs/program/optimize_NN.txt\\n(report.py writes results/, baseline_A.json\\nand its copy group8_ship.json)")
 c.node("e", "terminator", "END")
 c.edge("s", "in"); c.edge("in", "wk"); c.edge("wk", "grid"); c.edge("grid", "next"); c.edge("next", "des")
 c.edge("des", "A", style="dashed", arrowhead="none"); c.same_rank("des", "A")
@@ -113,7 +116,9 @@ c.edge("ev", "jd"); c.edge("jd", "row"); c.edge("inf", "row")
 c.edge("row", "more")
 c.edge("more", "next", "yes", constraint="false")
 c.edge("more", "any", "no")
-c.edge("any", "none", "no"); c.edge("any", "ch", "yes")
+c.edge("any", "none", "no"); c.edge("any", "isx", "yes")
+c.edge("isx", "ispk", "yes"); c.edge("isx", "ch", "no"); c.edge("isd", "isx", style="dashed")
+c.edge("ispk", "par")
 c.edge("ch", "par"); c.edge("par", "tor"); c.edge("tor", "rep"); c.edge("rep", "out"); c.edge("out", "e")
 c.write()
 
@@ -124,6 +129,7 @@ c.node("A", "connector", "A")
 c.node("s", "terminator", "START design(x)")
 c.node("set", "process", "set x on inputs: add_row, add_tier, LCB, N_BUNKER\\n(put back when design() returns)")
 c.node("s1", "predefined", "stage1.run(): N_H = s_H x 1,300 and N_D; rows n_R -> B; tiers n_T -> D;\\n"
+                           "double bottom h_DB = B/20, 0.76-2.0 m (SOLAS II-1/9.2, H_DB_SOLAS);\\n"
                            "bays n_B from k_U = 0.5 C_B + 0.4; first draught T0")
 c.node("init", "process", "round 1: C_B = C_B_assumed 0.68, T = T0, power P = P_START, ballast w = 0")
 c.node("dw", "predefined", "deadweight(P): cargo 13,000 t + LNG, gas oil, HFO back-up, stores (+ w)\\n"

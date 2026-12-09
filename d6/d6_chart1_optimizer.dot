@@ -17,11 +17,14 @@ digraph "d6_chart1_optimizer" {
   more [shape=diamond, label=<more<BR/>candidates?>, margin="0.02,0.02"];
   any [shape=diamond, label=<any<BR/>feasible?>, margin="0.02,0.02"];
   none [shape=box, style=rounded, label=<END: no feasible ship<BR/>(printed with the failing constraints)>];
+  isx [shape=diamond, label=<D6_IS_X among<BR/>the feasible?>, margin="0.02,0.02"];
+  ispk [shape=box, label=<take x* = D6_IS_X: the least-MCR feasible ship that passes<BR/>IS Code 2008 Part A 2.2 + 2.3 (G8, 9 Dec 2026)>];
+  isd [shape=parallelogram, label=<sp07/sp07_d6_is.py (run apart, about 45 min): SP07 large-angle<BR/>check on the feasible ships in MCR order -&gt; D6_IS_X in inputs.py>];
   ch [shape=box, label=<choose(): least MCR among the feasible;<BR/>ties within 0.5 % (TIE_MCR) -&gt; most TEU, then least RFR;<BR/>for that hull, the bunkering interval with the least RFR>];
   par [shape=box, label=<pareto(): MCR vs RFR, TEU lost vs bunkering calls, EEDI vs price<BR/>epsilon(): least MCR with the EEDI margin &gt;= each EPS_EEDI>];
   tor [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD WIDTH="5"></TD><TD>tornado(x*): each TORNADO_INPUT at -/+ 10 %,<BR/>design(x*) and evaluate() again</TD><TD WIDTH="5"></TD></TR></TABLE>>];
   rep [shape=box, label=<report(): tables of the sweep, the choice, the trade-offs, the sensitivity>];
-  out [shape=parallelogram, label=<printout outputs/program/optimize_NN.txt<BR/>(report.py writes results/ and group8_ship.json)>];
+  out [shape=parallelogram, label=<printout outputs/program/optimize_NN.txt<BR/>(report.py writes results/, baseline_A.json<BR/>and its copy group8_ship.json)>];
   e [shape=box, style=rounded, label=<END>];
   s -> in;
   in -> wk;
@@ -40,7 +43,11 @@ digraph "d6_chart1_optimizer" {
   more -> next [xlabel=" yes ", constraint=false];
   more -> any [xlabel=" no "];
   any -> none [xlabel=" no "];
-  any -> ch [xlabel=" yes "];
+  any -> isx [xlabel=" yes "];
+  isx -> ispk [xlabel=" yes "];
+  isx -> ch [xlabel=" no "];
+  isd -> isx [style=dashed];
+  ispk -> par;
   ch -> par;
   par -> tor;
   tor -> rep;

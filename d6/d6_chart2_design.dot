@@ -5,7 +5,7 @@ digraph "d6_chart2_design" {
   A [shape=circle, width=0.35, fixedsize=true, label=<A>];
   s [shape=box, style=rounded, label=<START design(x)>];
   set [shape=box, label=<set x on inputs: add_row, add_tier, LCB, N_BUNKER<BR/>(put back when design() returns)>];
-  s1 [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD WIDTH="5"></TD><TD>stage1.run(): N_H = s_H x 1,300 and N_D; rows n_R -&gt; B; tiers n_T -&gt; D;<BR/>bays n_B from k_U = 0.5 C_B + 0.4; first draught T0</TD><TD WIDTH="5"></TD></TR></TABLE>>];
+  s1 [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD WIDTH="5"></TD><TD>stage1.run(): N_H = s_H x 1,300 and N_D; rows n_R -&gt; B; tiers n_T -&gt; D;<BR/>double bottom h_DB = B/20, 0.76-2.0 m (SOLAS II-1/9.2, H_DB_SOLAS);<BR/>bays n_B from k_U = 0.5 C_B + 0.4; first draught T0</TD><TD WIDTH="5"></TD></TR></TABLE>>];
   init [shape=box, label=<round 1: C_B = C_B_assumed 0.68, T = T0, power P = P_START, ballast w = 0>];
   dw [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD WIDTH="5"></TD><TD>deadweight(P): cargo 13,000 t + LNG, gas oil, HFO back-up, stores (+ w)<BR/>lng_tank.tank(): Type C tank on deck, size and bays it takes</TD><TD WIDTH="5"></TD></TR></TABLE>>];
   hull [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD WIDTH="5"></TD><TD>make_hull(C_B, LCB, L, B, T, D): KCS parent, Lackenby<BR/>L = length(n_B)</TD><TD WIDTH="5"></TD></TR></TABLE>>];

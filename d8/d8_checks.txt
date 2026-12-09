@@ -1,0 +1,25 @@
+SHIP OF RECORD  x = {'s_H': 0.5, 'add_row': 0, 'add_tier': 1, 'n_bunker': 1, 'LCB': -2.0}
+  L_BP 180.80  B 27.082  D 14.789  T 6.934 m;  hull from x -4.70 to 186.35 m (L_OA 191.05 m)
+  bays 22 (+2 over the engine room), rows 9, hold tiers 5, deck tiers 3, double bottom 1.354 m
+
+CONTAINER COUNT, slots drawn (STU-D8.2)
+  hold 678 (program 678), deck 723 (program 723), total 1401 TEU:  SAME
+
+COLLISION BULKHEAD  SOLAS II-1/12
+  Lf 183.10 m (stem to rudder stock at 0.85 D), FP of Lf at x 183.10 m, bulb 3.25 m forward of it, reference point P at x 184.73 m
+  allowed: x 170.08 to 175.57 m from the AP
+  program (L_FP 15.1 m): x 165.70 m  NOT OK
+  drawing: x 171.00 m, 13.73 m aft of P  OK
+
+LNG VENT MAST  IGF Code 6.7.2.7
+  outlet 15.21 m above the deck (need B/3 or 6 m = 9.03), 6.58 m above the TCS top (need 6), 11.67 m from the engine-room intakes (need 10), 159.8 m from the deckhouse (need 10):  OK
+  tank 377 m3, 16.25 m x 5.44 m, ends 5.42 m from the side (IGF 5.3.3.1: B/5 = 5.42 m)  OK
+
+SIGHT LINE AHEAD  SOLAS V/22.1.1 (forward bridge)
+  eye at x 176.80 m, 30.39 m above base; the line goes over the window sill (180.80, 29.59)
+  design draught, even keel: T_A 6.93, T_F 6.93 m: sea hidden 108.7 m ahead of the bow (limit 362 m)  OK
+  ballast departure (BAL-D), trimmed: T_A 7.35, T_F 5.09 m: sea hidden 126.1 m ahead of the bow (limit 362 m)  OK
+  no cargo forward of the eye: the deck stack does not limit the view ahead (stage2.tiers_visible)
+
+DECKHOUSE ON THE FORECASTLE
+  x 168.8 to 180.8 m, 5 tiers of 2.8 m on the forecastle deck (17.39 m); it follows the forecastle side: 15.8 m wide aft, 6.1 m at the front, 132 m2 a tier (the program's tonnage block takes 12 x 18 = 216 m2)

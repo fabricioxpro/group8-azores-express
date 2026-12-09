@@ -1,0 +1,7 @@
+numpy
+ezdxf>=1.4
+pymupdf>=1.24
+trimesh>=4
+shapely>=2
+mapbox_earcut
+scikit-image

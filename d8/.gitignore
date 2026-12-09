@@ -1,0 +1,5 @@
+__pycache__/
+3d/*.obj
+3d/*.mtl
+3d/*.stl
+3d/*.html

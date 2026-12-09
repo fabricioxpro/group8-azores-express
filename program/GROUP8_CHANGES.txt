@@ -197,3 +197,14 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              on. report.py now writes the chosen ship's h_DB (1.354 m,      replaces
                                              tag Rule) in both. Moved: nothing in the design.
                 Printout outputs/program/report_17_hdb_label.txt (branch deep-hull)
+22  2026-12-09  STU-D8.1,   ../d8 (new; the  D8 drawings from the program, ship of record D6_IS_X:                     Scope sheet D8
+                STU-D8.2,   program is not   d8_ship.py (arrangement + rule checks), d8_ga.py (GA, 2 A3 sheets,
+                STU-D8.3,   changed)         DXF/PDF/PNG), d8_lines.py (lines plan + hydrostatics check), d8_3d.py
+                DWG-D8.1                     (GLB/OBJ/STL + HTML viewer), d8_check_dims.py (dimensions vs geometry).
+                Slots drawn 678 + 723 = 1,401 TEU = program. 3D hull at T: 21,918 t vs 21,925 t (-0.03 %).
+                FOUND: (1) the collision bulkhead at L - L_FP_m = 165.7 m is outside SOLAS II-1/12 (170.08-175.57 m from
+                P, bulb); the GA puts it at 171.0 m, the 5.3 m behind it is a deep ballast tank (same water as "FP").
+                (2) The deckhouse forward of x = 165 m cannot be 18 m wide: it follows the forecastle (132 m2 a tier,
+                the tonnage block of inputs.py takes 12 x 18 = 216 m2). (3) The sight line ahead is set by the window
+                sill, not the bulwark: 109 m (design) / 126 m (ballast) < 2 L = 362 m. (4) Propeller tip about 0.55 m
+                under the hull (0.10 D). Not fed back into the program yet.

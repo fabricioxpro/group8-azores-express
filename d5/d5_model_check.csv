@@ -1,0 +1,12 @@
+ship,quantity,real,model,error_pct,note
+Containerships Nord,power at the service speed [kW],10080.0,11289.650371236467,12.000499714647495,"19.00 kn, MCR, speed basis not stated"
+Tropic Hope,power at the service speed [kW],14280.0,12675.669044985434,-11.234810609345702,"20.00 kn, MCR, service speed basis not stated"
+Sabre Trader (now CNC Venus),power at the service speed [kW],10035.0,10507.509825793913,4.708618094608008,"18.50 kn, 90% MCR (RINA)"
+KMTC Tokyo,power at the service speed [kW],10764.0,13955.589789475973,29.650592618691675,"19.90 kn, 78.2% MCR (RINA)"
+Seaboard Legend,power at the service speed [kW],8200.0,8184.593728647959,-0.18788135795171357,"18.00 kn, MCR at max speed (Baird)"
+San Vicente Express,power at the service speed [kW],13560.0,14424.370808452617,6.3744159915384735,"20.14 kn, max power, speed basis not stated"
+R01 Containerships Nord (LNG),light ship [t],9066.0,7127.271497493418,-21.3846073517161,
+R02 Tropic Hope,light ship [t],7220.0,6056.091870705045,-16.1206112090714,
+Vera Rambow,light ship [t],7155.0,6618.015345532146,-7.5050266173005475,
+Elbblue (ex Wes Amelie),light ship [t],4935.0,5120.541736559571,3.7597109738515044,
+Raquel S,light ship [t],8099.0,7069.27494386196,-12.71422467141672,

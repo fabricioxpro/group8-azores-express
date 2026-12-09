@@ -7,12 +7,12 @@ A. OUR SHIP AGAINST THE REFERENCE SHIPS (fit y = a TEU^b on the D2 ships at our 
   L_BP [m]                     TEU fit                            12    153.159    180.800   +18.0%    3.3%  OUTSIDE
   B [m]                        TEU fit                            13     26.705     27.082    +1.4%    3.1%  inside the scatter
   D [m]                        TEU fit                            12     13.614     14.789    +8.6%    8.9%  inside the scatter
-  T design [m]                 TEU fit of the design draughts      6      8.430      6.934   -17.7%    3.5%  OUTSIDE
-  L B T design [m3]            TEU fit of L_BP B T_design          6 34,526.044 33,951.066    -1.7%    6.8%  inside the scatter  (the long hull floats at a lower draught)
-  light ship / (L B D) [t/m3]  mean of 5 ships (2 D2 + 3 single src)  5      0.137      0.118   -13.9%   15.4%  inside the scatter
-  MCR at 18 kn [kW]            TEU fit, P ~ V^3 to 18 kn           6  9,028.734  9,690.207    +7.3%   11.9%  inside the scatter
-  gensets per reefer [kWe]     mean of D2 ships with both          4     11.535     12.000    +4.0%          inside the reference range
-  price [MUSD]                 LNG DF 2,000 TEU (2021) x (TEU ratio)^0.6  1     50.642     52.753    +4.2%          within 10 %  (conventional 1,800 TEU: 32.5-34.0 MUSD; D2 HFO ships 25-34)
+  T design [m]                 TEU fit of design draughts          6      8.430      6.934   -17.7%    3.5%  OUTSIDE
+  L B T design [m3]            TEU fit                             6 34,526.044 33,951.066    -1.7%    6.8%  inside the scatter  (the long hull floats at a lower draught)
+  light ship / (L B D) [t/m3]  mean of 2 D2 ships + 3 older ships  5      0.137      0.118   -13.9%   15.4%  inside the scatter
+  MCR at 18 kn [kW]            TEU fit, P scaled with V^3          6  9,028.734  9,690.207    +7.3%   11.9%  inside the scatter
+  gensets per reefer [kWe]     mean of 4 D2 ships                  4     11.535     12.000    +4.0%          inside the reference range
+  price [MUSD]                 LNG dual-fuel 2,000 TEU (2021), scaled  1     50.642     52.753    +4.2%          within 10 %  (conventional 1,800 TEU: 32.5-34.0 MUSD; D2 HFO ships 25-34)
   Not compared: DWT (ours is a design DWT at 10 t/TEU, the reference ships quote the summer DWT at 14 t/TEU);
   the summer draught (the scantling draught is not a design choice of D6).
 

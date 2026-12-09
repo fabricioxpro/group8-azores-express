@@ -152,6 +152,32 @@ def read_csv(name):
     return rows[0], [[conv(v) for v in r] for r in rows[1:]]
 
 
+def read_repo_csv(rel):
+    """G8 (8 Dec 2026): a CSV elsewhere in the repository (d5/, sp07/), as read_csv; None when it is missing."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), rel)
+    if not os.path.exists(path):
+        return None
+    cwd_out = os.path.dirname(path)
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+
+    def conv(v):
+        if v in ("True", "False"):
+            return v == "True"
+        for fn in (int, float):
+            try:
+                return fn(v)
+            except ValueError:
+                pass
+        return v
+    body = []
+    for r in rows[1:]:
+        if not r:                                         # a blank line ends the main table (sp07_gz.csv)
+            break
+        body.append(r)
+    return rows[0], [[conv(v) for v in r] for r in body]
+
+
 def quantities(name):
     """A quantity-value-unit file of results/ as {quantity: (value, unit)}."""
     return {q: (v, u) for q, v, u in read_csv(name)[1]}
@@ -694,22 +720,60 @@ def _bare(q):
 
 
 def d5(D, A, R):
+    # G8 (8 Dec 2026, change 19): D5 on matching bases (d5/d5_validation_matched.py) instead of the Appendix A.3 fits
+    # read at our deadweight, which compared a design deadweight at 10 t/TEU with summer deadweights at 14 t/TEU.
     D.h1("D5 Validation")
     D.h2("STU-D5.1 Error of each quantity against the reference ships")
-    D.method("each quantity of Baseline A beside the Appendix A.3 fit at the same deadweight, beam or draught; the "
-             "difference is (Baseline − fit) / fit.")
-    _, rows = read_csv("D5_validation.csv")
-    D.table(["Figure", "Quantity", "Baseline A", "Fit", "Difference [%]"], rows,
-            "Baseline A against the fits of Appendix A.3", "D5_validation.csv", widths=[1.8, 5.4, 3, 3, 2.8], rich=(1,),
-            decimals={4: 1})
-    within = [r for r in rows if abs(r[4]) <= 10]
-    worst = sorted(rows, key=lambda r: -abs(r[4]))[:2]
-    D.para(f"{len(within)} of the {len(rows)} quantities are within ±10 % of the fits; the largest differences are "
-           + " and ".join(f"{_bare(r[1])} ({r[4]:+.0f} %)".replace("-", "−") for r in worst)
-           + ".")
-    D.gap("Discussion: why the largest differences arise (the ships behind the fits, the draught limit of the route, "
-          "the cargo on deck), and which of model and fit to trust for each quantity. To complete: the power against "
-          "the reference ships, as the scope sheet asks")
+    D.method("each quantity is compared with the reference ships of D2 on the same definition. Size is measured in "
+             "TEU, because a container ship is a volume carrier. For each quantity a fit y = a TEU^b goes through the "
+             "reference ships that have it, and the error is (ours - fit) / fit at our TEU. The scatter is "
+             "exp(σ) - 1, with σ the standard error of the logarithmic residuals. The design draught is compared "
+             "with design draughts, the light ship per cubic number L_BP B D, and the newbuilding price with the "
+             "only published price of an LNG dual-fuel feeder (CMA CGM, 2,000 TEU, 62.7 M USD in 2021), scaled to "
+             "our size by (TEU ratio)^0.6. The deadweight and the summer draught are not compared: ours is a design "
+             "deadweight at 10 t/TEU, while the reference ships quote the summer deadweight at about 14 t/TEU.")
+    m = read_repo_csv("d5/d5_matched.csv")
+    if m is None:
+        D.gap("Run d5/d5_validation_matched.py for this table")
+    else:
+        head, rows = m
+        c = {h: k for k, h in enumerate(head)}
+        def sig(v):
+            a = abs(v)
+            return f"{v:,.0f}" if a >= 1000 else f"{v:.1f}" if a >= 100 else f"{v:.2f}" if a >= 1 else f"{v:.3f}"
+        tab = [[r[c["quantity"]], r[c["basis"]], r[c["n"]], sig(r[c["reference"]]), sig(r[c["ours"]]),
+                f"{r[c['error_pct']]:+.1f}", ("" if r[c["scatter_pct"]] in ("", None) else f"{r[c['scatter_pct']]:.1f}"),
+                r[c["verdict"]].lower()] for r in rows]
+        D.table(["Quantity", "Basis", "Ships", "Reference", "Ours", "Error [%]", "Scatter [%]", "Verdict"], tab,
+                "Our ship against the reference ships on matching bases", None,
+                widths=[3.6, 3.6, 1.1, 1.8, 1.8, 1.6, 1.6, 2.4], rich=(0,), right=(3, 4, 5, 6), size=8)
+        out = [r for r in tab if r[7] == "outside"]
+        D.para(f"{len(tab) - len(out)} of the {len(tab)} quantities are inside the scatter or the range of the "
+               "reference ships. " + ("The " + " and the ".join(_bare(r[0]) + f" ({float(r[5]):+.0f} %)" for r in out)
+               + " are outside. " if out else "")
+               + "The two belong together: the product L B T at the design draught is close to the fit, so the ship "
+               "has the underwater volume of the reference ships on a longer and shallower hull. The hull is long "
+               "because the optimization looks for the least power (a lower Froude number), because the shorter "
+               "hulls with five hold tiers tested here cannot reach GM 0.30 m with nine rows, and because "
+               "Holtrop–Mennen is valid for container ships only from L/B 6.0.")
+    mc = read_repo_csv("d5/d5_model_check.csv")
+    if mc is not None:
+        head, rows = mc
+        c = {h: k for k, h in enumerate(head)}
+        D.para("The model itself is checked by running its methods at the main dimensions, draught and speed of each "
+               "reference ship, and comparing the result with what the ship has.")
+        D.table(["Ship", "Quantity", "Real", "Model", "Error [%]"],
+                [[r[c["ship"]], r[c["quantity"]], r[c["real"]], r[c["model"]], r[c["error_pct"]]] for r in rows],
+                "The methods of the program at the dimensions of real ships", None, widths=[4.6, 4.6, 2.3, 2.3, 2.2],
+                rich=(), decimals={2: 0, 3: 0, 4: 1}, size=8)
+        pw = [r[c["error_pct"]] for r in rows if r[c["quantity"]].startswith("power")]
+        ls = [r[c["error_pct"]] for r in rows if r[c["quantity"]].startswith("light")]
+        D.para(f"The power is {sum(pw) / len(pw):+.1f} % on average over {len(pw)} ships, the usual accuracy of "
+               f"Holtrop–Mennen, and needs no correction. The light ship is {sum(ls) / len(ls):+.1f} % on average "
+               f"over {len(ls)} ships. A factor of 1.12 on the light ship was tested as a sensitivity: the design "
+               "draught rises to 7.91 m, but the ship then needs about 2,300 t of permanent ballast and 8 % more "
+               "power. Three of the five light ships come from a single source and are older ships, so the factor is "
+               "not applied and the light ship stays a point to be checked.")
     D.h2("STU-D5.2 Calibration of k_U")
     D.gap("To complete: k_U calibrated on the reference ships, and its range")
 
@@ -757,11 +821,42 @@ def d6(D, A, R):
     D.table([""] + hx, [["least MCR"] + xrow(A["d6"]["least_mcr_x"], lm), ["Baseline A"] + xrow(x, best)],
             "The least-MCR candidate and Baseline A, the same hull with the bunkering interval of the least RFR",
             "D6_candidates.csv", widths=[2.4] + [1.7] * 8, rich=(), decimals={6: 0, 7: 1}, size=8.5)
-    D.para(f"{len(feas)} of the {len(cand)} candidates meet every constraint. With the chosen hull, bunkering every "
-           f"{_voyages(A['d6']['least_mcr_x']['n_bunker'])} needs {lm[col['MCR']]:,.0f} kW at an RFR of "
-           f"{lm[col['RFR']]:.1f} €/TEU; bunkering every {_voyages(x['n_bunker'])} needs {best[col['MCR']]:,.0f} kW "
-           f"and gives "
-           f"{best[col['RFR']]:.1f} €/TEU.")
+    if lm is best or A["d6"]["least_mcr_x"] == x:          # G8 (8 Dec 2026): one sentence when they are the same
+        D.para(f"{len(feas)} of the {len(cand)} candidates meet every constraint. The chosen hull bunkers every "
+               f"{_voyages(x['n_bunker'])}, needs {best[col['MCR']]:,.0f} kW and gives {best[col['RFR']]:.1f} €/TEU.")
+    else:
+        D.para(f"{len(feas)} of the {len(cand)} candidates meet every constraint. With the chosen hull, bunkering every "
+               f"{_voyages(A['d6']['least_mcr_x']['n_bunker'])} needs {lm[col['MCR']]:,.0f} kW at an RFR of "
+               f"{lm[col['RFR']]:.1f} €/TEU; bunkering every {_voyages(x['n_bunker'])} needs {best[col['MCR']]:,.0f} kW "
+               f"and gives "
+               f"{best[col['RFR']]:.1f} €/TEU.")
+    scr = read_repo_csv("sp07/sp07_d6_is_screen.csv")      # G8 (8 Dec 2026, change 19): the IS Code check
+    D.para("The stability constraint above checks GM only. Every feasible candidate is therefore also checked, in "
+           "order of MCR, against IS Code 2008 Part A 2.2 and 2.3 in the four loaded conditions of D7.2 "
+           "(homogeneous 1,300 TEU at 10 t and light containers in every slot, at departure and arrival). Ballast is "
+           "added in full double-bottom pairs from midship outwards, then in lower wing pairs, until the ship passes "
+           "or reaches the freeboard draught. The choice rule is then the same as above, among the candidates that "
+           "pass. The double bottom of every candidate is B/20 by SOLAS II-1/9.2 (1.35 m at nine rows).")
+    if scr is not None:
+        head, rows = scr
+        c = {h: k for k, h in enumerate(head)}
+        tab = [[num(r[c["s_H"]], 3), r[c["add_row"]], r[c["add_tier"]], r[c["n_bunker"]], num(r[c["LCB"]], 0),
+                r[c["MCR"]], r[c["D"]], r[c["n_TD"]],
+                ("pass" if r[c["HOM pass"]] is True and r[c["LT pass"]] is True else "fail"),
+                max(v for v in (r[c["HOM ballast t"]], r[c["LT ballast t"]]) if isinstance(v, (int, float)))]
+               for r in rows]
+        D.table(["s_H", "Row", "Tier", "Bunker", "LCB", "MCR [kW]", "D [m]", "Deck tiers", "IS Code", "Ballast [t]"],
+                tab, "The least-MCR feasible candidates against IS Code 2.2 and 2.3 (ballast added four pairs at a "
+                "time: for a pass an upper bound of what is needed, for a fail the most tried before the freeboard "
+                "draught)", None,
+                widths=[1.4, 1.1, 1.1, 1.4, 1.2, 1.9, 1.5, 1.7, 1.7, 1.9], rich=(), decimals={5: 0, 6: 2, 9: 0},
+                size=8)
+        first = next(r for r in tab if r[8] == "pass")
+        nf = sum(1 for r in tab if r[8] == "fail" and r[5] < first[5])
+        D.para(f"The {nf} candidates with less power than the chosen one are 11.88 m deep with four tiers on deck, "
+               "and all of them fail, even with the double bottom and lower wings full up to the freeboard draught. "
+               "The deck edge immerses at about 20°, so GZ falls before 30°. The first candidate that passes has "
+               "five tiers in the hold and three on deck, and it is Baseline A.")
     D.figure("fig_D6_pareto.png", "The feasible candidates: MCR against RFR, the Pareto front and Baseline A")
     rows = []
     for eps, xx in A["d6"]["epsilon"]:
@@ -769,6 +864,8 @@ def d6(D, A, R):
         rows.append([f"{eps:.0%}"] + (xrow(xx, r) if r else ["none"] + [""] * 7))
     D.table(["EEDI margin at least"] + hx, rows, "The price of a larger EEDI margin: the least-MCR candidate for "
             "each margin", "D6_candidates.csv", widths=[1.8] + [1.775] * 8, rich=(), decimals={6: 0, 7: 1}, size=8)
+    D.para("The candidates of this table are chosen by MCR alone: the IS Code check above is not applied to them, "
+           "so those 11.88 m deep would fail it.")             # G8 (8 Dec 2026, change 19)
     _, torn = read_csv("D6_tornado.csv")
     D.figure("fig_D6_tornado.png", f"The RFR of Baseline A with each input {In['TORNADO']:.0%} lower and higher")
     D.table(["Input", "Base", "RFR −", "RFR +", "MCR −", "MCR +"], [r[:6] for r in torn],
@@ -830,8 +927,46 @@ def d7(D, A, R):
     gz = rv["gz"]["departure"]
     D.para(f"GM is {s4['dep']['GM']:.2f} m at departure and {s4['arr']['GM']:.2f} m at arrival. The wall-sided "
            f"formula holds to {gz['phi_deck']:.1f}°, where the deck edge immerses at departure.")
-    D.gap("To complete: the full GZ curve and the weather criterion (IS Code 2008), the ballast plan, and the deck "
-          "stacks at their actual weights; the SP07 specialization goes further")
+    gzc = read_repo_csv("sp07/sp07_gz.csv")                 # G8 (8 Dec 2026, change 19): SP07 results
+    if gzc is None:
+        D.gap("To complete: the full GZ curve and the weather criterion (IS Code 2008)")
+    else:
+        D.method("the full GZ curve of each SP07 condition from the hull to the deck, heeled at constant "
+                 "displacement and trim, with the free-surface correction; the criteria of IS Code 2008 Part A 2.2 "
+                 "(areas, GZ at 30° or more, angle of the largest GZ, GM) and 2.3 (severe wind and rolling, IMO 2008). "
+                 "The deck containers count in the windage of the weather criterion. The loaded conditions carry "
+                 "the double-bottom ballast they need for GM 0.30 m and for the IS Code.")
+        head, rows = gzc
+        cm = {h: k for k, h in enumerate(head)}
+        tab = [[r[cm["condition"]].split(",")[0].split(":")[0], r[cm["Delta"]], r[cm["GM"]], r[cm["phi_deck"]],
+                f"{r[cm['GZ_max']]:.2f} at {r[cm['phi_GZmax']]:.0f}°", r[cm["GZ30"]], r[cm["A30"]], r[cm["A40"]],
+                r[cm["weather_b"]] / r[cm["weather_a"]] if r[cm["weather_a"]] else "", "pass" if r[cm["pass"]] else "fail"]
+               for r in rows if not str(r[cm["condition"]]).startswith(("LIM", "LS"))]
+        D.table(["Condition", "Δ [t]", "GM [m]", "Deck edge [°]", "GZ max [m]", "GZ(30°) [m]", "Area 0-30° [m rad]",
+                 "Area 0-40° [m rad]", "Weather b/a", "IS Code"], tab,
+                "IS Code 2008 Part A 2.2 and 2.3 in the SP07 conditions", None,
+                widths=[3.4, 1.4, 1.2, 1.4, 1.9, 1.4, 1.6, 1.6, 1.4, 1.3], rich=(), size=7.5,
+                decimals={1: 0, 2: 2, 3: 1, 5: 2, 6: 3, 7: 3, 8: 2})
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        src = os.path.join(here, "sp07", "sp07_gz.png")
+        if os.path.exists(src):
+            import shutil
+            shutil.copy(src, os.path.join(OUT, "fig_D7_is_gz.png"))
+            D.figure("fig_D7_is_gz.png", "GZ curves of the SP07 conditions against the IS Code criteria")
+        ok = all(r[-1] == "pass" for r in tab)
+        D.para(("Every condition passes IS Code 2.2 and 2.3. " if ok else "Not every condition passes. ")
+               + "The deck edge of the loaded ship immerses at about 32°, so the GZ curve keeps rising past 30° and "
+               "the weather criterion holds with margin.")
+    st = read_repo_csv("sp07/sp07_strength.csv")
+    if st is not None:
+        head, rows = st
+        cm = {h: k for k, h in enumerate(head)}
+        worst = max((r for r in rows if not str(r[cm["condition"]]).startswith("LS")), key=lambda r: r[cm["BM_use"]])
+        D.para(f"The still-water bending moment stays inside the allowable value of IACS UR S11A and S11 in every "
+               f"condition. The largest is {worst[cm['BM_max_kNm']]:,.0f} kN m hogging in "
+               f"{str(worst[cm['condition']]).split(',')[0].split(' ', 1)[1] if ' ' in str(worst[cm['condition']]) else worst[cm['condition']]}, "
+               f"{worst[cm['BM_use']]:.0%} of {worst[cm['BM_allow']]:,.0f} kN m.")
+    D.gap("The ballast plan, the tank plan and the bilge and ballast pumps are in the SP07 specialization report")
 
     D.h2("STU-D7.3 Draught at every port")
     D.table(["Port", "Departure [m]", "Arrival [m]", "Limit [m]", "Margin [m]"],

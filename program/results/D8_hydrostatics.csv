@@ -1,15 +1,15 @@
 quantity,design,from,hull
-displacement [t],22265.278712,Stage 3: 1.030 C_B L B T,22265.292475
-C_B,0.628407,Stage 3 (Katsoulis),0.628408
-"LCB [% L, + fwd]",-4.0,the hull's LCB (x or input),-3.999993
-KB [m],3.805166,Schneekluth (Stage 4 check),3.846415
-BM [m],9.243455,Normand (Stage 4 check),9.599561
-"KM [m], departure",13.020561,needed: KG + FS + GM_MIN,13.446305
+displacement [t],21925.656979,Stage 3: 1.030 C_B L B T,21924.749093
+C_B,0.626992,Stage 3 (Katsoulis),0.626966
+"LCB [% L, + fwd]",-2.0,the hull's LCB (x or input),-2.000391
+KB [m],3.756583,Schneekluth (Stage 4 check),3.817392
+BM [m],9.690606,Normand (Stage 4 check),10.018533
+"KM [m], departure",13.784352,needed: KG + FS + GM_MIN,13.836
 C_M,,hull,0.985095
-C_WP,,hull,0.801457
-C_P,,hull,0.637916
-C_VP,,hull,0.784082
-LCF,,hull,-7.443216
-BML,,hull,345.704324
-MCT,,hull,414.802126
-TPC,,hull,40.420024
+C_WP,,hull,0.816453
+C_P,,hull,0.636452
+C_VP,,hull,0.767915
+LCF,,hull,-6.406331
+BML,,hull,365.796219
+MCT,,hull,431.860876
+TPC,,hull,41.176301

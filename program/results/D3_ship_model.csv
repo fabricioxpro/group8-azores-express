@@ -1,32 +1,32 @@
 quantity,value,unit
 L_BP,180.8,m
 B,27.082,m
-D,11.326,m
-T,7.025391,m
-C_B,0.628408,-
-C_P,0.637916,-
+D,14.7891,m
+T,6.933847,m
+C_B,0.626966,-
+C_P,0.636452,-
 C_M,0.985095,-
-C_WP,0.801457,-
-C_VP,0.784082,-
-LCB,-3.999993,% L
-displacement,22265.278712,t
-GT,14457.253495,-
-NT,5896.603196,-
+C_WP,0.816453,-
+C_VP,0.767915,-
+LCB,-2.000391,% L
+displacement,21925.656979,t
+GT,19851.264031,-
+NT,5955.379209,-
 bays,22,-
 rows in the hold,9,-
-tiers in the hold,4,-
-tiers on deck,5,-
-TEU in the hold,486,TEU
-TEU on deck,1125,TEU
-TEU capacity,1611,TEU
-LNG on board,268.796848,t
-LNG tank,663.69592,m3
-LNG tank empty,333.148955,t
-deck bays under the tank,2,-
-TEU lost to the tank,110,TEU
-bunkering every,2,round voyages
-tank volume: gas oil,53.09707,m3
-tank volume: fresh water,47.46924,m3
-tank volume: lubricating oil,14.430277,m3
-tank volume: HFO back-up,155.181547,m3
-"tank volume: LNG (tank, lng_tank.py)",663.69592,m3
+tiers in the hold,5,-
+tiers on deck,3,-
+TEU in the hold,678,TEU
+TEU on deck,723,TEU
+TEU capacity,1401,TEU
+LNG on board,152.705136,t
+LNG tank,377.049718,m3
+LNG tank empty,188.743094,t
+deck bays under the tank,1,-
+TEU lost to the tank,33,TEU
+bunkering every,1,round voyages
+tank volume: gas oil,30.009292,m3
+tank volume: fresh water,26.83044,m3
+tank volume: lubricating oil,8.192055,m3
+tank volume: HFO back-up,155.974655,m3
+"tank volume: LNG (tank, lng_tank.py)",377.049718,m3

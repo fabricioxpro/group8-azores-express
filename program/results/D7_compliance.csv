@@ -1,16 +1,16 @@
 rule,source,value,limit,margin,pass
-EEDI,MARPOL Annex VI Reg. 24; MEPC.364(79),18.543752,19.16809,0.032572,True
-CII 2029 rating C,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",14.835546,15.36913,0.034718,True
-CII 2030 rating C,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",14.206931,14.871824,0.044708,True
-CII 2035 rating D,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",14.574919,12.385293,-0.176792,False
-CII 2040 rating E,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",14.942907,9.898762,-0.509573,False
-CII 2045 rating E,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",15.310895,7.412231,-1.065626,False
-CII 2050 rating E,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",15.531688,4.9257,-2.153194,False
+EEDI,MARPOL Annex VI Reg. 24; MEPC.364(79),18.871709,19.341296,0.024279,True
+CII 2029 rating C,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",15.088566,15.460663,0.024067,True
+CII 2030 rating C,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",14.452165,14.960395,0.033972,True
+CII 2035 rating D,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",14.824649,12.459055,-0.189869,False
+CII 2040 rating E,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",15.197133,9.957715,-0.526167,False
+CII 2045 rating E,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",15.569616,7.456375,-1.088095,False
+CII 2050 rating E,"Reg. 28; MEPC.338(76), .353(78), .354(78), .400(83)",15.793106,4.955035,-2.187284,False
 ECA NOx Tier III,MEPC.407(84),gas mode,Tier III,,True
 ECA sulphur 0.10 %,MEPC.407(84),0.1,0.1,0.0,True
-port draught Lisbon,port limit (inputs.py),6.775059,14.5,7.724941,True
-port draught Ponta Delgada,port limit (inputs.py),6.761509,10.0,3.238491,True
-port draught Praia da Vitoria,port limit (inputs.py),6.168595,10.0,3.831405,True
-GM departure,GM_MIN (Papanikolaou 2.18.7),0.725744,0.3,0.425744,True
-GM arrival,GM_MIN (Papanikolaou 2.18.7),0.695074,0.3,0.395074,True
-freeboard: draught,ICLL (freeboard.py),7.025391,7.728221,0.70283,True
+port draught Lisbon,port limit (inputs.py),6.688496,14.5,7.811504,True
+port draught Ponta Delgada,port limit (inputs.py),6.675116,10.0,3.324884,True
+port draught Praia da Vitoria,port limit (inputs.py),6.090722,10.0,3.909278,True
+GM departure,GM_MIN (Papanikolaou 2.18.7),0.351648,0.3,0.051648,True
+GM arrival,GM_MIN (Papanikolaou 2.18.7),0.307406,0.3,0.007406,True
+freeboard: draught,ICLL (freeboard.py),6.933847,10.430538,3.496691,True

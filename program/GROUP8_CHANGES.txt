@@ -178,3 +178,9 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 (explained in D5: the shortest 9-row hull that meets GM and IS at 1,300 TEU x 10 t).
                 TO RUN: python report.py (D6 and D1-D10 on the new ship), sp02_propulsion.py, cd sp07;
                 python sp07_stability.py, cd d5; python d5_validation_matched.py. D8 drawings on the new ship.
+                REPORT (9 Dec): report.py run on the new ship (outputs/program/report_15.txt). report_doc.py: D5 on
+                matching bases with the model check table (d5/d5_matched.csv, d5/d5_model_check.csv), D6 with the IS
+                Code paragraph and screening table (sp07/sp07_d6_is_screen.csv) and a note under the EEDI table, D7.2
+                with the IS Code table and GZ figure of SP07 and the hull girder sentence. report/Group8_Report.docx is
+                the new draft, report/Group8_Report_tracked_changes_2026-12-09.docx shows every change against the
+                8 Dec draft, report/G8_New_Results_and_Report_Changes.docx lists them section by section.

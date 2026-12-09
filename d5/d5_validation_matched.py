@@ -97,14 +97,14 @@ say("\nA. OUR SHIP AGAINST THE REFERENCE SHIPS (fit y = a TEU^b on the D2 ships 
 say(f"  {'quantity':<28} {'basis':<34} {'n':>2} {'reference':>10} {'ours':>10} {'error':>8} {'scatter':>7}")
 for col, qty, basis, val in [("Lpp", "L_BP [m]", "TEU fit", ours["L"]), ("B", "B [m]", "TEU fit", ours["B"]),
                              ("D", "D [m]", "TEU fit", ours["D"]),
-                             ("Td", "T design [m]", "TEU fit of the design draughts", ours["T"])]:
+                             ("Td", "T design [m]", "TEU fit of design draughts", ours["T"])]:
     a, b, sc, n, lo, hi = fit(ref, col)
     line(qty, basis, n, math.exp(a + b * math.log(TEU)), val, sc, lo, hi)
 
 # L and T together: the underwater box L B T (it carries the displacement), on the ships with a design draught
 ref["LBT"] = ref["Lpp"] * ref["B"] * ref["Td"]
 a, b, sc, n, lo, hi = fit(ref, "LBT")
-line("L B T design [m3]", "TEU fit of L_BP B T_design", n, math.exp(a + b * math.log(TEU)), ours["L"] * ours["B"] * ours["T"],
+line("L B T design [m3]", "TEU fit", n, math.exp(a + b * math.log(TEU)), ours["L"] * ours["B"] * ours["T"],
      sc, lo, hi, note="the long hull floats at a lower draught")
 
 # light ship per cubic number: the D2 ships with a light ship and the extra ships (light ship only, single source)
@@ -112,20 +112,20 @@ ls_ref = [(q["ship"], q["LS"] / (q["Lpp"] * q["B"] * q["D"])) for _, q in ref.dr
 ls_ref += [(q["ship"], q["LS"] / (q["Lpp"] * q["B"] * q["D"])) for _, q in extra.dropna(subset=["LS"]).iterrows()]
 v = [x for _, x in ls_ref]
 ours_ls = ours["LS"] / (ours["L"] * ours["B"] * ours["D"])
-line("light ship / (L B D) [t/m3]", "mean of 5 ships (2 D2 + 3 single src)", len(v), float(np.mean(v)), ours_ls,
+line("light ship / (L B D) [t/m3]", "mean of 2 D2 ships + 3 older ships", len(v), float(np.mean(v)), ours_ls,
      float(np.std(v, ddof=1) / np.mean(v)), min(v), max(v))
 
 a, b, sc, n, lo, hi = fit(ref, "P18")
-line("MCR at 18 kn [kW]", "TEU fit, P ~ V^3 to 18 kn", n, math.exp(a + b * math.log(TEU)), MCR * (18 / I.V) ** 3, sc, lo, hi)
+line("MCR at 18 kn [kW]", "TEU fit, P scaled with V^3", n, math.exp(a + b * math.log(TEU)), MCR * (18 / I.V) ** 3, sc, lo, hi)
 
 g = ref.dropna(subset=["genset_kWe", "reefer"])
 kwe = [q["genset_kWe"] / q["reefer"] for _, q in g.iterrows()]
-line("gensets per reefer [kWe]", "mean of D2 ships with both", len(kwe), float(np.mean(kwe)), I.N_DG * I.DG_KW / REEFERS,
+line("gensets per reefer [kWe]", "mean of 4 D2 ships", len(kwe), float(np.mean(kwe)), I.N_DG * I.DG_KW / REEFERS,
      None, min(kwe), max(kwe))
 
 lng = extra[extra["fuel"].str.startswith("LNG") & extra["price_MUSD"].notna()].iloc[0]
 p_ref = lng["price_MUSD"] * (TEU / lng["TEU"]) ** 0.6                     # size scaling TEU^0.6 (Assumed)
-line("price [MUSD]", "LNG DF 2,000 TEU (2021) x (TEU ratio)^0.6", 1, p_ref, price_usd, None, None, None,
+line("price [MUSD]", "LNG dual-fuel 2,000 TEU (2021), scaled", 1, p_ref, price_usd, None, None, None,
      note="conventional 1,800 TEU: 32.5-34.0 MUSD; D2 HFO ships 25-34")
 say("  Not compared: DWT (ours is a design DWT at 10 t/TEU, the reference ships quote the summer DWT at 14 t/TEU);")
 say("  the summer draught (the scantling draught is not a design choice of D6).")
@@ -133,7 +133,7 @@ say("  the summer draught (the scantling draught is not a design choice of D6)."
 # ---- B. the program's methods at the reference ships' own dimensions -------------------------------------------------
 say("\nB. MODEL ERROR: the program's methods run at each reference ship's L_BP, B, D, draught and speed")
 f = power.form(r["hull"])
-pw, lsr = [], []
+pw, lsr, MC = [], [], []
 for _, q in ref.dropna(subset=["Lpp", "B"]).iterrows():
     V = q["V_atP_kn"]
     T = q["Td"] if not pd.isna(q["Td"]) else 0.9 * q["T"]                   # design = 0.9 summer if not given (Assumed)
@@ -142,6 +142,8 @@ for _, q in ref.dropna(subset=["Lpp", "B"]).iterrows():
     if not pd.isna(V) and not pd.isna(q["P_atV_kW"]):
         P = power.service(q["Lpp"], q["B"], T, CB, f, V)["P"]
         pw.append(P / q["P_atV_kW"] - 1)
+        MC.append(dict(ship=q["ship"], quantity="power at the service speed [kW]", real=q["P_atV_kW"], model=P,
+                       error_pct=100 * pw[-1], note=f"{V:.2f} kn, {q['PV_basis']}"))
         say(f"  power  {q['id']} {q['ship'][:26]:<26} {V:5.2f} kn: ship {q['P_atV_kW']:7,.0f} kW, model {P:7,.0f} kW "
             f"{100 * pw[-1]:+6.1f}%  ({q['PV_basis']})")
 for nm, L, B, D, Ts, V, LS, MCRr, lng_ in [
@@ -156,6 +158,7 @@ for nm, L, B, D, Ts, V, LS, MCRr, lng_ in [
     nB = int(round((L - 36.7) / 6.55 / 2) * 2)
     lw = stage3.light_ship(L, B, D, T, CB, P, nB, tank=s["tank"] if lng_ else 0.0)["LWT"]
     lsr.append(lw / LS - 1)
+    MC.append(dict(ship=nm, quantity="light ship [t]", real=LS, model=lw, error_pct=100 * lsr[-1], note=""))
     say(f"  light ship {nm[:30]:<30} ship {LS:6,.0f} t, model {lw:6,.0f} t {100 * lsr[-1]:+6.1f}%")
 I.V = 18.0
 say(f"  power: n {len(pw)}, mean {100 * np.mean(pw):+.1f}%, mean |error| {100 * np.mean(np.abs(pw)):.1f}%")
@@ -163,6 +166,7 @@ say(f"  light ship (with LS_CALIB {getattr(I, 'LS_CALIB', 1.0)}): n {len(lsr)}, 
     f"mean |error| {100 * np.mean(np.abs(lsr)):.1f}%")
 
 pd.DataFrame(ROWS).to_csv(os.path.join(HERE, "d5_matched.csv"), index=False)
+pd.DataFrame(MC).to_csv(os.path.join(HERE, "d5_model_check.csv"), index=False)
 with open(os.path.join(HERE, "d5_matched_output.txt"), "w") as fh:
     fh.write("\n".join(OUT) + "\n")
-print("wrote d5_matched.csv, d5_matched_output.txt")
+print("wrote d5_matched.csv, d5_model_check.csv, d5_matched_output.txt")

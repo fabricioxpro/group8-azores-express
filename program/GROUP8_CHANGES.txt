@@ -191,3 +191,9 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                                              are still never made (load() checks the SHA-256). The course's
                                              0.8 m baseline_A.json stays in git (tag course-v5.1, md5 d3c78cdb...).
                 Moved: nothing in the design. Printout outputs/program/report_16_deep_hull.txt (branch deep-hull)
+21  2026-12-09  STU-D3.1,   report.py        The inputs table (D1_design_basis.csv, the report's appendix)  inputs.py keeps the
+                D10                          and the JSON's inputs showed h_DB = 0.8 m (the course value     course's 0.8 m,
+                                             in inputs.py), although Stage 1 uses B/20 when H_DB_SOLAS is   which Stage 1
+                                             on. report.py now writes the chosen ship's h_DB (1.354 m,      replaces
+                                             tag Rule) in both. Moved: nothing in the design.
+                Printout outputs/program/report_17_hdb_label.txt (branch deep-hull)

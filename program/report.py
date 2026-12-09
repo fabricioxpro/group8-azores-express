@@ -359,6 +359,12 @@ def main_run():
     torn = optimize.tornado(best["x"])
     optimize.report(rows, light, best, eps, torn)
     r = main.design(best["x"])
+    if getattr(I, "H_DB_SOLAS", False):                 # G8 (change 21, 9 Dec 2026): inputs.py keeps the course's
+        h_db = round(min(2.0, max(0.76, r["ship"]["B"] / 20)), 3)   # 0.8 m, which Stage 1 replaces by the rule;
+        snapshot["h_DB"] = h_db                         # the chosen ship's value goes into the JSON and the table
+        basis = [(n, repr(h_db), "Rule", "double bottom h_DB = B/20, 0.76-2.0 m (SOLAS II-1/9.2), set in Stage 1 "
+                  "(H_DB_SOLAS); the 0.8 m in inputs.py is the course value, not used") if n == "h_DB" else (n, v, t, c)
+                 for n, v, t, c in basis]
     ev = main.evaluate(r)
     rv = review.run(r, ev)
 

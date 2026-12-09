@@ -1,10 +1,19 @@
 design,check,value,result,criterion
 SP02 optimum,diameter D,5.54 m,PASS,D <= 0.70 T = 5.55 m (stern clearance)
-SP02 optimum,blade area AE/A0,0.76,PASS,AE/A0 >= Keller (1.3 + 0.3 Z) T / ((p0 - pv) D^2) + 0.2 = 0.76
-SP02 optimum,thrust in service,849 kN,PASS,"KT(J) = c J^2 has a solution at 18 kn, design + sea margins"
-SP02 optimum,engine speed in service,485 rpm,PASS,206 <= n <= n_nominal = 514 rpm
-SP02 optimum,"power in service, diesel mode","9,515 kW",PASS,"P_B <= CSR = 0.90 x MCR = 11,394 kW and <= diesel limit at 485 rpm = 11,935 kW"
-SP02 optimum,"power in service, gas mode","9,515 kW",FAIL,"P_B <= gas limit at 485 rpm = 5,656 kW"
-SP02 optimum,speed at CSR in service,19.02 kn,PASS,V at CSR (service curve) >= design speed = 18 kn
-SP02 optimum,light-running margin,1.3%,,"(n_trial - n_service) at CSR / n_nominal: target 5-6 % (yours 5%), fixed pitch (Klein Woud and Stapersma eq. 11.5); report and argue it"
-SP02 optimum,"PTO at the operating speed, gas mode","7,814 kW",FAIL,"P_B + 1,877 kW PTO <= min(CSR, gas limit at 514 rpm) = 6,000 kW; 15.44 kn, CPP at the nominal speed"
+SP02 optimum,blade area AE/A0,0.73,PASS,AE/A0 >= Keller (1.3 + 0.3 Z) T / ((p0 - pv) D^2) + 0.2 = 0.73
+SP02 optimum,thrust in service,812 kN,PASS,"KT(J) = c J^2 has a solution at 18 kn, design + sea margins"
+SP02 optimum,engine speed in service,476 rpm,PASS,206 <= n <= n_nominal = 514 rpm
+SP02 optimum,"power in service, diesel mode","9,010 kW",PASS,"P_B <= CSR = 0.90 x MCR = 11,394 kW and <= diesel limit at 476 rpm = 11,726 kW"
+SP02 optimum,"power in service, gas mode","9,010 kW",FAIL,"P_B <= gas limit at 476 rpm = 5,558 kW"
+SP02 optimum,speed at CSR in service,19.32 kn,PASS,V at CSR (service curve) >= design speed = 18 kn
+SP02 optimum,light-running margin,0.8%,,"(n_trial - n_service) at CSR / n_nominal: target 5-6 % (yours 5%), fixed pitch (Klein Woud and Stapersma eq. 11.5); report and argue it"
+SP02 optimum,"PTO at the operating speed, gas mode","7,401 kW",FAIL,"P_B + 1,877 kW PTO <= min(CSR, gas limit at 514 rpm) = 6,000 kW; 15.44 kn, CPP at the nominal speed"
+the group's design,diameter D,5.54 m,PASS,D <= 0.70 T = 5.55 m (stern clearance)
+the group's design,blade area AE/A0,0.70,PASS,AE/A0 >= Keller (1.3 + 0.3 Z) T / ((p0 - pv) D^2) + 0.2 = 0.68
+the group's design,thrust in service,812 kN,PASS,"KT(J) = c J^2 has a solution at 18 kn, design + sea margins"
+the group's design,engine speed in service,107 rpm,PASS,43 <= n <= n_nominal = 108 rpm
+the group's design,"power in service, diesel mode","9,317 kW",PASS,"P_B <= CSR = 0.90 x MCR = 9,405 kW and <= diesel limit at 107 rpm = 10,305 kW"
+the group's design,"power in service, gas mode","9,317 kW",PASS,"P_B <= gas limit at 107 rpm = 10,305 kW"
+the group's design,speed at CSR in service,18.05 kn,PASS,V at CSR (service curve) >= design speed = 18 kn
+the group's design,light-running margin,0.9%,,"(n_trial - n_service) at CSR / n_nominal: target 5-6 % (yours 5%), fixed pitch (Klein Woud and Stapersma eq. 11.5); report and argue it"
+the group's design,"PTO at the operating speed, gas mode","7,241 kW",PASS,"P_B + 1,877 kW PTO <= min(CSR, gas limit at 108 rpm) = 9,405 kW; 15.44 kn, CPP at the nominal speed"

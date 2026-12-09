@@ -1,13 +1,13 @@
 quantity,value,source
-design margin on the predicted resistance,0.05,ASSUMED
-sea margin on the resistance (service / trial),0.15,"ASSUMED, Klein Woud and Stapersma eq. 11.1"
-engine margin CSR / MCR,0.9,"ASSUMED, Klein Woud and Stapersma eq. 11.4"
+design margin on the predicted resistance,0.05,my_design.py (GROUP)
+sea margin on the resistance (service / trial),0.1,"my_design.py (GROUP), Klein Woud and Stapersma eq. 11.1"
+engine margin CSR / MCR,0.9,"my_design.py (GROUP), Klein Woud and Stapersma eq. 11.4"
 light-running margin wanted,0.05,"ASSUMED, Klein Woud and Stapersma eq. 11.5"
-light-running margin obtained,0.0127,(n_trial - n_service) at CSR / n_nominal
+light-running margin obtained,0.0094,(n_trial - n_service) at CSR / n_nominal
 wake fraction w,0.2859,Holtrop-Mennen
 thrust deduction t,0.165,Holtrop-Mennen
 hull efficiency eta_H,1.1694,(1 - t)/(1 - w)
 relative rotative eta_R,1.0096,Holtrop-Mennen
-open water eta_0,0.5905,"B-series, the design propeller in service"
+open water eta_0,0.5768,"B-series, the design propeller in service"
 shaft and gearbox eta_S eta_G,0.99,inputs.ETA_SG
-propulsive eta_D,0.6971,eta_H eta_R eta_0
+propulsive eta_D,0.681,eta_H eta_R eta_0

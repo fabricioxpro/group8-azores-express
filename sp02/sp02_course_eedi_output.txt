@@ -1,0 +1,5 @@
+Ship x = {'LCB': -2.0, 'add_row': 0, 'add_tier': 1, 'n_bunker': 1, 's_H': 0.5}; DWT 13,357 t; required EEDI 19.34 g CO2/(t nm)
+case                                                                             MCR kW  P_ME kW V_ref kn  attained   margin  result
+D6 program (no design margin, eta0 0.589)                                         9,690    6,783    17.42     18.87    +2.4%  PASS
+SP02 package, my_design.py (design margin 5 %): WinGD 5X62DF-S2.0 at 108 rpm     10,450    7,326    17.84     19.86    -2.7%  FAIL
+SP02 package, sensitivity without the design margin: 106 rpm                      9,900    6,930    17.54     19.16    +1.0%  PASS

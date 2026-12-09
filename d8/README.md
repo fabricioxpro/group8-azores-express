@@ -24,6 +24,18 @@ python d8_check_dims.py  # reads the DXFs back: every dimension against the geom
 | STU-D8.2 container count on own lines | `d8_checks.txt` (slots drawn = program count, 678 + 723 = 1,401 TEU); cargo configuration table on GA sheet 1 |
 | STU-D8.3 3D hull form with containers in holds and on deck, cargo-hold bulkheads, collision bulkhead, deckhouse | `3d/azores_express.glb` (and .obj, .stl), `3d/azores_express_3d.html` |
 
+## The 3D model
+
+Hull from the program's offsets (closed solid; its hydrostatics are checked against the program). Sized from the
+calculations: containers in their slots (678 + 723), inner hull w_DH = 2.10 m and tank top h_DB = 1.35 m, cell guides
+at the row boundaries (down to where the inner hull is wide enough, as Stage 2 counts the rows), coamings 1.60 m and
+pontoon hatch covers 0.60 m, one-tier lashing bridges in the 0.8 m gap between the 40 ft hatches, watertight
+bulkheads of the GA, the LNG tank (377 m3, 16.25 x 5.44 m) with TCS, bunkering stations, vent mast and piping,
+deckhouse 5 x 2.80 m on the 2.60 m forecastle with windows from the 1.0 m sill of the sight-line check, bridge
+wings to B/2, funnel top at 28 m, 4-blade propeller D = 5.55 m, A_E/A_0 = 0.61, P/D 1.12, bow thruster openings.
+Drawn only (no calculation behind them): rudder (NACA 0018, about L T / 60), anchor pockets, radar mast.
+The viewer (`3d/azores_express_3d.html`) works offline; `3d/view_*.png` are screenshots of it.
+
 ## The DXF files
 
 The DXF is drawn in paper millimetres (the A3 sheet is 420 x 297), so it opens at the right size in any CAD

@@ -15,8 +15,7 @@
   #note { position: absolute; bottom: 10px; left: 12px; font-size: 12px; color: #444; }
 </style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+__IMPORTMAP__
 </script>
 </head>
 <body>
@@ -31,41 +30,71 @@
     <button data-v="top">top</button><button data-v="bow">bow</button><button data-v="stern">stern</button>
   </div>
 </div>
-<div id="note">Drag to turn, scroll to zoom, right-drag to pan. Model in metres, x from the AP.</div>
+<div id="note">Drag to turn, scroll to zoom, right-drag to pan. Model in metres, x from the AP. Sea at the design
+draught; switch it off to see the hull below the waterline.</div>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const GROUPS = [
-  ["Hull and forecastle", ["hull_bottom", "hull_topside", "deck", "forecastle"], true],
+  ["Hull and forecastle", ["hull_bottom", "hull_topside", "deck", "forecastle", "anchor_pockets"], true],
+  ["Inner hull and cell guides", ["inner_hull", "cell_guides"], true],
   ["Containers in the holds", ["containers_hold"], true],
   ["Containers on deck", ["containers_deck"], true],
-  ["Hatch covers", ["hatch_covers"], true],
+  ["Hatch covers and coamings", ["hatch_covers", "hatch_coamings"], true],
+  ["Lashing bridges", ["lashing_bridges"], true],
   ["Cargo-hold bulkheads", ["bulkheads_cargo"], true],
   ["Collision bulkhead", ["bulkhead_collision"], true],
   ["Aft peak bulkhead", ["bulkheads_other"], true],
-  ["Deckhouse, wings, casing", ["deckhouse", "wheelhouse_wings", "casing"], true],
+  ["Deckhouse, bridge wings, mast", ["deckhouse", "windows", "wheelhouse_wings"], true],
+  ["Engine casing and funnel", ["casing", "funnel_top"], true],
   ["LNG tank, TCS, bunkering, vent mast", ["lng_tank", "lng_tcs", "lng_bunkering", "vent_mast"], true],
   ["Propeller and rudder", ["propeller", "rudder"], true],
 ];
+const LOOK = {                       // roughness, metalness, opacity
+  windows: [0.08, 0.7, 1], hull_bottom: [0.6, 0.05, 1], hull_topside: [0.45, 0.15, 1], deck: [0.8, 0.1, 1],
+  propeller: [0.35, 0.6, 1], lng_tank: [0.3, 0.4, 1], inner_hull: [0.7, 0.1, 0.35], containers_hold: [0.75, 0.1, 1],
+  containers_deck: [0.75, 0.1, 1],
+};
 
 const box = document.getElementById("view");
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(window.devicePixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.setSize(box.clientWidth, box.clientHeight);
 box.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf3f4f6);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.6;
+scene.fog = new THREE.Fog(0xdfe9f2, 400, 1400);
+{ // sky: a soft gradient behind the ship
+  const c = document.createElement("canvas"); c.width = 2; c.height = 256;
+  const g = c.getContext("2d"), grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, "#9fc3e0"); grad.addColorStop(0.6, "#dfe9f2"); grad.addColorStop(1, "#f2f5f8");
+  g.fillStyle = grad; g.fillRect(0, 0, 2, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex;
+}
 const camera = new THREE.PerspectiveCamera(30, box.clientWidth / box.clientHeight, 1, 5000);
 const controls = new OrbitControls(camera, renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 1.4));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(-150, 220, 260);
-scene.add(sun);
-const sea = new THREE.Mesh(new THREE.PlaneGeometry(260, 70),
-  new THREE.MeshPhongMaterial({ color: 0x6f9cc0, transparent: true, opacity: 0.18, side: THREE.DoubleSide,
-                                depthWrite: false }));
+scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x445566, 0.6));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.2);
+sun.position.set(-60, 160, 140);
+sun.target.position.set(92, 0, 0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 80, bottom: -80, near: 10, far: 500 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.25;
+scene.add(sun, sun.target);
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000),
+  new THREE.MeshPhysicalMaterial({ color: 0x24506e, roughness: 0.12, metalness: 0.0, transparent: true,
+                                   opacity: 0.82, side: THREE.DoubleSide, depthWrite: false }));
+sea.receiveShadow = true;
 sea.rotation.x = -Math.PI / 2;
 
 const glb = "__GLB_BASE64__";
@@ -75,14 +104,20 @@ new GLTFLoader().parse(bytes.buffer, "", gltf => {
   gltf.scene.traverse(o => {
     if (o.isMesh) {
       if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
-      o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.05,
-                                                   side: THREE.DoubleSide });
+      const key = o.name.replace(/_\d+$/, "");
+      const [rough, metal, op] = LOOK[key] || [0.65, 0.1, 1];
+      o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: metal,
+                                                   side: THREE.DoubleSide, transparent: op < 1, opacity: op,
+                                                   depthWrite: op >= 1 });
+      const inside = ["containers_hold", "cell_guides", "inner_hull", "bulkheads_cargo", "bulkhead_collision",
+                      "bulkheads_other"].includes(key);
+      o.castShadow = op >= 1 && !inside; o.receiveShadow = true;
       parts[o.name] = o;
     }
   });
   scene.add(gltf.scene);
   const T = window.DRAUGHT || 6.93;
-  sea.position.set(90, T, 0);
+  sea.position.set(90, T - 0.02, 0);
   scene.add(sea);
   makeToggles();
   setView("iso");
@@ -115,7 +150,7 @@ function makeToggles() {
 
 function setView(v) {
   const c = new THREE.Vector3(92, 10, 0);
-  const at = { iso: [-40, 75, 170], side: [92, 14, 250], top: [92, 330, 1], bow: [300, 30, 60],
+  const at = { iso: [-75, 85, 205], side: [92, 14, 250], top: [92, 330, 1], bow: [300, 30, 60],
                stern: [-120, 35, 60] }[v];
   camera.position.set(...at);
   controls.target.copy(c);

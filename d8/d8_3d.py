@@ -13,6 +13,9 @@ main cargo-hold bulkheads, the collision bulkhead, the deckhouse outside, the fo
 Axes as in d8_ship.py: x from the AP forward, y to starboard, z up from the base line, metres.
 The hull is the program's (make_hull at the closed C_B, T and LCB); it is sampled on stations and waterlines and
 closed with the deck, the bottom and the transom, so the mesh is a closed solid and its volume can be checked.
+The details (inner hull, cell guides, hatches, lashing bridges, deckhouse windows, funnel, propeller, rudder,
+LNG piping) are in d8_3d_details.py, each sized from the program or the GA. The viewer embeds three.js from
+vendor/three (MIT licence), so it opens with no internet.
 """
 import base64
 import json
@@ -40,7 +43,10 @@ COLOURS = {                                       # RGBA, 0-255
     "deckhouse": (235, 235, 230, 255),
     "wheelhouse_wings": (235, 235, 230, 255),
     "casing": (235, 235, 230, 255),
-    "hatch_covers": (90, 95, 100, 255),
+    "hatch_covers": (70, 95, 90, 255),
+    "hatch_coamings": (120, 125, 130, 255),
+    "lashing_bridges": (200, 175, 60, 255),
+    "cell_guides": (110, 115, 120, 255),
     "bulkheads_cargo": (230, 160, 40, 255),
     "bulkhead_collision": (220, 30, 30, 255),
     "bulkheads_other": (200, 200, 60, 255),
@@ -51,6 +57,7 @@ COLOURS = {                                       # RGBA, 0-255
     "propeller": (190, 150, 60, 255),
     "rudder": (150, 40, 35, 255),
 }
+RNG = np.random.default_rng(8)                      # fixed seed: the same colours every run
 BOX_COLOURS = [(30, 90, 160), (200, 60, 40), (40, 130, 70), (220, 170, 40), (110, 110, 120), (150, 60, 120),
                (230, 120, 30), (60, 150, 160)]       # a few container liveries, picked by row and tier
 
@@ -98,26 +105,56 @@ def closed_hull(xs, zs, Y):
     return m
 
 
+def bottom_strip(xs, y0):
+    n = len(xs)
+    v = np.vstack([np.column_stack([xs, -y0, np.zeros(n)]), np.column_stack([xs, y0, np.zeros(n)])])
+    f = [(i, n + i + 1, i + 1) for i in range(n - 1)] + [(i, n + i, n + i + 1) for i in range(n - 1)]   # down
+    return trimesh.Trimesh(v, np.array(f), process=False)
+
+
+def deck_strip(xs, yd, z):
+    n = len(xs)
+    v = np.vstack([np.column_stack([xs, -yd, np.full(n, z)]), np.column_stack([xs, yd, np.full(n, z)])])
+    f = [(i, i + 1, n + i + 1) for i in range(n - 1)] + [(i, n + i + 1, n + i) for i in range(n - 1)]   # up
+    return trimesh.Trimesh(v, np.array(f), process=False)
+
+
+def transom(xs, zs, Y):
+    """The flat transom at the aft end of the grid."""
+    m = len(zs)
+    v = np.vstack([np.column_stack([np.full(m, xs[0]), -Y[0], zs]), np.column_stack([np.full(m, xs[0]), Y[0], zs])])
+    f = [(j, m + j + 1, m + j) for j in range(m - 1)] + [(j, j + 1, m + j + 1) for j in range(m - 1)]   # aft
+    return trimesh.Trimesh(v, np.array(f), process=False)
+
+
 def hull_parts(hull):
     """The hull in two colours (below and above the design waterline), the deck, and the whole hull as one solid."""
     nz_low, nz_up = 40, 40
-    xs = np.linspace(A["x_min"] - 0.02, A["x_max"] + 0.02, 360)
+    xs = np.linspace(A["x_min"] - 0.02, A["x_max"] + 0.02, 560)
     z_low = np.linspace(0.0, T, nz_low)
     z_up = np.linspace(T, D, nz_up)
     Yl = np.clip(hull_y(hull, *np.meshgrid(xs, z_low, indexing="ij")), 0.0, None)
     Yu = np.clip(hull_y(hull, *np.meshgrid(xs, z_up, indexing="ij")), 0.0, None)
     below = closed_hull(xs, z_low, Yl)
-    above = closed_hull(xs, z_up, Yu)
     zs = np.concatenate([z_low, z_up[1:]])
     whole = closed_hull(xs, zs, np.hstack([Yl, Yu[:, 1:]]))
-    # the shell only (no lid at T) for the picture: drop the faces lying in the plane z = T
-    keep_b = ~np.all(np.isclose(below.vertices[below.faces][:, :, 2], T), axis=1)
-    keep_a = ~np.all(np.isclose(above.vertices[above.faces][:, :, 2], T), axis=1)
-    shell_b = trimesh.Trimesh(below.vertices, below.faces[keep_b], process=False)
-    shell_a_faces = above.faces[keep_a]
-    deck_faces = np.all(np.isclose(above.vertices[shell_a_faces][:, :, 2], D), axis=1)
-    shell_a = trimesh.Trimesh(above.vertices, shell_a_faces[~deck_faces], process=False)
-    deck = trimesh.Trimesh(above.vertices, shell_a_faces[deck_faces], process=False)
+
+    # for the picture: each side its own surface (the two sides must not share points on the centre plane, or the
+    # shading at the stem and the stern averages to nothing), and the deck as a strip at z = D
+    def side(zg, Yg, sgn):
+        n, m = Yg.shape
+        X, Z = np.meshgrid(xs, zg, indexing="ij")
+        v = np.stack([X, sgn * Yg, Z], -1).reshape(-1, 3)
+        f = []
+        for i in range(n - 1):
+            for j in range(m - 1):
+                a, b, c, d = i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1
+                f += [(a, c, b), (a, d, c)] if sgn > 0 else [(a, b, c), (a, c, d)]    # normals outwards
+        return trimesh.Trimesh(v, np.array(f), process=False)
+
+    shell_b = trimesh.util.concatenate([side(z_low, Yl, s_) for s_ in (1, -1)] + [bottom_strip(xs, Yl[:, 0])])
+    shell_a = trimesh.util.concatenate([side(z_up, Yu, s_) for s_ in (1, -1)] + [transom(xs, z_up, Yu)])
+    deck = deck_strip(xs, Yu[:, -1], D)
     return dict(hull_bottom=shell_b, hull_topside=shell_a, deck=deck), whole, below
 
 
@@ -139,7 +176,7 @@ def section_plate(hull, x, z_bottom=0.0, z_top=None, n=60):
     """A transverse bulkhead: the hull section at x from z_bottom to the deck, as a thin plate (0.1 m)."""
     z_top = D if z_top is None else z_top
     zs = np.linspace(z_bottom, z_top, n)
-    ys = np.clip(hull_y(hull, np.full_like(zs, x), zs) - 0.05, 0.0, None)     # 5 cm inside the shell
+    ys = np.clip(hull_y(hull, np.full_like(zs, x), zs) - 0.15, 0.0, None)     # 15 cm inside the shell
     pts = [(y, z) for y, z in zip(ys, zs) if y > 0.02]
     if len(pts) < 3:
         return None
@@ -178,41 +215,39 @@ def containers(where):
         lx, wy, hz = A["l_c"] - 0.06, A["b_c"] - 0.06, A["h_c"] - 0.04     # a small gap so the boxes read apart
         boxes.append(box(c["x"] - lx / 2, c["x"] + lx / 2, c["y"] - wy / 2, c["y"] + wy / 2, c["z"], c["z"] + hz))
         k = (int(c["row"]) * 3 + int(c["tier"]) // 2 + int(c["bay"]) * 5) % len(BOX_COLOURS)
-        cols.append(BOX_COLOURS[k] + (255,))
+        shade = 0.85 + 0.3 * RNG.random()                       # boxes of one line are never quite the same colour
+        cols.append(tuple(int(min(255, ch * shade)) for ch in BOX_COLOURS[k]) + (255,))
     return merged(boxes, colours=cols)
 
 
-def build(hull):
+def build(hull, ship):
+    import inputs as I
+    import d8_3d_details as X
+
     parts, whole, below = hull_parts(hull)
     P = {k: merged([m], COLOURS[k], flat=False) for k, m in parts.items()}
 
     fe = A["fc"]["edge"]
     fc_outline = [(x, -y) for x, y in fe] + [(x, y) for x, y in reversed(fe)]
-    P["forecastle"] = merged([prism(fc_outline, D - 0.05, A["fc"]["top"])], COLOURS["forecastle"])
+    bulwark, pockets = X.bulwark_and_anchors(A, hull)
+    P["forecastle"] = merged([prism(fc_outline, D - 0.05, A["fc"]["top"])] + bulwark, COLOURS["forecastle"])
+    P["anchor_pockets"] = merged(pockets + X.thruster_openings(A, hull), X.DARK)
 
-    dh = A["deckhouse"]
-    fp = dh["footprint"]
-    house = [(x, -h) for x, h in fp] + [(x, h) for x, h in reversed(fp)]
-    P["deckhouse"] = merged([prism(house, dh["z0"], dh["top"])], COLOURS["deckhouse"])
-    e = A["eye"]
-    hw = min(h for x, h in fp if abs(x - e["x"]) < 0.3)
-    wings = [box(e["x"] - 1.5, e["x"] + 1.5, s * hw if s > 0 else -B / 2, B / 2 if s > 0 else -hw,
-                 dh["wheelhouse_floor"], dh["wheelhouse_floor"] + 0.3) for s in (-1, 1)]
-    wings.append(box(dh["xf"] - 4.2, dh["xf"] - 3.8, -0.2, 0.2, dh["top"], A["mast_top"]))          # mast
-    P["wheelhouse_wings"] = merged(wings, COLOURS["wheelhouse_wings"])
+    walls, decks, glass, wings, mast = X.deckhouse(A)
+    P["deckhouse"] = merged(walls + decks, COLOURS["deckhouse"])
+    P["windows"] = merged(glass, X.GLASS)
+    P["wheelhouse_wings"] = merged(wings + mast, COLOURS["wheelhouse_wings"])
 
-    c = A["casing"]
-    P["casing"] = merged([box(c["xa"], c["xf"], -c["half_b"], c["half_b"], D, c["z1"])], COLOURS["casing"])
+    casing, louvres, body, top = X.funnel(A)
+    P["casing"] = merged(casing + body, COLOURS["casing"])
+    P["funnel_top"] = merged(top + louvres, X.DARK)
 
-    covers = []
-    for k in range(A["n_B"] // 2):
-        xa = A["x0"] + 2 * A["bay"] * k + A["t_BH"] / 2
-        xf = A["x0"] + 2 * A["bay"] * (k + 1) - A["t_BH"] / 2
-        ys = [abs(s["y"]) for s in A["slots"] if s["where"] == "hold" and xa < s["x"] < xf]
-        yh = max(ys) + A["b_c"] / 2 + 0.15
-        covers.append(box(xa, xf, -yh, yh, D, A["z_hatch"]))
-    covers.append(box(A["x0"] - A["bay"], A["x0"] - 0.1, -B / 2 + 0.6, B / 2 - 0.6, D, A["z_hatch"]))
+    coamings, covers = X.hatches(A)
+    P["hatch_coamings"] = merged(coamings, COLOURS["hatch_coamings"])
     P["hatch_covers"] = merged(covers, COLOURS["hatch_covers"])
+    P["lashing_bridges"] = merged(X.lashing_bridges(A), COLOURS["lashing_bridges"])
+    P["cell_guides"] = merged(X.cell_guides(A, hull), COLOURS["cell_guides"])
+    P["inner_hull"] = merged(X.inner_hull(A, hull), X.GREY_STRUCT, flat=False)
 
     cargo, other = [], []
     for b in A["bulkheads"]:
@@ -227,14 +262,14 @@ def build(hull):
     P["bulkheads_other"] = merged(other, COLOURS["bulkheads_other"])
 
     t = A["tank"]
-    cyl = trimesh.creation.cylinder(radius=t["diameter"] / 2, height=t["length"], sections=48)
+    cyl = trimesh.creation.cylinder(radius=t["diameter"] / 2, height=t["length"] - 1.2, sections=48)
     cyl.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, (1, 0, 0)))   # axis along y
     cyl.apply_translation((t["x"], 0, t["z"]))
     heads = []
-    for s in (-1, 1):                                                    # dished heads, as flat half-spheroids
+    for s in (-1, 1):                                                    # dished heads, 0.6 m deep (as the GA)
         sph = trimesh.creation.icosphere(subdivisions=3, radius=1.0)
         sph.apply_scale((t["diameter"] / 2, 0.6, t["diameter"] / 2))
-        sph.apply_translation((t["x"], s * t["length"] / 2, t["z"]))
+        sph.apply_translation((t["x"], s * (t["length"] / 2 - 0.6), t["z"]))
         heads.append(sph)
     saddles = [box(t["x"] - t["diameter"] * 0.42, t["x"] + t["diameter"] * 0.42, s * t["length"] * 0.3 - 0.3,
                    s * t["length"] * 0.3 + 0.3, D, t["z"] - t["diameter"] * 0.25) for s in (-1, 1)]
@@ -247,19 +282,20 @@ def build(hull):
     vm = A["vent"]
     mast = trimesh.creation.cylinder(radius=0.18, height=vm["z1"] - vm["z0"], sections=16)
     mast.apply_translation((vm["x"], vm["y"], (vm["z0"] + vm["z1"]) / 2))
-    P["vent_mast"] = merged([mast], COLOURS["vent_mast"])
+    P["vent_mast"] = merged([mast] + X.lng_piping(A), COLOURS["vent_mast"])
 
-    pr = A["prop"]
-    disc = trimesh.creation.cylinder(radius=pr["D"] / 2, height=0.25, sections=48)
-    disc.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, (0, 1, 0)))
-    disc.apply_translation((pr["x"], 0, pr["z"]))
-    P["propeller"] = merged([disc], COLOURS["propeller"])
+    pr = ship["prop"]
+    P["propeller"] = merged(X.propeller(A, I.Z_BLADES, float(pr["AE"]), PITCH_RATIO), COLOURS["propeller"],
+                            flat=False)
     z_r = float(np.interp(0.0, [p[0] for p in A["lines"]["bottom"]], [p[1] for p in A["lines"]["bottom"]]))
-    P["rudder"] = merged([box(-2.3, 1.2, -0.3, 0.3, 0.5, z_r + 0.2)], COLOURS["rudder"])
+    P["rudder"] = merged(X.rudder(A, z_r + 0.2), COLOURS["rudder"])
 
     P["containers_hold"] = containers("hold")
     P["containers_deck"] = containers("deck")
     return P, whole, below
+
+
+PITCH_RATIO = 1.12      # P/D of the propeller at D = 0.80 T (inputs.py, comment on ETA0, STU-SP02.3)
 
 
 # ==== check: hydrostatics of the mesh (STU-D8.1) ======================================================================
@@ -293,9 +329,18 @@ def write(P, whole, below):
     scene = trimesh.Scene()
     for name, m in P.items():
         scene.add_geometry(m, node_name=name, geom_name=name)
+    # glTF reads vertex colours as linear light; the colours above are the usual (sRGB) ones, so convert them for the
+    # GLB only (OBJ and STL keep them as they are)
+    glb_scene = trimesh.Scene()
+    for name, m in P.items():
+        g = m.copy()
+        vc = np.array(g.visual.vertex_colors, dtype=float)
+        vc[:, :3] = 255.0 * (vc[:, :3] / 255.0) ** 2.2
+        g.visual = trimesh.visual.ColorVisuals(g, vertex_colors=vc.round().astype(np.uint8))
+        glb_scene.add_geometry(g, node_name=name, geom_name=name)
     # glTF has y up: turn the ship so that z (up) becomes y, x stays forward
     up = trimesh.transformations.rotation_matrix(-np.pi / 2, (1, 0, 0))
-    scene_y_up = scene.copy()
+    scene_y_up = glb_scene
     scene_y_up.apply_transform(up)
     glb = scene_y_up.export(file_type="glb", include_normals=True)
     with open(os.path.join(OUT, "azores_express.glb"), "wb") as f:
@@ -304,6 +349,7 @@ def write(P, whole, below):
     trimesh.util.concatenate(list(P.values())).export(os.path.join(OUT, "azores_express.stl"))
     whole.export(os.path.join(OUT, "hull.stl"))
     html = open(os.path.join(HERE, "d8_viewer_template.html")).read()
+    html = html.replace("__IMPORTMAP__", import_map())
     html = html.replace("__GLB_BASE64__", base64.b64encode(glb).decode())
     html = html.replace("__TITLE__", f"Azores Express, {A['particulars']['TEU']:,} TEU: 3D model")
     html = html.replace("window.DRAUGHT || 6.93", f"{T:.3f}")
@@ -311,9 +357,29 @@ def write(P, whole, below):
         f.write(html)
 
 
+def import_map():
+    """three.js for the viewer. With the files in vendor/three (MIT licence) they go inside the HTML as data URLs,
+    so the viewer opens with no internet; without them it loads three.js from the jsDelivr CDN."""
+    files = {"three": "three.module.min.js",
+             "three/addons/controls/OrbitControls.js": "OrbitControls.js",
+             "three/addons/loaders/GLTFLoader.js": "GLTFLoader.js",
+             "three/addons/utils/BufferGeometryUtils.js": "BufferGeometryUtils.js",
+             "three/addons/environments/RoomEnvironment.js": "RoomEnvironment.js"}
+    folder = os.path.join(HERE, "vendor", "three")
+    if not all(os.path.exists(os.path.join(folder, f)) for f in files.values()):
+        cdn = "https://cdn.jsdelivr.net/npm/three@0.160.0/"
+        return json.dumps({"imports": {"three": cdn + "build/three.module.js", "three/addons/": cdn + "examples/jsm/"}})
+    imports = {}
+    for key, f in files.items():
+        src = open(os.path.join(folder, f), encoding="utf-8").read()
+        src = src.replace("'../utils/BufferGeometryUtils.js'", "'three/addons/utils/BufferGeometryUtils.js'")
+        imports[key] = "data:text/javascript;base64," + base64.b64encode(src.encode()).decode()
+    return json.dumps({"imports": imports})
+
+
 def main():
     ship, hull, fb = d8_ship.ship_of_record()
-    P, whole, below = build(hull)
+    P, whole, below = build(hull, ship)
     write(P, whole, below)
     h = mesh_hydrostatics(below)
     prog = {}

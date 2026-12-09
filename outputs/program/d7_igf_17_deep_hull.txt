@@ -1,0 +1,14 @@
+IGF 5.3, course tank layout (TANK_SIDE 1.0 m), D6 ship x = {'s_H': 0.5, 'add_row': 0, 'add_tier': 1, 'n_bunker': 1, 'LCB': -2.0}
+  tank 377 m3, 25.1 m athwartships x 4.37 m diameter, x 9.6-14.0 m from the AP, bottom H 15.79 m; 1 deck bay(s), 33 TEU lost
+  5.3.3.1 side   1.00 m  >= B/5 or 11.5 m = 5.42 m   FAILS
+  5.3.3.4 shell  1.00 m  >= 0.80 m (Vc 377 m3)    OK
+  5.3.3.5 bottom 15.79 m >= B/15 or 2.0 m = 1.81 m  OK
+  5.3.4   fCN = fl 0.0031 x ft 0.707 x fv 0.450 = 0.0010  < 0.04  OK   (Ls 180.8 m, d 10.43 m, H - d 5.36 m)
+  -> deterministic 5.3.3: FAILS; alternative 5.3.4 (with 5.3.3.4 and 5.3.3.5): OK
+IGF 5.3, Group 8 layout (TANK_SIDE_IGF: B/5 = 5.42 m), same x
+  tank 377 m3, 16.2 m athwartships x 5.44 m diameter, x 9.1-14.5 m from the AP, bottom H 15.79 m; 1 deck bay(s), 33 TEU lost
+  5.3.3.1 side   5.42 m  >= B/5 or 11.5 m = 5.42 m   OK
+  5.3.3.4 shell  5.42 m  >= 0.80 m (Vc 377 m3)    OK
+  5.3.3.5 bottom 15.79 m >= B/15 or 2.0 m = 1.81 m  OK
+  5.3.4   fCN = fl 0.0047 x ft 0.133 x fv 0.450 = 0.0003  < 0.04  OK   (Ls 180.8 m, d 10.43 m, H - d 5.36 m)
+  -> deterministic 5.3.3: OK; alternative 5.3.4 (with 5.3.3.4 and 5.3.3.5): OK

@@ -308,7 +308,8 @@ LCB_RANGE,"[-1.0, -2.0, -3.0, -4.0]",Given or chosen,"% L, the LCB of the hull: 
 TIE_MCR,0.005,Given or chosen,MCRs within 0.5 % of the least are tied: the most TEU is taken
 D6_IS_X,"{'s_H': 0.5, 'add_row': 0, 'add_tier': 1, 'n_bunker': 1, 'LCB': -2.0}",Given or chosen,"G8 (8 Dec 2026, decision i): the D6"
 N_BUNKER_RANGE,"[1, 2, 3, 4]",Given or chosen,round voyages between LNG bunkerings (STU-D1.4)
-SHIP_JSON,'group8_ship.json',Given or chosen,"G8 (STU-D10, 7 Dec 2026): report.py writes our ship here, not over the course's frozen baseline_A.json (kept for the comparisons ""with the Baseline"", baseline.py)"
+SHIP_JSON,'baseline_A.json',Given or chosen,"G8 (STU-D10, 9 Dec 2026, change 20): report.py writes our ship to baseline_A.json, as the course intends (the course SP02 package reads it), and a copy to SHIP_COPY for our own modules. The course's 0.8 m file stays in git (tag course-v5.1). Was ""group8_ship.json"""
+SHIP_COPY,'group8_ship.json',Given or chosen,G8 (change 20): same content as SHIP_JSON; None = no copy
 REPORT_DOCX,'Group8_draft_report.docx',Given or chosen,"G8: the draft report of report_doc.py, in results/"
 D2_BOUNDS,False,Given or chosen,"G8 (STU-D6.1, 7 Dec 2026): True keeps LOA, B and D inside the 95 % prediction intervals of our D2 reference ships (d2_bounds.py); `python optimize.py --d2`"
 CII_WORST_2029,'C',Given or chosen,the worst CII rating accepted in the first year (an owner's target)

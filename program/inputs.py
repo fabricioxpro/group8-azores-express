@@ -494,8 +494,10 @@ D6_IS_X = dict(s_H=0.5, add_row=0, add_tier=1, n_bunker=1, LCB=-2.0)   # G8 (8 D
 # The choice: the least installed power (MCR at the contract speed) among the feasible ships; for that hull, the
 # bunkering interval with the least RFR.
 N_BUNKER_RANGE = [1, 2, 3, 4]     # round voyages between LNG bunkerings (STU-D1.4)
-SHIP_JSON = "group8_ship.json"    # G8 (STU-D10, 7 Dec 2026): report.py writes our ship here, not over the course's
-                                  # frozen baseline_A.json (kept for the comparisons "with the Baseline", baseline.py)
+SHIP_JSON = "baseline_A.json"     # G8 (STU-D10, 9 Dec 2026, change 20): report.py writes our ship to baseline_A.json, as
+                                  # the course intends (the course SP02 package reads it), and a copy to SHIP_COPY for our
+                                  # own modules. The course's 0.8 m file stays in git (tag course-v5.1). Was "group8_ship.json"
+SHIP_COPY = "group8_ship.json"    # G8 (change 20): same content as SHIP_JSON; None = no copy
 REPORT_DOCX = "Group8_draft_report.docx"   # G8: the draft report of report_doc.py, in results/
 D2_BOUNDS = False                 # G8 (STU-D6.1, 7 Dec 2026): True keeps LOA, B and D inside the 95 % prediction
                                   # intervals of our D2 reference ships (d2_bounds.py); `python optimize.py --d2`

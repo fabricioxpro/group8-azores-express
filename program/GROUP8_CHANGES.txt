@@ -184,3 +184,10 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 with the IS Code table and GZ figure of SP07 and the hull girder sentence. report/Group8_Report.docx is
                 the new draft, report/Group8_Report_tracked_changes_2026-12-09.docx shows every change against the
                 8 Dec draft, report/G8_New_Results_and_Report_Changes.docx lists them section by section.
+20  2026-12-09  STU-D10     inputs.py,       Undoes the file part of change 13: report.py writes our ship to   Course workflow: the
+                            report.py        baseline_A.json again, as the course program intends (baseline.  course SP02 package
+                                             load() and the course SP02 package read it), and a copy to       (9 Dec) reads
+                                             group8_ship.json (SHIP_COPY) for our own modules. Hand edits     baseline_A.json
+                                             are still never made (load() checks the SHA-256). The course's
+                                             0.8 m baseline_A.json stays in git (tag course-v5.1, md5 d3c78cdb...).
+                Moved: nothing in the design. Printout outputs/program/report_16_deep_hull.txt (branch deep-hull)

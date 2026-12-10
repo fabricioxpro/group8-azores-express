@@ -247,8 +247,11 @@ def batch_d1d3():
         "(the last 10 % of the MCR), while the operating speed of 15.44 kn lies 2.6 kn below the contract speed: "
         "the week has a large margin, used to cut the fuel and the carbon (D4, D7)."])
     fill("[To complete: the bow thruster", [
-        "Bow thruster: the thrust per unit lateral area F = 0.10 kN/m² (Assumed; To be checked against Papanikolaou "
-        "(2026) Fig. 5.46 for a container ship);Y0 = F L T = 0.10 x 180.8 x "
+        "Bow thruster: Papanikolaou (2026) Fig. 5.46 (rating of jet thrusters, after MTI 1987) places a ship of "
+        "L_pp 180.8 m on the boundary between 'container ships up to medium size' (L_pp 50-180 m, F about "
+        "0.105-0.165 kN/m²) and 'large container ships' (180-285 m, F about 0.065-0.11 kN/m²). The program's "
+        "F = 0.10 kN/m² lies in the upper part of the large-ship band, just under the medium-ship band, and gives a "
+        "rate of turn of about 0.4-0.5 °/s at this length; it is kept. Y0 = F L T = 0.10 x 180.8 x "
         "6.93 = 125 kN, and with 0.15 kN/kW the thruster needs 836 kW (one tunnel thruster, D 1.5 m). The program's "
         "propeller is a 4-blade B-series of D 5.55 m with A_E/A_0 = 0.612 from Keller's criterion; the SP02 package's "
         "propeller (D 5.54 m, P/D 1.15) needs 0.70 against its Keller minimum 0.68, so the cavitation margin is small "

@@ -74,7 +74,10 @@ def table_after(after_el, rows, widths_cm, right=None, size=8):
     return t._tbl
 
 
-def figure_after(after_el, path, text, width_cm=15.5):
+def figure_after(after_el, path, text, width_cm=15.5, max_h_cm=21.0):
+    from PIL import Image
+    w, h = Image.open(path).size
+    width_cm = min(width_cm, max_h_cm * w / h)      # keep tall charts on one page with their caption
     p = new_par(after_el)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.keep_with_next = True
@@ -275,7 +278,115 @@ def batch_d1d3():
         "engine room, its ends B/5 from the side (IGF 5.3.3.1)."])
 
 
-BATCHES = {"d1d3": batch_d1d3}
+# ==== batch 2: D4 to D7 ===============================================================================================
+def batch_d4d7():
+    fill("[Discussion: the time margin of the week", [
+        "The round voyage takes 162.0 h: 6 h, or 3.6 % of the week, are left for weather beyond the 3 % already on the "
+        "distance, a late berth or a slow crane. Half a day lost in port can be recovered at about 16.3 kn; a whole day "
+        "would need about 18.4 kn, above the contract speed, so the week cannot absorb it. Of the 117.5 t of LNG a round "
+        "voyage, 45.6 % is burnt on Lisbon - Ponta Delgada, 48.9 % on Praia da Vitória - Lisbon and 5.4 % on the short "
+        "inter-island leg; in port the gensets burn 18 t of gas oil (the shore power from 2030 removes the Lisbon "
+        "share). The voyage costs of 735 k€ a round voyage (fuel, port dues and cargo handling) come to about 427 € "
+        "per TEU carried, 83 % of the 515 €/TEU RFR."])
+    fill("[To complete: the second regulatory scenario", [
+        "Stricter scenario (Assumed): the EU ETS price doubles to 181 €/t and the LNG price rises by 50 % (a carbon "
+        "and gas market under tighter climate rules), with the FuelEU steps as in force. From the sensitivity of D6 "
+        "(each input ±10 %, RFR moves linearly over this range): EUA ±10 % moves the RFR by ±1.8 €/TEU and the LNG "
+        "price by ±10.2 €/TEU, so the scenario raises the RFR by about 18 + 51 = 69 €/TEU, to about 584 €/TEU "
+        "(+13 %). A linear extrapolation from ±10 % to +100 % is a first estimate, To be checked by a run of the "
+        "finance model.",
+        "What drives the RFR: the voyage costs (port dues and cargo handling, 53 % of the RFR: the ship's own costs "
+        "are 243 of the 515 €/TEU), then the fuel. Of the inputs, the specific gas consumption SFOC_LNG (501-530 "
+        "€/TEU for ±10 %), the open-water efficiency η0 (505-530), the LNG price (505-525) and the crane rate "
+        "(509-524) move it most; the steel price and labour cost move it by under 2 €/TEU."])
+    fill("[To complete: kU calibrated on the reference ships", [
+        "k_U = hold TEU / (n_B n_R n_T). On our ship 678 / (22 x 9 x 5) = 0.685, while eq. (8) of the course, "
+        "k_U = 0.5 C_B + 0.4, gives 0.713 at our C_B 0.627 (0.740 at the assumed 0.68). The D2 ships do not publish "
+        "their bay, row and tier counts, so the comparison uses k_U* = hold TEU x 48.4 m³ per slot / hold box "
+        "(L_cargo (B - 2 w_DH)(D - h_DB)): four D2 ships with a published hold capacity give 0.680-0.808 (mean 0.742); "
+        "ours is 0.711 (-4 %). The calibrated k_U is 0.685 (range 0.68-0.81). In Stage 1 it gives 22 bays at once "
+        "(eq. (8): 20 bays, then two added by Stage 2), so the closed ship is the same: a k_U that is too high only "
+        "costs extra rounds. Source: d5/d5_validation.py, d5/d5_output.txt."])
+    fill("[Discussion: why the least power", [
+        "The objective is the owner's (R14): the least propulsion power that keeps one round voyage a week. The least "
+        "power also gives the least EEDI and the least fuel for a given hull, while the least RFR depends on prices "
+        "that will change in 25 years (fuel, carbon, port dues). The two objectives nearly agree: the chosen hull has "
+        "the least MCR among the candidates that pass the IS Code and an RFR within 0.5 % of that of the least-MCR candidate "
+        "before the IS check (512.9 €/TEU, 11.88 m deep, which fails the IS Code).",
+        "Of the inputs, the open-water efficiency η0 moves the MCR most (8,794-10,924 kW for ±10 %), then the "
+        "cargo weight per TEU (9,332-10,414 kW); fuel consumption, LNG price and crane rate move the RFR most. The "
+        "choice is robust to the prices, which change the RFR but not the MCR. It is sensitive to η0: SP02 found "
+        "0.577 for the propeller that fits the stern, against 0.589 here, and needs an engine of 10,450 kW (D9 SP02). "
+        "The EEDI margin is the binding constraint of the power: a margin of 4 % or more would cost about 7 % more MCR "
+        "than ours (Table above)."])
+
+    def build_flow(last):
+        f1 = figure_after(last, os.path.join(ROOT, "d6", "d6_chart1_optimizer.png"),
+                          "Flowchart 1 (ISO 5807): the optimisation, with the IS Code step", width_cm=15.0)
+        figure_after(f1._p, os.path.join(ROOT, "d6", "d6_chart2_design.png"),
+                     "Flowchart 2 (ISO 5807): the design of one candidate, Stages 1 to 4, with the h_DB rule",
+                     width_cm=15.0)
+
+    fill("[Insert the flowchart of the program", [
+        "The program is drawn in two flowcharts with the symbols of ISO 5807 (ISO 1985): terminator, process, "
+        "decision, data (input and output) and predefined process for each Stage. Chart 1 is the optimisation of "
+        "optimize.py: the 640 combinations of the design variables, each closed by the design of chart 2, judged "
+        "against the constraints, sorted by MCR and checked against IS Code Part A (sp07_d6_is.py) until one passes. "
+        "Chart 2 is main.design for one candidate: Stage 1 (the container stowage and the main dimensions, with "
+        "h_DB = B/20), Stage 2 (the hull and the count), Stage 3 (weights, deadweight loop and draught) and Stage 4 "
+        "(the loading conditions), repeated until the dimensions settle, then the evaluation (voyage, finance, "
+        "compliance). Source: d6/d6_flowchart.py (Graphviz)."], build=build_flow)
+    fill("[To complete: the consumption and methane slip", [
+        "The program takes the SFOC (147 g/kWh in gas mode) and the methane slip (1.7 %) as constants. A low-pressure "
+        "dual-fuel two-stroke has its best SFOC and lowest slip near its design load and both rise as the load falls: "
+        "at 53 % MCR (propulsion alone) the slip would be higher than at 72 % (with the shaft generator). The shaft "
+        "generator therefore helps the CII as well as the fuel. The load curves of the WinGD X62DF-S2.0 are To be "
+        "checked in its project guide; until then the attained CII is optimistic by the part-load penalty.",
+        "Rating C needs attained / required <= 1.07 (the d3 boundary for container ships). The ship is C to 2032; it "
+        "needs 1.8 % less carbon intensity in 2033, 10 % in 2035 and 30 % in 2040. Measures, in order of cost: shore "
+        "power in port (already from 2030), a lower operating speed where the week allows (the margin is only 6 h), "
+        "hull and propeller cleaning and an energy-saving device (a few per cent), and then a fuel of lower carbon "
+        "factor such as bio-LNG or e-LNG blended into the LNG, once the IMO counts it in the CII (To be checked). "
+        "Without them the rating falls to D in 2033 and E in 2036: a known weak point."])
+    fill("[The ballast plan, the tank plan and the bilge", [
+        "The ballast plan of each condition, the tank and capacity plan (DWG-SP07.1), the still-water strength and the "
+        "ballast pumps and treatment system are in the D9 SP07 report."])
+    fill("[Discussion: the margins with the trim of D3.2", [
+        "The table is at even keel. With the trim, the deepest point is the stern: at the design departure T_A is "
+        "8.06 m (trim 2.58 m), and in the SP07 loaded conditions with their ballast at most 8.16 m. The margin to the "
+        "binding limit of 10.0 m at Praia da Vitória is then 1.84 m; at Ponta Delgada (10.5 m) 2.34 m and at Lisbon "
+        "(14.5 m) 6.3 m. The limits are those of D1.1: Liscont berth 1 (Yilport) for Lisbon and the Portos dos Açores "
+        "port notices (Edital 813/2017 and 244/2016) for the Azores, at chart datum."])
+    fill("[Discussion: the corrections of the tabular freeboard", [
+        "Freeboard length 184.8 m (1.022 L_PP, Assumed). Tabular freeboard of a type B ship F_0 = 3,002 mm; "
+        "corrections: block coefficient at 0.85 D (C_B1 0.748 > 0.68) +151 mm, depth (D 14.79 m > L/15 = 12.32 m) "
+        "+618 mm, the forecastle of 0.07 L -37 mm, standard sheer not provided +640 mm: summer freeboard 4,374 mm "
+        "and the deepest allowed draught 10.43 m. The deep hull pays 618 mm for its depth, yet keeps 3.50 m of draught "
+        "in reserve.",
+        "The deck cargo does not enter the freeboard: the Load Line Convention fixes the freeboard by the hull, and the "
+        "deck stacks are limited by stability (D7.2: 1,250 TEU without ballast) and by visibility (D8). It requires "
+        "weathertight hatch covers on coamings of at least 600 mm in position 1 (ICLL Reg. 14-16); ours are 1.60 m."])
+    fill("[Discussion: the operation in the area", [
+        "Inside the North-East Atlantic ECA (from 2027) the main engine runs in gas mode, which meets NOx Tier III "
+        "without after-treatment, and the gensets burn gas oil of 0.10 % sulphur. If the gas supply fails, the "
+        "engine switches to diesel mode on the ULSFO back-up (0.10 % S): the sulphur limit is met, but a "
+        "low-pressure dual-fuel engine in diesel mode meets only Tier II. A gas failure inside the area is then a "
+        "NOx non-compliance to be reported to the flag and port states (To be checked whether an SCR for diesel mode "
+        "is needed). Of each round voyage 400 nm lie in the area, about 23 % of the distance: the exposure is short."])
+    fill("[The IGF Code (IMO 2015) applied", [
+        "Tank: one IMO type C tank of 377 m³ on the open deck over the engine room, athwartships, its ends B/5 = "
+        "5.42 m from the side: it meets the deterministic location of IGF 5.3.3.1 directly (the course layout, 1.0 m "
+        "from the side, needed the probabilistic alternative 5.3.4). Distance to the shell 5.42 m >= 0.80 m "
+        "(5.3.3.4), to the bottom 15.79 m >= 1.81 m (5.3.3.5); probabilistic check f_CN = 0.0003 < 0.04 (5.3.4). "
+        "Source: program/d7_igf.py, outputs/program/d7_igf_17_deep_hull.txt.",
+        "Tank connection space on top of the tank; bunkering stations port and starboard on the open deck beside the "
+        "tank (4.5 x 3.0 m each); vent mast with its outlet 15.21 m above the deck (>= B/3 = 9.03 m, IGF 6.7.2.7), "
+        "6.58 m above the tank connection space (>= 6 m) and 11.67 m from the engine-room air intakes (>= 10 m) (D8, "
+        "DWG-D8.1 sheet 2). Machinery space: gas-safe concept with double-walled gas pipes to the engine (IGF 5.4, "
+        "9.6; Assumed). The tank is filled to 95 % at most (IGF 6.8)."])
+
+
+BATCHES = {"d1d3": batch_d1d3, "d4d7": batch_d4d7}
 
 if __name__ == "__main__":
     for b in sys.argv[1:] or ["d1d3"]:

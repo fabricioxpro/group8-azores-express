@@ -386,7 +386,114 @@ def batch_d4d7():
         "9.6; Assumed). The tank is filled to 95 % at most (IGF 6.8)."])
 
 
-BATCHES = {"d1d3": batch_d1d3, "d4d7": batch_d4d7}
+# ==== batch 3: D8 (12 Dec) ============================================================================================
+def batch_d8():
+    d8 = os.path.join(ROOT, "d8")
+    lay = json.load(open(os.path.join(d8, "d8_layout.json")))
+    mesh = json.load(open(os.path.join(d8, "3d", "d8_mesh_hydrostatics.json")))
+    slots, holds = lay["slots"], lay["holds"]
+    n_hold = sum(s["where"] == "hold" for s in slots)
+    n_deck = sum(s["where"] == "deck" for s in slots)
+    dd = 100 * (mesh["Delta"] / mesh["program"]["displacement [t]"] - 1)
+
+    # --- STU-D8.1 ---
+    fill("[Discussion: where the hull and the design values differ", [
+        "Displacement, C_B and LCB agree to within 0.03 %: the hull is the KCS parent shifted by Lackenby to the C_B "
+        "and LCB of the design, so these three match by construction. The differences are in the stability terms. "
+        "The Stage 4 formulas give KB 3.76 m (Schneekluth) and BM 9.69 m (Normand), KM 13.45 m; the hull gives KB "
+        "3.82 m (+1.6 %) and BM 10.02 m (+3.4 %), KM 13.84 m (+0.39 m). The formulas take the waterplane from C_B "
+        "alone, while the KCS hull has a full waterplane (C_WP 0.816), which raises its inertia. Stage 4 computes the "
+        "GM with the hull's KM (km_at), so the GM of 0.35 m at departure and 0.31 m at arrival rests on the hull, "
+        "not on the formulas; with the formula KM the check would not pass (13.45 m against the 13.78 m needed for "
+        "GM_min). The hull's KM lies only 0.06 m above the KM needed: the stability margin is small (weak point, "
+        "D7.2).",
+        f"The 3D model, closed at the design waterline (d8/3d/d8_mesh_hydrostatics.json), gives "
+        f"{mesh['Delta']:,.0f} t ({dd:+.2f} %), and KB, BM, C_WP, LCF and TPC within 0.15 % of the program: the "
+        "offsets, the lines plan and the 3D model describe the same hull (LINES plan, hydrostatics table)."])
+
+    # --- STU-D8.2 ---
+    def hold_no(x):
+        for h in holds:
+            if h["xa"] <= x < h["xf"]:
+                return str(h["no"])
+        return "E/R"
+
+    def build_bays(last):
+        hdr = ["Bay", "Hold", "x [m]", "02", "04", "06", "08", "10", "hold", "82", "84", "86", "deck"]
+        rows = [hdr]
+        for b in sorted({s["bay"] for s in slots}):
+            ss = [s for s in slots if s["bay"] == b]
+            cnt = lambda t: sum(s["tier"] == t for s in ss) or "-"
+            nh = sum(s["where"] == "hold" for s in ss)
+            nd = sum(s["where"] == "deck" for s in ss)
+            rows.append([b, hold_no(ss[0]["x"]), f"{ss[0]['x']:.1f}"] + [cnt(t) for t in ("02", "04", "06", "08", "10")]
+                        + [nh] + [cnt(t) for t in ("82", "84", "86")] + [nd])
+        rows.append(["Total", "", "", "", "", "", "", "", n_hold, "", "", "", n_deck])
+        cap = caption_par(last, "Table", "The bay plan: rows in each tier of each 20 ft bay (hold tiers 02-10, deck "
+                                          "tiers 82-86), counted on the drawing")
+        t = table_after(cap._p, rows, [1.1, 1.1, 1.3] + [0.9] * 5 + [1.1] + [0.9] * 3 + [1.1], size=7.5)
+        new_par(t, "Source: d8/d8_layout.json (slots drawn on DWG-D8.1), d8/d8_checks.txt. Bay 45 lies on deck over "
+                   "the engine room; the bay aft of it carries the LNG tank.")
+
+    fill("[To complete: the bay plan, row by row", [
+        "Bay plan (Table below, DWG-D8.1 sheet 1): 22 bays of 40 ft in the holds, each two 20 ft bays numbered 01 "
+        "forward to 43 aft (odd numbers), and bay 45 on deck over the engine room; the LNG tank takes the deck bay "
+        "aft of it (33 TEU). Rows: 00 on the centreline, starboard odd, port even. Tiers: 02-10 in the hold, 82-86 "
+        "on deck. In the parallel body (bays 21-31) the hold takes 7-9-9-9-9 rows from the tank top up, 41-43 TEU a "
+        "bay; forward the hold narrows with the hull to 1-3 rows in hold 1 (bays 01-03, 4 TEU a bay), and aft, "
+        "towards the stern, hold 6 takes 26-33 TEU a bay. On deck 11 rows x 3 tiers stand on the hatch covers from "
+        "bay 11 aft; forward of it the deck narrows to 6 rows at bay 01.",
+        f"The slots counted on the drawing equal the program's count: {n_hold} in the hold and {n_deck} on deck, "
+        f"{n_hold + n_deck:,} TEU (d8/d8_checks.txt)."], build_bays)
+
+    # --- STU-D8.3 ---
+    def build_ga(last):
+        f = figure_after(last, os.path.join(d8, "GA_sheet1.png"),
+                         "DWG-D8.1 General arrangement, sheet 1: profile and main deck 1:500, midship section "
+                         "1:300, cargo configuration, main particulars (A3 original in d8/)", width_cm=15.0)
+        f = figure_after(f._p, os.path.join(d8, "GA_sheet2.png"),
+                         "DWG-D8.1 General arrangement, sheet 2: LNG storage aft and forward superstructure with "
+                         "the bridge sight line 1:250, rule checks of the arrangement", width_cm=15.0)
+        f = figure_after(f._p, os.path.join(d8, "LINES_plan.png"),
+                         "Lines plan: sheer, half-breadth and body plans, hydrostatics check at the design draught",
+                         width_cm=16.0)
+        f = figure_after(f._p, os.path.join(d8, "3d", "view_iso_ghost.png"),
+                         "3D model (d8/3d/azores_express.glb): containers in the holds and on deck, bulkheads, LNG "
+                         "tank aft and deckhouse forward; hull shown transparent", width_cm=15.0)
+        p = new_par(f._p,
+                    "Findings of the arrangement (d8/d8_checks.txt). Collision bulkhead: SOLAS II-1/12 asks 170.08 "
+                    "to 175.57 m from the AP (L_f 183.10 m, reference point P at 184.73 m with the bulb); the "
+                    "program's fore peak (L_FP 15.1 m) puts it at 165.7 m, not OK. The GA places it at 171.0 m and "
+                    "makes the 5.3 m behind it a deep ballast tank with fresh water above; hold 1 still ends at "
+                    "165.7 m, so the capacity, weights and tanks of the program are unchanged. Next iteration: L_FP "
+                    "about 9.8 m.")
+        p = new_par(p._p,
+                    "Deckhouse: on the forecastle at x 168.8-180.8 m, 5 tiers of 2.8 m, it follows the narrowing "
+                    "forecastle (15.8 m wide aft, 6.1 m at the front): 132 m² a tier, against the 12 x 18 = 216 m² "
+                    "of the program's tonnage block, so the GT is slightly high. Sight line ahead (SOLAS V/22.1.1): "
+                    "the sea is hidden 108.7 m ahead of the bow at the design draught and 126.1 m in the ballast "
+                    "departure (T_F 5.09 m), against 362 m; with the bridge forward no cargo stands ahead of the eye. "
+                    "LNG storage: tank B/5 from the side and vent mast as in D7.6, all met.")
+        new_par(p._p,
+                "Propeller: D 5.55 m leaves about 0.55 m (0.10 D) to the hull above it, little for the KCS stern "
+                "scaled to T 6.93 m (To be checked against class guidance on tip clearance); the 3D propeller uses "
+                "the D6 data (P/D 1.12), not the SP02 package's (P/D 1.15). Not drawn: life-saving appliances, "
+                "mooring and anchor gear, the gensets and the shaft generator (not asked for in DWG-D8.1).")
+
+    fill("[Insert: the general arrangement", [
+        "DWG-D8.1, the general arrangement, is drawn on two A3 sheets by d8/d8_ga.py from the program's ship: no "
+        "dimension is typed by hand, and the DXF and PDF files are in d8/. Sheet 1 holds the profile and main deck "
+        "(1:500), the midship section at bay 23 (1:300), the cargo configuration and the main particulars; sheet 2 "
+        "the LNG storage aft (tank, tank connection space, bunkering stations P and S, vent mast) and the forward "
+        "superstructure with the bridge sight line (1:250), with the rule checks. The lines plan (d8/d8_lines.py) "
+        "gives the sheer, half-breadth and body plans and the hydrostatics check of D8.1.",
+        "The 3D model (d8/d8_3d.py; d8/3d/azores_express.glb, offline viewer azores_express_3d.html) is built from "
+        "the same offsets, with the containers in their 1,401 slots, the inner hull (w_DH 2.10 m, h_DB 1.35 m), the "
+        "watertight and support bulkheads, the collision bulkhead, the hatch coamings and covers, the LNG tank with "
+        "its tank connection space, and the deckhouse."], build_ga)
+
+
+BATCHES = {"d1d3": batch_d1d3, "d4d7": batch_d4d7, "d8": batch_d8}
 
 if __name__ == "__main__":
     for b in sys.argv[1:] or ["d1d3"]:

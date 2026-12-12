@@ -169,6 +169,19 @@ def source(text):
         r.italic = True
 
 
+# ==== course SP07 tool on our ship (Ship Plug A v1.1, 12 Dec): read here, written in SP07.8 ============================
+PLUG = os.path.join(HERE, "..", "program", "specializations", "results")
+HAS_PLUG = os.path.exists(os.path.join(PLUG, "SP07_verdict.txt"))
+if HAS_PLUG:
+    p_conds = {r["key"]: r for r in rd(os.path.join(PLUG, "SP07_3_conditions.csv"))}
+    p_bal = {r["key"]: r for r in rd(os.path.join(PLUG, "SP07_4_ballast_plan.csv"))}
+    p_heel = {r["key"]: r for r in rd(os.path.join(PLUG, "SP07_4_heel_in_port.csv"))}
+    p_str = {r["key"]: r for r in rd(os.path.join(PLUG, "SP07_5_strength.csv"))}
+    p_is = rd(os.path.join(PLUG, "SP07_6_IS_criteria.csv"))
+    p_trims = [float(p_conds[k]["trim m"]) for k in ("DEP", "ARR", "LIGHT")]
+    p_verdict = open(os.path.join(PLUG, "SP07_verdict.txt"), encoding="utf-8").read()
+    p_all_met = "OVERALL: every check met" in p_verdict
+
 # ==== 0. summary and framing ==========================================================================================
 c_dep = {r["criterion"]: r for r in c_is if r["key"] == "DEP"}
 c_light = {r["criterion"]: r for r in c_is if r["key"] == "LIGHT"}
@@ -181,7 +194,11 @@ para("Every one of the six loading conditions meets IS Code 2008 Part A 2.2 and 
      "still-water strength. The loaded conditions need 1,200-1,590 t of double-bottom ballast for GM_f >= 0.30 m; the "
      "ballast conditions carry 10,696 t. Two checks the course assumes are not met and are reported with their fix: "
      "the loaded trim by the stern (1.8-2.0 m against 0.5 % L) and the heel in port with 20 TEU on one side "
-     "(the anti-heeling tanks are needed).", bold_lead="Result. ")
+     "(the anti-heeling tanks are needed)." + (
+         f" The course's own SP07 tool, run on our ship (SP07.8), "
+         f"{'also finds every IS Code, draught and strength check met' if p_all_met else 'gives the verdict of SP07.8'}"
+         f"; with its ballast forward the loaded trim is "
+         f"{min(p_trims):.2f}-{max(p_trims):.2f} m." if HAS_PLUG else ""), bold_lead="Result. ")
 
 h2("SP07.0 Why the course Baseline A fails, and the two cures")
 para(f"The course's SP07 run on Baseline A (D 11.88 m, B/D 2.28, summer draught 8.47 m) fails IS Code 2.2 in the "
@@ -391,6 +408,53 @@ para("Choice. Filter + UV system rated 1,000 m³/h (two 500 m³/h ballast pumps)
      "makes no active substance and suits the short Azores stays; the maker and footprint are To be checked. The "
      "route (Portugal, one flag) may be outside the Convention, but D-2 is fitted for dry-docking and resale abroad.")
 
+# ==== SP07.8 the course SP07 tool on our ship =========================================================================
+if HAS_PLUG:
+    h2("SP07.8 Check with the course SP07 tool on our ship")
+    para("Method. The course's SP07 Ship Plug A v1.1 (Santos and Batista 2026, posted 12 Dec) closes our program "
+         "folder as it is (inputs.py and baseline_A.json, x: s_H 0.50, add_row 0, add_tier 1, n_bunker 1, LCB -2.0 %) "
+         "and runs the course's SP07 calculation on it: the course's tanks, light-ship items, loading conditions and "
+         "ballast plan, IS Code 2008 Part A and the weather criterion, and the still-water strength. Files: "
+         "program/specializations/ of the group repository (my_ship.json for the SP07 Loading Computer page; "
+         "results/SP07_*.csv, SP07_verdict.txt and the course's draft D9_SP07_draft.docx). Only the ship is ours; "
+         "everything not in our program is the course's (results/SP07_assumed.csv).")
+    pairs = (("DEP", "HOM-D"), ("ARR", "HOM-A"), ("LIGHT", "LT-D"), ("BDEP", "BAL-D"), ("BARR", "BAL-A"))
+    caption("Table", "Our ship in the course SP07 tool (course) and in our sp07/ code (ours)")
+    rows = [["condition (course / ours)", "Delta t course / ours", "ballast t course / ours", "trim m course / ours",
+             "GM_f m course / ours", "least IS ratio (course)", "M_sw / allow. (course)"]]
+    for pk, ok in pairs:
+        pc, oc = p_conds[pk], C[ok]
+        crit = [r for r in p_is if r["key"] == pk and float(r["required"]) > 0]
+        worst = min(crit, key=lambda r: float(r["value"]) / float(r["required"]))
+        rows.append([f"{pk} / {ok}", f"{f(pc['Delta t'], 0)} / {f(oc['W'], 0)}",
+                     f"{f(pc['ballast t'], 0)} / {f(ballast.get(ok, 0.0), 0)}",
+                     f"{f(pc['trim m'])} / {f(oc['trim'])}", f"{f(pc['GM_f m'])} / {f(oc['GM'])}",
+                     f"{float(worst['value']) / float(worst['required']):.2f} ({worst['criterion']})",
+                     f(p_str[pk]["M / allowable"])])
+    table(rows, [2.6, 2.4, 2.2, 2.0, 2.0, 3.6, 1.6], size=7.5)
+    source("Source: program/specializations/results/SP07_3_conditions.csv, SP07_4_ballast_plan.csv, "
+           "SP07_5_strength.csv, SP07_6_IS_criteria.csv (course tool); sp07/sp07_conditions.csv (ours). Least IS "
+           "ratio: attained / required, the smallest of the condition's criteria (1.00 = just met).")
+    heel_bad = [k for k in ("DEP", "ARR", "LIGHT") if p_heel[k]["ok"] == "False"]
+    para(f"The verdict is {'every check met' if p_all_met else 'not every check met (SP07_verdict.txt)'}: IS Code "
+         f"Part A and the weather criterion in all six conditions, the draughts and the still-water strength. It "
+         f"agrees with ours in substance. The differences come from the course's assumptions, not from the ship. "
+         f"(1) Ballast forward: the course fills the fore peak and DB 5-6 ({p_bal['DEP']['tanks filled (pairs, full)']} "
+         f"in DEP), so the loaded trim is {min(p_trims):.2f}-{max(p_trims):.2f} m against our 1.8-2.0 m with DB 5-7: it "
+         f"confirms the forward ballast plan of SP07.4 as the cure for the trim. (2) Light containers: the course puts "
+         f"6 t in every slot (LIGHT {f(p_conds['LIGHT']['Delta t'], 0)} t); ours keeps the design deadweight in every "
+         f"slot (9.28 t/TEU), our worst loaded case. (3) Ballast conditions: the course carries "
+         f"{f(p_conds['BDEP']['ballast t'], 0)}-{f(p_conds['BARR']['ballast t'], 0)} t, we carry 10,696 t. "
+         f"(4) The course counts the hatch coamings as buoyant in heel (IS Code Part B 3.6); we do not, so our GZ is "
+         f"lower. Both tools load the design conditions with 1,300 TEU x 10 t.")
+    para(f"Heel in port, 20 TEU moved to one side: the course tool finds "
+         + ", ".join(f"{float(p_heel[k]['heel deg']):.1f}° in {k}" for k in heel_bad)
+         + " against its 2° (it reports the heel but does not count it in the verdict), the same finding as ours: an "
+           "anti-heeling system is needed (SP07.4).")
+    para("Which ship each result belongs to: SP07.0, the course's Baseline A (D 11.88 m) in the course's SP07 run; "
+         "SP07.1 to SP07.7, our ship (D 14.79 m) in our sp07/ code; SP07.8, our ship in the course's SP07 tool.",
+         bold_lead="Ships. ")
+
 # ==== assumed, limitations, references ================================================================================
 h2("Inputs marked ASSUMED")
 rows = [["input", "value", "why, and what would replace it"],
@@ -407,8 +471,9 @@ rows = [["input", "value", "why, and what would replace it"],
         ["Ballast share of port stay", "60 %", "terminal practice"]]
 table(rows, [4.2, 3.6, 8.2], right=())
 h2("Limitations and next iteration")
-for s in ("Loaded trim 1.8-2.0 m by the stern: forward ballast plan (SP07.4) in the loading manual; in the next "
-          "design iteration, move the LCB aft or the LNG tank forward.",
+for s in ("Loaded trim 1.8-2.0 m by the stern: forward ballast plan (SP07.4) in the loading manual"
+          + (f" (the course tool's plan gives {min(p_trims):.2f}-{max(p_trims):.2f} m, SP07.8)" if HAS_PLUG else "")
+          + "; in the next design iteration, move the LCB aft or the LNG tank forward.",
           "The loaded conditions need 1,200-1,590 t of double-bottom ballast; without ballast the deck-cargo limit is "
           "1,250 TEU x 10 t (96 % of the design cargo).",
           "Strength margins rest on an Assumed section-modulus distribution; ballast conditions use up to 90 % of "
@@ -429,6 +494,8 @@ for r in ("IMO (2008). International Code on Intact Stability, 2008 (2008 IS Cod
           "2.18.",
           "Santos, T. and Batista, L. (2026). SP07 Preliminary Stability: student guide and SP07 results of Baseline A. "
           "Ship and Ocean Systems Design, IST.",
+          "Santos, T. and Batista, L. (2026). SP07 Ship Plug, Baseline A, v1.1 (12 Dec 2026). Ship and Ocean Systems "
+          "Design, IST.",
           "Biran, A. and López-Pulido, R. (2014). Ship Hydrostatics and Stability, 2nd ed. Butterworth-Heinemann."):
     para(r)
 

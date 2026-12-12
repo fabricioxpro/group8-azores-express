@@ -493,7 +493,40 @@ def batch_d8():
         "its tank connection space, and the deckhouse."], build_ga)
 
 
-BATCHES = {"d1d3": batch_d1d3, "d4d7": batch_d4d7, "d8": batch_d8}
+# ==== batch 4: summary (12 Dec) =======================================================================================
+def batch_summary():
+    fill("[Summary: the main findings and the design decisions", [
+        "Approach and decisions. The design follows the volume-carrier sequence of Papanikolaou (2026) in the course "
+        "program (v5.1), with the group's changes logged one by one (program/GROUP8_CHANGES.txt). D6 searched 640 "
+        "combinations of the design variables for the least propulsion power that keeps the weekly round voyage, and "
+        "added a check of IS Code 2008 Part A, which the least-power hull (D 11.88 m) fails. The chosen ship is the "
+        "least-power candidate that passes it: a deep hull (D 14.79 m, five hold tiers, B/D 1.83) with the "
+        "superstructure forward. A WinGD 5X62DF-S2.0 two-stroke dual-fuel engine drives a fixed-pitch propeller "
+        "directly; a 2,000 kW shaft generator carries the 300 reefers at sea; one IMO type C tank of 377 m³ on deck "
+        "over the engine room, its ends B/5 from the side, is bunkered at Lisbon every round voyage, with one round "
+        "voyage of ULSFO as back-up. The design was frozen on 9 Dec; later findings are reported as limitations.",
+        "Results. 1,401 TEU (678 in the hold, 723 on deck) on L 180.8 m, B 27.08 m, T 6.93 m, Δ 21,926 t. MCR "
+        "9,690 kW gives 18.0 kn in service at 90 % MCR; the week needs 15.44 kn and leaves 6 h of margin. Price "
+        "48.01 M€, RFR 515 €/TEU, of which 243 €/TEU are the ship's own costs and the rest port dues, cargo handling "
+        "and fuel. EEDI 2.4 % under the requirement; CII C until 2032. The deepest draught, 8.16 m aft in the "
+        "loaded conditions, stays 1.84 m under the 10.0 m limit of Praia da Vitória. The general arrangement, the lines plan and the 3D model are drawn from the "
+        "program, and the slots drawn equal the program's count. The validation against real ships (D5) puts the "
+        "power within about 11 % and shows the course light-ship formula about 11 % light.",
+        "Specializations. SP02 matched propeller and engine with the course package: B-series, Z 4, D 5.54 m, engine "
+        "rated 10,450 kW at 108 rpm. With the course's 5 % design margin this rating makes the EEDI fail by 2.7 %; "
+        "the note gives the fixes. SP07 shows why the course's Baseline A (D 11.88 m) fails IS Code 2.2 and that the "
+        "deep hull passes it in all six loading conditions, in the group's code and in the course's SP07 tool; with "
+        "the ballast forward the loaded trim is 0.69-0.88 m.",
+        "Weak points and next iteration. GM 0.35 m at departure and 0.31 m at arrival, near the 0.30 m limit, with "
+        "1,200-1,590 t of double-bottom ballast in the loaded conditions; the EEDI with the SP02 rating; a "
+        "light-running margin of 0.9 %; CII D from 2033; the collision bulkhead of the program at 165.7 m, outside "
+        "SOLAS II-1/12 (drawn at 171.0 m); heel in port above 2° (anti-heeling tanks); a propeller tip clearance of "
+        "0.10 D; and a ship outside the reference-ship envelope in length and draught. A next iteration would feed "
+        "the SP02 engine rating back into D6, allow a larger propeller (D/T 0.80) or a derated six-cylinder engine, "
+        "shorten the fore peak to about 9.8 m, and move the LCB aft or the LNG tank forward to cut the trim."])
+
+
+BATCHES = {"d1d3": batch_d1d3, "d4d7": batch_d4d7, "d8": batch_d8, "summary": batch_summary}
 
 if __name__ == "__main__":
     for b in sys.argv[1:] or ["d1d3"]:

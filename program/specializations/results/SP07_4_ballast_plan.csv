@@ -1,0 +1,7 @@
+key,"tanks filled (pairs, full)",ballast t,propeller immersion m,T_F m,T_mid m,trim m,checks
+LS,none,0,-0.934,1.4045,3.1588,3.5086,all met
+DEP,"WB fore peak, WB DB 6, WB DB 5",1291.9429,1.6893,6.7803,7.1583,0.756,all met
+ARR,"WB fore peak, WB DB 7, WB DB 6",1377.0198,1.6385,6.7922,7.1389,0.6934,all met
+LIGHT,"WB fore peak, WB LOW 1",899.313,0.465,5.4347,5.8734,0.8775,all met
+BDEP,"WB fore peak, WB DB 7, WB HIGH 1, WB DB 6, WB LOW 2, WB LOW 4, WB DB 8, WB LOW 5, WB LOW 6, WB HIGH 6, WB LOW 8, WB LOW 7, WB HIGH 8, WB LOW 9, WB HIGH 7, WB HIGH 9, WB HIGH 5, WB DB 9, WB HIGH 4, WB DB 5, WB LOW 10, WB DB 4",8184.0553,0.2478,5.1578,5.6263,0.9371,all met
+BARR,"WB fore peak, WB DB 7, WB DB 6, WB HIGH 1, WB LOW 3, WB DB 8, WB LOW 4, WB LOW 7, WB LOW 6, WB HIGH 6, WB HIGH 7, WB LOW 8, WB HIGH 8, WB LOW 9, WB LOW 5, WB HIGH 9, WB DB 9, WB HIGH 5, WB LOW 10, WB LOW 2, WB DB 5, WB HIGH 10, WB DB 4",8551.527,0.2677,5.2388,5.6768,0.876,all met

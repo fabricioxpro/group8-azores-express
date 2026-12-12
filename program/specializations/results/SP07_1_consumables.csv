@@ -1,0 +1,9 @@
+item,per round voyage,per bunkering interval,on board at departure,unit,basis
+"LNG (main engine, gas mode)",117.4655,117.4655,152.7051,t,SFOC 147 g/kWh x power x hours; reserve 0.3 voyages
+gas oil (pilot + gensets),18.8668,18.8668,24.5268,t,pilot 1 g/kWh + gensets 200 g/kWh (electric.py)
+lubricating oil,5.4533,5.4533,7.0893,t,4% of the fuel (Papanikolaou 2.15.7)
+fresh water,19.845,19.845,25.7985,t,0.135 t/person/day x 21 x 7 d
+provisions and stores,1.47,1.47,1.911,t,0.01 t/person/day
+crew and effects,2.835,2.835,2.835,t,0.135 t/person
+sludge (produced),1.3633,1.3633,0.0,t,1.0% of the fuel
+"sewage (produced, held)",10.29,4.41,0.0,t,"0.07 t/person/day, 3 d held"

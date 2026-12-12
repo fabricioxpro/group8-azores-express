@@ -1,0 +1,9 @@
+quantity,value,unit
+"ballast capacity, all tanks",12689.965,m3
+largest change of ballast between the loaded conditions and ballast,7652.214,t
+shortest port stay,12.125,h
+pump capacity the port stays need,1026.1958,m3/h
+pump capacity installed (inputs.py),1200.0,m3/h
+treatment system rated capacity (D-2),1200.0,m3/h
+treatment system power,120.0,kW
+time to fill every tank with the installed pumps,10.575,h

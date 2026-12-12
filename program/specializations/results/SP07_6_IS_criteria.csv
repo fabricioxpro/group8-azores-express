@@ -1,0 +1,36 @@
+key,criterion,value,required,unit,result
+DEP,area 0-30 deg,0.0953,0.055,m rad,met
+DEP,area 0-40 deg,0.1532,0.09,m rad,met
+DEP,area 30-40 deg,0.058,0.03,m rad,met
+DEP,GZ at 30 deg or more,0.3842,0.2,m,met
+DEP,angle of maximum GZ,32.5,25.0,deg,met
+DEP,initial GM corrected,0.7529,0.15,m,met
+DEP,weather: area b / area a,1.5267,1.0,-,met
+ARR,area 0-30 deg,0.1031,0.055,m rad,met
+ARR,area 0-40 deg,0.1672,0.09,m rad,met
+ARR,area 30-40 deg,0.0641,0.03,m rad,met
+ARR,GZ at 30 deg or more,0.4163,0.2,m,met
+ARR,angle of maximum GZ,33.0,25.0,deg,met
+ARR,initial GM corrected,0.8174,0.15,m,met
+ARR,weather: area b / area a,1.6645,1.0,-,met
+LIGHT,area 0-30 deg,0.1777,0.055,m rad,met
+LIGHT,area 0-40 deg,0.2748,0.09,m rad,met
+LIGHT,area 30-40 deg,0.0971,0.03,m rad,met
+LIGHT,GZ at 30 deg or more,0.5874,0.2,m,met
+LIGHT,angle of maximum GZ,30.0,25.0,deg,met
+LIGHT,initial GM corrected,1.3995,0.15,m,met
+LIGHT,weather: area b / area a,1.702,1.0,-,met
+BDEP,area 0-30 deg,0.7754,0.055,m rad,met
+BDEP,area 0-40 deg,1.3101,0.09,m rad,met
+BDEP,area 30-40 deg,0.5347,0.03,m rad,met
+BDEP,GZ at 30 deg or more,3.3698,0.2,m,met
+BDEP,angle of maximum GZ,45.0,25.0,deg,met
+BDEP,initial GM corrected,5.8315,0.15,m,met
+BDEP,weather: area b / area a,3.4117,1.0,-,met
+BARR,area 0-30 deg,0.7894,0.055,m rad,met
+BARR,area 0-40 deg,1.3368,0.09,m rad,met
+BARR,area 30-40 deg,0.5473,0.03,m rad,met
+BARR,GZ at 30 deg or more,3.4587,0.2,m,met
+BARR,angle of maximum GZ,45.0,25.0,deg,met
+BARR,initial GM corrected,5.935,0.15,m,met
+BARR,weather: area b / area a,3.4929,1.0,-,met

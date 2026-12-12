@@ -208,3 +208,11 @@ The printout of main.py after each change is in outputs/program/ (main_NN_*.txt)
                 the tonnage block of inputs.py takes 12 x 18 = 216 m2). (3) The sight line ahead is set by the window
                 sill, not the bulwark: 109 m (design) / 126 m (ballast) < 2 L = 362 m. (4) Propeller tip about 0.55 m
                 under the hull (0.10 D). Not fed back into the program yet.
+
+23. 12 Dec 2026: course SP07 Ship Plug A v1.1 (course repo groups/common/sp07, posted 12 Dec) added unmodified to
+    program/specializations (closed code in _compiled, force-added; no name clash with the SP02 package). Run with MY_X
+    = None, so it floats our ship of record from baseline_A.json (x: s_H 0.5, add_row 0, add_tier 1, n_bunker 1, LCB
+    -2.0). Outputs: my_ship.json (for the SP07 Loading Computer page), results/SP07_*.csv, fig_SP07_*.png,
+    D9_SP07_draft.docx, SP07_verdict.txt (every check met; heel in port over 2 deg in DEP, ARR, LIGHT). No program
+    file changed. Run: cd program/specializations; python3 run_ship_plug.py; python3 run_sp07_report.py (env in
+    ~/PNSO2026_SHIPPLUG).

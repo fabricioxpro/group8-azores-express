@@ -1,0 +1,40 @@
+input,value,unit,why / source to replace it with
+COAMINGS,yes,-,"FIXED in this exercise: hatch coamings and covers weathertight, counted as buoyant in heel (IS Code 2008 Part B 3.6; say no to leave them out)"
+SLUDGE_K,0.01,-,"FIXED in this exercise: sludge, share of the fuel burnt (MEPC.1/Circ.642: 1 % for gas oil and dual-fuel engines; ASSUMED)"
+SEWAGE_D,0.07,t/p/d,"FIXED in this exercise: black and grey water held per person per day (ASSUMED; check MARPOL Annex IV, ISO 15749)"
+SEWAGE_DAYS,3.0,d,FIXED in this exercise: days of sewage held between discharges (port reception or treatment)
+FPT_TOP,10.35,m,FIXED in this exercise: top of the fore peak tank above the keel (ASSUMED: a deck at 0.7 D; the bosun's store above)
+APT_BOT,3.0,m,FIXED in this exercise: bottom of the aft peak tank (ASSUMED: above the stern tube and the shaft)
+FW_H,3.0,m,"FIXED in this exercise: height of the fresh-water tanks, engine-room sides above the double bottom (ASSUMED)"
+TRIM_MAX,0.9,m,FIXED in this exercise: largest trim by the stern when loaded (ASSUMED 0.5 % L; the owner's or the master's limit)
+PROP_CLEAR,0.3,m,FIXED in this exercise: propeller tip clearance above the baseline (ASSUMED)
+T_F_MIN,4.52,m,FIXED in this exercise: least forward draught in ballast against slamming (ASSUMED 2.5 % L; class guidance is 2.5-3.5 % L)
+T_LIGHT,6.0,t/TEU,"FIXED in this exercise: light containers in every slot, the deck stacks full (ASSUMED: empties and light cargo; the ship is full by volume, not by weight)"
+AK_SHARE,1.0,%,FIXED in this exercise: bilge keels: A_k 100 / (L B) (ASSUMED: 2 x 0.4 m over 30 % L gives about 0.9)
+VENT_Y,10.54,m,"FIXED in this exercise: engine-room ventilation openings, distance from the centreline: the downflooding point (ASSUMED)"
+VENT_Z,20.79,m,"FIXED in this exercise: their height above the keel (ASSUMED: in the casing, 6 m above the deck)"
+SW_MARGIN,0.1,-,"FIXED in this exercise: the permissible still-water moment over the largest of the conditions (ASSUMED; never below the NR467 preliminary moments, Ch 5 Sec 4 [2.2.3])"
+L_LL,180.8,m,"FIXED in this exercise: load line length for the green sea minimum, Ch 5 Sec 5 Tab 33 (ASSUMED equal to the rule length)"
+BILGE_KEELS,yes,-,"FIXED in this exercise: bilge keels fitted (f_BK = 1.0, Ch 5 Sec 3 [2.1.1])"
+S_BOTTOM,0.85,m,spacing of the bottom and inner-bottom longitudinals (ASSUMED)
+S_SIDE,0.8,m,spacing of the side and inner-side longitudinals (ASSUMED)
+S_DECK,0.7,m,spacing of the deck longitudinals in the narrow deck strip (ASSUMED)
+S_COAMING,0.7,m,spacing of the horizontal stiffeners on the hatch coaming (ASSUMED)
+L_WEB,2.62,m,"web frame spacing: the span of the longitudinals, no end brackets (ASSUMED: five webs in a hold of 13.1 m)"
+R_BILGE,2.0,m,FIXED in this exercise: bilge radius (a chine line in the section)
+STRINGER,3.3,m,FIXED in this exercise: vertical spacing of the side stringers in the double hull (ASSUMED)
+B_KEEL,1.0,m,FIXED in this exercise: half breadth of the keel strake (ASSUMED)
+B_SHEER,1.2,m,FIXED in this exercise: depth of the sheer strake (ASSUMED)
+T_GIRDER,10.0,mm,"FIXED in this exercise: gross thickness of the double-bottom girders: primary supporting members, NR467 Ch 7 Sec 6 out of scope (ASSUMED)"
+T_STRINGER,8.0,mm,"FIXED in this exercise: gross thickness of the side stringers: primary supporting members, out of scope (ASSUMED)"
+AIR_PIPE,0.76,m,"FIXED in this exercise: height of the ballast air pipes above the deck: h_OF of the tank test, Ch 5 Sec 6 Tab 16 (ICLL Reg. 20: 760 mm)"
+STEEL_DECK,AH40,-,"steel of the deck group: strength deck, sheer strake, hatch coaming (ASSUMED: the highest grade of NR467 Pt B Ch 4 Sec 1 Tab 2 used here, for the sagging of a shallow hull)"
+STEEL_BOTTOM,AH32,-,"steel of the bottom group: keel, bottom, bilge, inner bottom (ASSUMED)"
+COAM_TOP_W,0.8,m,FIXED in this exercise: width of the coaming top plate (ASSUMED)
+L_COAM_STAY,2.62,m,FIXED in this exercise: spacing of the coaming stays: the span of the coaming stiffeners (ASSUMED: at the web frames)
+PLATE_W,3.0,m,"FIXED in this exercise: the widest strake: plates delivered 12 x 3 m (ASSUMED, a usual mill size); each strake has its own thickness"
+HEEL_TEU,20,TEU,FIXED in this exercise: containers loaded on one side before the other in port (ASSUMED: one deck bay's outboard stacks)
+HEEL_MAX,2.0,deg,FIXED in this exercise: largest heel for container work in the cell guides (ASSUMED)
+AH_FLOW,300.0,m3/h,FIXED in this exercise: anti-heeling pump (ASSUMED)
+BAL_TIME,0.6,-,FIXED in this exercise: share of the shortest port stay in which the ballast must be changed (ASSUMED)
+BWTS_KW,0.1,kW/(m3/h),FIXED in this exercise: UV treatment power per m3/h (ASSUMED; electrochlorination about 0.03; use the maker's figure)

@@ -7,6 +7,38 @@ Group 8 (students 121529, 121534, 97439). Baseline A: gearless dual-fuel LNG/HFO
 The written work (tagged values, sources, decisions, AI use log) is in the group's project doc.
 This repository holds the **code and data** that reproduce the numbers in it.
 
+## Hand-in, 13 December 2026: read this first
+
+The report (`Group8_Report.pdf`) quotes one ship of record, x = (s_H 0.50, add_row 0, add_tier 1, n_bunker 1,
+LCB −2 % L), stored as `inputs.D6_IS_X`: L 180.8 × B 27.08 × D 14.79 m, T 6.93 m, 1,401 TEU, MCR 9,690 kW,
+RFR 515 €/TEU.
+
+| To reproduce | Run | Time | Result |
+|---|---|---|---|
+| D1–D8, D10 (every number of the report outside D9) | `cd program && python report.py` | 10–16 min | `baseline_A.json` (copy `group8_ship.json`), `results/` CSVs and figures. Checked on 13 Dec in a clean copy: identical to the committed `baseline_A.json` except its date. Printouts of the runs: `outputs/program/` |
+| D9.1 SP02 | `cd program/specializations && python run_sp02.py` (course SP02 package v1.0, our design in `my_design.py`; see `README_SP02.txt`) | about 1 min (first run: a few minutes more to set up its environment) | `results/SP02_*` |
+| D9.2 SP07 | Erica's package `sp07/G8_SP07_Erica/` (course SP07 Ship Plug v1.1 and Loading Computer; see its `README.txt`). Her ship is `ship/my_ship.json`: load it in the Loading Computer to repeat each condition | about 2 min per Ship Plug run | `program_results/`, `loading_computer/` (the six conditions and experiments 1–3 quoted in D9.2). Note: her run used the course program with change 19 only (light ship 8,397 t, as D9.2 states); running the Ship Plug in this `program/` (all changes, 8,568 t) gives slightly different ballast |
+| D6.2 flowcharts | `cd d6 && python d6_flowchart.py` (needs Graphviz) | seconds | `d6_chart1_optimizer`, `d6_chart2_design` (.dot, .pdf, .svg, .png) |
+| D8 drawings and 3D model | `cd d8 && python d8_ship.py`, then `d8_ga.py`, `d8_3d.py`, `d8_lines.py` (see `d8/README.md`) | minutes | DWG-D8.1 (2 A3 sheets), lines plan, `3d/azores_express.glb` |
+| D5 | `cd d5 && python d5_validation.py` | seconds | `d5_output.txt` |
+
+Four things to know:
+
+1. **`checks/check_baseline.py` prints FAIL on this program, as it should.** It compares the program with the
+   course's own reference run, so it can only pass on the unmodified course files; that PASS is recorded in
+   `outputs/check_course_v5.1.txt`. Our changes 1–23 (`program/GROUP8_CHANGES.txt`) move the numbers.
+2. **`main.py` runs the course's demonstration case** (the defaults of `inputs.py`: s_H 0.45, add_row 1, LCB −1 %,
+   9,636 kW), not our ship. `report.py` designs the ship of record `D6_IS_X`.
+3. **`baseline_A.json` is our ship.** Since change 20 `report.py` writes our ship of record into it (copy in
+   `group8_ship.json`); the lecturer's frozen file is at tag `course-v5.1`.
+4. **D9.2 SP07 in the report is Erica's course-tool study** (`sp07/G8_SP07_Erica/`). Our own SP07 code
+   (`sp07/sp07_stability.py`) is an earlier cross-check and is no longer quoted in the report; its tank plan
+   `sp07/DWG-SP07.1_Tank_Plan.pdf` is not the hand-in drawing (Erica's is, in `sp07/G8_SP07_Erica/drawing/`).
+
+Other folders added after the table below: `d6/` (STU-D6.2 flowcharts), `d8/` (DWG-D8.1, lines plan, 3D model),
+`report/` (the report `.docx`, the datasheet, the two standalone D9 notes and the scripts that built them),
+`program/specializations/` (course SP02 package and SP07 Ship Plug, run on our ship).
+
 ## Folders
 
 | Folder | Deliverable | Contents |
@@ -30,8 +62,8 @@ Needs Python 3.8+, `pip install numpy matplotlib python-docx`.
 
 ```
 cd program
-python checks/check_baseline.py   # about 40 s; PASS = course Baseline A reproduced
-python main.py                    # about 35 s; the design run
+python checks/check_baseline.py   # about 40 s; PASS only on the unmodified course files (FAIL here: see Hand-in, 1)
+python main.py                    # about 35 s; the course demonstration case (see Hand-in, 2)
 python report.py                  # 10-16 min; results/ CSVs, figures, draft report .docx
 ```
 
@@ -48,8 +80,8 @@ cd sp07 && python sp07_stability.py    # about 2 min; every SP07 module, writes 
 `program/` started as the course files, copied unchanged from github.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026,
 commit f57b107, `groups/common/stages1to4_v5.1/` (check PASS recorded in `outputs/check_course_v5.1.txt`;
 tag `course-v5.1`). Every change we make is a separate commit naming its scope-sheet ID, so
-`git diff course-v5.1 -- program/` shows exactly what Group 8 changed. `baseline_A.json` is the lecturer's
-frozen Baseline A and is never edited.
+`git diff course-v5.1 -- program/` shows exactly what Group 8 changed. `baseline_A.json` was the lecturer's
+frozen Baseline A until change 20; since then `report.py` writes our ship into it (see Hand-in, 3).
 
 ## Run the D3 model (Rev 6, cross-check)
 

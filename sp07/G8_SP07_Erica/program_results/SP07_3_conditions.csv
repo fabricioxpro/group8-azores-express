@@ -1,0 +1,7 @@
+key,condition,Delta t,TEU,ballast t,T_A m,T_F m,T_mid m,trim m,KG m,LCG m,KM m,FS m,GM_f m,GM required m,KG limit m,checks
+LS,Lightship,8396.9511,0,0,4.6198,1.6161,3.118,3.0037,11.2355,79.7955,18.8875,0.0,7.652,0.3,nan,all met
+DEP,"Design departure, 10 t/TEU, 100 % consumables",23346.4138,1300,1763.1754,7.6054,6.8434,7.2244,0.7619,12.7124,84.7725,13.6881,0.102,0.8737,0.725,13.0035,all met
+ARR,"Design arrival, 10 t/TEU, 10 % consumables",22965.423,1300,1543.1884,7.5137,6.7542,7.134,0.7595,12.7817,84.9032,13.7439,0.1038,0.8585,0.743,13.0211,all met
+LIGHT,"Light containers 6 t/TEU in every slot, arrival",17734.6739,1401,906.4392,6.2373,5.4308,5.834,0.8066,12.9648,86.5272,14.3648,0.1344,1.2656,1.0549,13.1955,all met
+BDEP,"Ballast departure, 100 % consumables",16866.8784,0,8283.64,5.7801,5.4687,5.6244,0.3113,8.6438,87.7601,14.32,0.1412,5.5351,0.6972,13.5269,all met
+BARR,"Ballast arrival, 10 % consumables",17073.3463,0,8651.1116,5.8312,5.5292,5.6802,0.302,8.6588,87.7321,14.2917,0.1396,5.4933,0.7354,13.5135,all met

@@ -1,0 +1,18 @@
+SP07 report, 2026-12-12 16:10
+ship: MY_X of my_ship.py  s_H 0.5, add_row 0, add_tier 1, n_bunker 1, LCB -2.0
+      L 180.8 m, B 27.08 m, D 14.79 m
+
+cond.   Delta t  T_A m  T_F m  trim m  GM_f m GM_req m ballast t   result
+LS         8397   4.62   1.62    3.00    7.65     0.30         0   all met
+DEP       23346   7.61   6.84    0.76    0.87     0.72      1763   all met
+ARR       22965   7.51   6.75    0.76    0.86     0.74      1543   all met
+LIGHT     17735   6.24   5.43    0.81    1.27     1.05       906   all met
+BDEP      16867   5.78   5.47    0.31    5.54     0.70      8284   all met
+BARR      17073   5.83   5.53    0.30    5.49     0.74      8651   all met
+
+heel in port: over the limit in DEP, ARR, LIGHT
+ballast water: pumps needed 1039 m3/h, installed 1200 m3/h
+
+OVERALL: every check met
+
+Assumed inputs (replace them with your own values and run again): results/SP07_assumed.csv
